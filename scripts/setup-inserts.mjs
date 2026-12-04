@@ -5,16 +5,19 @@
  * One-time (idempotent) store setup for the "Board Game Insert" product type.
  *
  * Creates:
- *   1. Metafield definition  custom.insert_for_game   (list.product_reference)
+ *   1. Metafield definition  custom.faqs               (json)
+ *        -> on any product: FAQ list [{q, a}] rendered on the PDP by both
+ *           mp-product.liquid and mp-product-insert.liquid.
+ *   2. Metafield definition  custom.insert_for_game   (list.product_reference)
  *        -> on an INSERT product: the board game(s) this insert is designed for.
- *   2. Metafield definition  custom.available_inserts (list.product_reference)
+ *   3. Metafield definition  custom.available_inserts (list.product_reference)
  *        -> on a BOARD GAME product: the inserts available for it. This is the
  *           REVERSE link, maintained automatically by scripts/sync-inserts.mjs
  *           (Liquid can't reverse-query a metafield, so we materialise it).
- *   Both are set storefront PUBLIC_READ so they're filter-eligible + readable
+ *   All are set storefront PUBLIC_READ so they're filter-eligible + readable
  *   via the Storefront API, matching every other custom.* definition.
  *
- *   3. Smart collection  board-game-inserts  (product type EQUALS
+ *   4. Smart collection  board-game-inserts  (product type EQUALS
  *        "Board Game Insert"), published to the Online Store so /collections/
  *        board-game-inserts resolves and the mp-collection page renders.
  *
@@ -78,6 +81,9 @@ const DEFINITIONS = [
     description: 'The 3D-printed storage inserts available for this board game. Maintained automatically by scripts/sync-inserts.mjs — do not edit by hand.',
     type: 'list.product_reference',
   },
+  // FAQs — shared by both board game and insert PDPs (custom.faqs.value is iterated as [{q, a}]).
+  { name: 'FAQs', namespace: 'custom', key: 'faqs', description: 'Frequently-asked questions displayed on the product page. JSON array of {q, a} objects — q is the question, a is the answer (HTML allowed).', type: 'json' },
+
   // Optional print specs shown on the insert product template (all hide gracefully when empty).
   { name: 'Insert — material',      namespace: 'custom', key: 'insert_material',   description: 'Filament/material the printed insert is made from, e.g. "PLA" or "PLA / PETG".', type: 'single_line_text_field' },
   { name: 'Insert — pieces',        namespace: 'custom', key: 'insert_pieces',     description: 'What the insert is made up of, e.g. "5 trays + lid".',                       type: 'single_line_text_field' },

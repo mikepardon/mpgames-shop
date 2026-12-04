@@ -1,0 +1,411 @@
+{%- comment -%}
+  mp-game-category.liquid
+  Inserts collection page, tag-aware.
+
+  Base URL  (/collections/board-game-inserts)         → dark hero + full insert grid
+  Tag URL   (/collections/board-game-inserts/ark-nova) → game-box hero + filtered inserts
+
+  For the tag hero, looks up the board game product via all_products[tag_handle].
+  The product's featured image and description populate the hero automatically —
+  no extra data entry required beyond tagging the insert products.
+{%- endcomment -%}
+
+{%- style -%}
+  .mp-gc-{{ section.id }} { background: #FBF7F0; font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif; color: #14233A; overflow-x: clip; }
+  .mp-gc-{{ section.id }} .gc__wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* Breadcrumb */
+  .mp-gc-{{ section.id }} .gc__crumb { padding: 16px 0 0; font-size: 13px; color: #4F5D70; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mp-gc-{{ section.id }} .gc__crumb a { color: #4F5D70; text-decoration: none; }
+  .mp-gc-{{ section.id }} .gc__crumb a:hover { color: #B4530F; }
+
+  /* ── Dark hero (base, no tag) ──────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__hero { margin-top: 16px; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 24px; align-items: center; border-radius: 24px; padding: 40px 44px; min-height: 280px; box-sizing: border-box; overflow: hidden; position: relative; background: #14233A; }
+  .mp-gc-{{ section.id }} .gc__hero-left { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+  .mp-gc-{{ section.id }} .gc__kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.7); margin: 0; }
+  .mp-gc-{{ section.id }} .gc__htitle { margin: 0; font-size: clamp(44px,5.5vw,76px); font-weight: 800; color: #fff; line-height: .95; text-transform: uppercase; }
+  .mp-gc-{{ section.id }} .gc__hsub { margin: 0; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.85); max-width: 460px; }
+  .mp-gc-{{ section.id }} .gc__hero-art { position: relative; align-self: stretch; min-height: 200px; overflow: visible; }
+  .mp-gc-{{ section.id }} .gc__hero-img { position: absolute; right: -2%; top: 50%; width: 88%; height: auto; transform: translateY(-50%) rotate(5deg); filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)); object-fit: contain; }
+
+  /* ── Game hero (tag page) ──────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__tag-hero { margin-top: 32px; display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 48px; align-items: center; padding-bottom: 40px; }
+  .mp-gc-{{ section.id }} .gc__box { width: 260px; height: 260px; border-radius: 20px; overflow: hidden; background: #EEE8DE; position: relative; box-shadow: 0 20px 56px rgba(20,35,58,.2), 0 4px 16px rgba(20,35,58,.1); flex: none; }
+  .mp-gc-{{ section.id }} .gc__box img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); max-width: calc(100% - 24px); max-height: calc(100% - 24px); object-fit: contain; }
+  .mp-gc-{{ section.id }} .gc__box-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .mp-gc-{{ section.id }} .gc__tag-meta { display: flex; flex-direction: column; gap: 14px; }
+  .mp-gc-{{ section.id }} .gc__tag-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #B4530F; display: flex; align-items: center; gap: 10px; }
+  .mp-gc-{{ section.id }} .gc__tag-kicker::before { content: ''; display: block; width: 24px; height: 2px; background: #B4530F; border-radius: 2px; flex: none; }
+  .mp-gc-{{ section.id }} .gc__tag-title { margin: 0; font-size: clamp(40px,4.5vw,72px); font-weight: 800; line-height: .92; text-transform: uppercase; color: #14233A; }
+  .mp-gc-{{ section.id }} .gc__tag-desc { font-size: 15px; line-height: 1.65; color: #34445A; max-width: 600px; }
+  .mp-gc-{{ section.id }} .gc__tag-stat { font-size: 13px; font-weight: 600; color: #4F5D70; }
+  .mp-gc-{{ section.id }} .gc__tag-stat b { font-size: 32px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; color: #14233A; display: block; line-height: 1; }
+  .mp-gc-{{ section.id }} .gc__tag-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mp-gc-{{ section.id }} .gc__back { display: inline-flex; align-items: center; gap: 6px; color: #4F5D70; font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px 14px; border: 1.5px solid #D9CFBE; border-radius: 8px; transition: border-color .15s, color .15s; }
+  .mp-gc-{{ section.id }} .gc__back:hover { border-color: #14233A; color: #14233A; }
+  .mp-gc-{{ section.id }} .gc__game-link { display: inline-flex; align-items: center; gap: 6px; color: #B4530F; font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px 14px; border: 1.5px solid #F5C9A8; border-radius: 8px; transition: border-color .15s; }
+  .mp-gc-{{ section.id }} .gc__game-link:hover { border-color: #B4530F; }
+
+  /* ── Chips (browse by game on base page) ───────────────────── */
+  .mp-gc-{{ section.id }} .gc__chips-row { padding: 16px 0 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex-wrap: wrap; }
+  .mp-gc-{{ section.id }} .gc__chips-row::-webkit-scrollbar { display: none; }
+  .mp-gc-{{ section.id }} .gc__chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 1.5px solid #D9CFBE; background: #fff; color: #14233A; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s; }
+  .mp-gc-{{ section.id }} .gc__chip:hover { border-color: #14233A; }
+  .mp-gc-{{ section.id }} .gc__chip-dot { width: 10px; height: 10px; border-radius: 999px; background: #B4530F; flex: none; }
+
+  /* ── Divider ───────────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__divider { border: 0; border-top: 1px solid #ECE3D3; margin: 0; }
+
+  /* ── Toolbar ───────────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__toolbar { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mp-gc-{{ section.id }} .gc__count { font-size: 14px; color: #4F5D70; margin: 0; }
+  .mp-gc-{{ section.id }} .gc__count b { color: #14233A; }
+  .mp-gc-{{ section.id }} .gc__sort { display: flex; align-items: center; gap: 10px; }
+  .mp-gc-{{ section.id }} .gc__sort-label { font-size: 14px; color: #4F5D70; white-space: nowrap; }
+  .mp-gc-{{ section.id }} .gc__sort-sel { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #D9CFBE; background: #fff; font: inherit; font-size: 14px; color: #14233A; cursor: pointer; }
+
+  /* ── Product grid ──────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+
+  /* ── Cards ─────────────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__card { background: #fff; border: 1px solid #ECE3D3; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .mp-gc-{{ section.id }} .gc__flag { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 5px 9px; border-radius: 6px; }
+  .mp-gc-{{ section.id }} .gc__flag--pre { background: #FDE9D4; color: #B4530F; }
+  .mp-gc-{{ section.id }} .gc__flag--sale { background: #FFE4E1; color: #C0392B; }
+  .mp-gc-{{ section.id }} .gc__media { aspect-ratio: 1/1; max-height: 240px; background: #F3EDE2; display: block; position: relative; overflow: hidden; text-decoration: none; }
+  .mp-gc-{{ section.id }} .gc__media img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); max-width: calc(100% - 40px); max-height: calc(100% - 40px); object-fit: contain; border-radius: 4px; }
+  .mp-gc-{{ section.id }} .gc__cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .mp-gc-{{ section.id }} .gc__eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+  .mp-gc-{{ section.id }} .gc__type { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #4F5D70; }
+  .mp-gc-{{ section.id }} .gc__name { font-size: 16px; font-weight: 700; line-height: 1.25; color: #14233A; text-decoration: none; }
+  .mp-gc-{{ section.id }} .gc__name:hover { color: #B4530F; }
+  .mp-gc-{{ section.id }} .gc__vendor { font-size: 13px; color: #4F5D70; }
+  .mp-gc-{{ section.id }} .gc__status { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .mp-gc-{{ section.id }} .gc__dot { width: 8px; height: 8px; border-radius: 999px; flex: none; display: inline-block; }
+  .mp-gc-{{ section.id }} .gc__foot { margin-top: auto; padding-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .mp-gc-{{ section.id }} .gc__price-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .mp-gc-{{ section.id }} .gc__rrp { font-size: 12px; color: #6A7686; text-decoration: line-through; }
+  .mp-gc-{{ section.id }} .gc__pr { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; color: #14233A; }
+  .mp-gc-{{ section.id }} .gc__add { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #14233A; color: #fff; font: 700 14px/1 inherit; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .mp-gc-{{ section.id }} .gc__add:hover { background: #1E3555; }
+  .mp-gc-{{ section.id }} .gc__notify { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #14233A; color: #14233A; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+  .mp-gc-{{ section.id }} .gc__card form { margin: 0; }
+
+  /* ── Empty state ────────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__empty { background: #fff; border: 1.5px dashed #D9CFBE; border-radius: 16px; padding: 48px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; }
+  .mp-gc-{{ section.id }} .gc__empty h2 { margin: 0; font-size: 28px; font-weight: 800; text-transform: uppercase; }
+  .mp-gc-{{ section.id }} .gc__empty p { margin: 0; color: #4F5D70; font-size: 15px; }
+  .mp-gc-{{ section.id }} .gc__empty a { color: #B4530F; font-weight: 600; }
+
+  /* ── Pagination ─────────────────────────────────────────────── */
+  .mp-gc-{{ section.id }} .gc__pager { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; flex-wrap: wrap; gap: 12px; }
+  .mp-gc-{{ section.id }} .gc__pager-info { font-size: 13px; color: #8A8278; }
+  .mp-gc-{{ section.id }} .gc__pages { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+  .mp-gc-{{ section.id }} .gc__pages a, .mp-gc-{{ section.id }} .gc__pages span { border: 1px solid #D9CFBE; border-radius: 8px; padding: 8px 13px; color: #6A7686; text-decoration: none; }
+  .mp-gc-{{ section.id }} .gc__pages .is-current { border-color: #14233A; background: #14233A; color: #fff; }
+  .mp-gc-{{ section.id }} .gc__pages .is-disabled { color: #CCC4B8; }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .mp-gc-{{ section.id }} .gc__hero { grid-template-columns: 1fr; padding: 32px 28px; }
+    .mp-gc-{{ section.id }} .gc__hero-art { display: none; }
+    .mp-gc-{{ section.id }} .gc__tag-hero { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
+    .mp-gc-{{ section.id }} .gc__box { width: 160px; height: 160px; }
+  }
+  @media (max-width: 749px) {
+    .mp-gc-{{ section.id }} .gc__wrap { padding: 0 16px 48px; }
+    .mp-gc-{{ section.id }} .gc__htitle { font-size: 42px; }
+    .mp-gc-{{ section.id }} .gc__tag-title { font-size: 40px; }
+    .mp-gc-{{ section.id }} .gc__box { width: 120px; height: 120px; }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign is_tag_page = false
+  assign game_product = nil
+  assign game_name = nil
+  if current_tags.size > 0
+    assign is_tag_page = true
+    assign tag_raw = current_tags | first
+    assign tag_handle = tag_raw | remove: 'game:' | strip | handleize
+    assign game_product = all_products[tag_handle]
+    if game_product != blank
+      assign game_name = game_product.title
+    else
+      assign game_name = tag_raw | remove: 'game:' | strip
+    endif
+  endif
+-%}
+
+<section class="mp-gc-{{ section.id }}">
+  <div class="gc__wrap">
+
+    {%- comment -%} Breadcrumb {%- endcomment -%}
+    <nav class="gc__crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">›</span>
+      {%- if is_tag_page -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page" style="color:#14233A;font-weight:600">{{ game_name }}</span>
+      {%- else -%}
+        <span aria-current="page" style="color:#14233A;font-weight:600">{{ collection.title }}</span>
+      {%- endif -%}
+    </nav>
+
+    {%- if is_tag_page -%}
+
+      {%- comment -%} ── Game hero (tag page) ── {%- endcomment -%}
+      <div class="gc__tag-hero">
+        <div class="gc__box" aria-hidden="true">
+          {%- if game_product != blank and game_product.featured_image != blank -%}
+            {{ game_product.featured_image | image_url: width: 520 | image_tag: alt: game_name, loading: 'eager', widths: '260, 520', width: 260, height: 260 }}
+          {%- else -%}
+            <div class="gc__box-placeholder">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C4B9A8" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="gc__tag-meta">
+          <span class="gc__tag-kicker mp-cond">Board Game Inserts &amp; Organisers</span>
+          <h1 class="gc__tag-title mp-cond">{{ game_name }}</h1>
+          {%- if game_product != blank and game_product.description != blank -%}
+            <p class="gc__tag-desc">{{ game_product.description | strip_html | truncatewords: 50 }}</p>
+          {%- endif -%}
+          <div class="gc__tag-stat">
+            <b class="mp-cond">{{ collection.products_count }}</b>
+            insert{% if collection.products_count != 1 %}s{% endif %} available
+          </div>
+          <div class="gc__tag-links">
+            <a class="gc__back" href="{{ collection.url }}">&#8592; All inserts</a>
+            {%- if game_product != blank -%}
+              <a class="gc__game-link" href="{{ game_product.url }}">View game &#8599;</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+    {%- else -%}
+
+      {%- comment -%} ── Dark collection hero (base page) ── {%- endcomment -%}
+      <section class="gc__hero" aria-label="{{ collection.title }}">
+        <div class="gc__hero-left">
+          <span class="gc__kicker mp-cond">Board Game Inserts &amp; Organisers</span>
+          <h1 class="gc__htitle mp-cond">{{ collection.title }}</h1>
+          {%- if collection.description != blank -%}
+            <p class="gc__hsub">{{ collection.description | strip_html | truncatewords: 30 }}</p>
+          {%- endif -%}
+        </div>
+        {%- if collection.image != blank -%}
+          <div class="gc__hero-art" aria-hidden="true">
+            {{ collection.image | image_url: width: 600 | image_tag: alt: '', class: 'gc__hero-img', loading: 'eager', width: 600, height: 600 }}
+          </div>
+        {%- endif -%}
+      </section>
+
+      {%- comment -%} Browse by game chips {%- endcomment -%}
+      {%- if section.settings.chips_menu != blank and linklists[section.settings.chips_menu].links.size > 0 -%}
+        <nav class="gc__chips-row" aria-label="Browse by game">
+          {%- for link in linklists[section.settings.chips_menu].links -%}
+            <a class="gc__chip mp-cond" href="{{ link.url }}">
+              <span class="gc__chip-dot" aria-hidden="true"></span>{{ link.title }}
+            </a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+
+    {%- endif -%}
+
+    <hr class="gc__divider">
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- liquid
+        assign gc_start = paginate.current_offset | plus: 1
+        assign gc_finish = paginate.current_offset | plus: collection.products.size
+      -%}
+
+      <div class="gc__toolbar">
+        <p class="gc__count" aria-live="polite">
+          Showing <b>{{ gc_start }}–{{ gc_finish }}</b> of <b>{{ collection.products_count }}</b>
+          {%- if is_tag_page %} inserts{%- else %} products{%- endif %}
+        </p>
+        <form method="get" class="gc__sort">
+          {%- for tag in current_tags -%}
+            <input type="hidden" name="q[tag][]" value="{{ tag | escape }}">
+          {%- endfor -%}
+          <label for="gc-sort-{{ section.id }}" class="gc__sort-label">Sort</label>
+          <select id="gc-sort-{{ section.id }}" name="sort_by" onchange="this.form.submit()" class="gc__sort-sel" aria-label="Sort products">
+            {%- assign gc_sort = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for opt in collection.sort_options -%}
+              <option value="{{ opt.value }}"{% if opt.value == gc_sort %} selected{% endif %}>{{ opt.name }}</option>
+            {%- endfor -%}
+          </select>
+        </form>
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="gc__grid">
+          {%- assign gc_passes = 'available,unavailable' | split: ',' -%}
+          {%- for gc_pass in gc_passes -%}
+            {%- for product in collection.products -%}
+              {%- if gc_pass == 'available' and product.available == false -%}{%- continue -%}{%- endif -%}
+              {%- if gc_pass == 'unavailable' and product.available -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign csale = false
+                if product.compare_at_price > product.price
+                  assign csale = true
+                  assign cdisc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+                endif
+                assign cpre = product.metafields.custom.is_preorder.value
+              -%}
+              <article class="gc__card">
+                {%- if cpre -%}<span class="gc__flag gc__flag--pre mp-cond">Pre-order</span>
+                {%- elsif csale -%}<span class="gc__flag gc__flag--sale mp-cond">-{{ cdisc }}%</span>{%- endif -%}
+                <a class="gc__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 520 | image_tag: alt: product.title, loading: 'lazy', widths: '260, 520', width: 520, height: 520 }}
+                  {%- endif -%}
+                </a>
+                <div class="gc__cbody">
+                  <div class="gc__eyebrow">
+                    {%- if product.type != blank -%}
+                      <span class="gc__type" style="color:#4F5D70">{{ product.type }}</span>
+                    {%- else -%}
+                      <span></span>
+                    {%- endif -%}
+                  </div>
+                  <a class="gc__name" href="{{ product.url }}">{{ product.title }}</a>
+                  {%- if product.vendor != blank -%}<div class="gc__vendor">{{ product.vendor }}</div>{%- endif -%}
+                  {%- if cpre -%}
+                    <div class="gc__status" style="color:#B4530F"><span class="gc__dot" style="background:#F59A3A"></span>Pre-order{% if product.metafields.custom.preorder_eta.value != blank %} · ETA {{ product.metafields.custom.preorder_eta.value }}{% endif %}</div>
+                  {%- elsif product.available -%}
+                    <div class="gc__status" style="color:#1F7A4A"><span class="gc__dot" style="background:#1F7A4A"></span>In stock</div>
+                  {%- else -%}
+                    <div class="gc__status" style="color:#8A3B2E"><span class="gc__dot" style="background:#8A3B2E"></span>Sold out</div>
+                  {%- endif -%}
+                  <div class="gc__foot">
+                    <div class="gc__price-wrap">
+                      {%- if csale -%}<span class="gc__rrp">Was {{ product.compare_at_price | money }}</span>{%- endif -%}
+                      <div class="gc__pr mp-cond">
+                        {%- if product.price_varies -%}From {%- endif -%}{{ product.price_min | money }}
+                      </div>
+                    </div>
+                    {%- if product.available -%}
+                      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                        <button type="submit" class="gc__add mp-cond">{% if cpre %}Pre-order{% else %}Add{% endif %}</button>
+                      </form>
+                    {%- else -%}
+                      <a href="{{ product.url }}" class="gc__notify mp-cond">Notify me</a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="gc__pager">
+            <span class="gc__pager-info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            <div class="gc__pages">
+              {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&lsaquo; Prev</a>{%- else -%}<span class="is-disabled">&lsaquo; Prev</span>{%- endif -%}
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+                {%- elsif part.title == paginate.current_page -%}<span class="is-current mp-cond">{{ part.title }}</span>
+                {%- else -%}<span style="border:0;color:#A39C92">{{ part.title }}</span>{%- endif -%}
+              {%- endfor -%}
+              {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next &rsaquo;</a>{%- else -%}<span class="is-disabled">Next &rsaquo;</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="gc__empty">
+          <h2 class="mp-cond">No products found</h2>
+          {%- if is_tag_page -%}
+            <p>No inserts are listed for {{ game_name }} yet. <a href="{{ collection.url }}">Browse all inserts</a></p>
+          {%- else -%}
+            <p>Check back soon.</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var grid = document.querySelector('.mp-gc-{{ section.id }} .gc__grid');
+  if (!grid) return;
+  var available = [], unavailable = [];
+  grid.querySelectorAll('.gc__card').forEach(function (card) {
+    (card.querySelector('.gc__notify') ? unavailable : available).push(card);
+  });
+  available.forEach(function (el) { grid.appendChild(el); });
+  unavailable.forEach(function (el) { grid.appendChild(el); });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": {%- if is_tag_page -%}{{ game_name | json }}{%- else -%}{{ collection.title | json }}{%- endif -%},
+      "url": {{ canonical_url | json }},
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ collection.products_count }},
+        "itemListElement": [
+          {%- assign gc_pos = 0 -%}
+          {%- for product in collection.products limit: 30 -%}
+            {%- assign gc_pos = gc_pos | plus: 1 -%}
+            { "@type": "ListItem", "position": {{ gc_pos }}, "name": {{ product.title | json }}, "url": {{ shop.url | append: product.url | json }} }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | append: routes.root_url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} }
+        {%- if is_tag_page -%},
+        { "@type": "ListItem", "position": 3, "name": {{ game_name | json }}, "item": {{ canonical_url | json }} }
+        {%- endif -%}
+      ]
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Game Category",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 12
+    },
+    {
+      "type": "link_list",
+      "id": "chips_menu",
+      "label": "Browse by game navigation",
+      "info": "Optional menu shown on the base collection page as game-category chips. Create a navigation menu in Shopify admin listing each game's tag URL."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Game Category"
+    }
+  ]
+}
+{% endschema %}

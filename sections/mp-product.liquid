@@ -1155,6 +1155,74 @@
       </div>
     {%- endif -%}
 
+    <!-- more items for the same game (game: tag → board game product → custom.available_inserts) -->
+    {%- liquid
+      assign game_tag = nil
+      for tag in product.tags
+        if tag contains 'game:'
+          assign game_tag = tag
+          break
+        endif
+      endfor
+      assign same_game_product = nil
+      assign same_game_inserts = nil
+      if game_tag != blank
+        assign game_handle = game_tag | remove: 'game:' | strip | handleize
+        assign same_game_product = all_products[game_handle]
+        if same_game_product != blank
+          assign same_game_inserts = same_game_product.metafields.custom.available_inserts.value
+        endif
+      endif
+      assign same_game_other_count = 0
+      if same_game_inserts != blank
+        for sgi in same_game_inserts
+          if sgi.id != product.id
+            assign same_game_other_count = same_game_other_count | plus: 1
+          endif
+        endfor
+      endif
+    -%}
+    {%- if same_game_other_count > 0 -%}
+      {%- assign game_name_display = game_tag | remove: 'game:' | strip -%}
+      {%- assign game_tag_url = '/collections/board-game-inserts/' | append: game_tag -%}
+      <div class="pdp__also">
+        <div class="pdp__alsohead">
+          <div class="pdp__h" style="margin:0">More for {{ game_name_display }}</div>
+          <a class="pdp__viewall" href="{{ game_tag_url }}">See all &#8594;</a>
+        </div>
+        <div class="pdp__grid">
+          {%- assign sgi_shown = 0 -%}
+          {%- for sgi in same_game_inserts -%}
+            {%- if sgi.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- if sgi_shown >= 4 -%}{%- break -%}{%- endif -%}
+            {%- assign sgi_shown = sgi_shown | plus: 1 -%}
+            {%- liquid
+              assign sgi_sale = false
+              if sgi.compare_at_price > sgi.price
+                assign sgi_sale = true
+                assign sgi_disc = sgi.compare_at_price | minus: sgi.price | times: 100.0 | divided_by: sgi.compare_at_price | round
+              endif
+            -%}
+            <div class="pdp__card">
+              {%- if sgi_sale -%}<span class="cflag">-{{ sgi_disc }}%</span>{%- endif -%}
+              <a href="{{ sgi.url }}" class="cmedia">{% if sgi.featured_image %}<img src="{{ sgi.featured_image | image_url: width: 360 }}" alt="{{ sgi.title | escape }}" width="360" height="360" loading="lazy">{% endif %}</a>
+              <div class="cbody">
+                {%- if sgi.type != blank -%}<div class="cmeta"><span class="ctype">{{ sgi.type }}</span></div>{%- endif -%}
+                <a class="cname" href="{{ sgi.url }}">{{ sgi.title }}</a>
+                <div class="cfoot">
+                  <div>
+                    {%- if sgi_sale -%}<span style="font-size:11px;color:#9b948a;text-decoration:line-through">{{ sgi.compare_at_price | money }}</span>{%- endif -%}
+                    <div class="cprice">{{ sgi.price | money }}</div>
+                  </div>
+                  <a class="cadd" href="{{ sgi.url }}">View</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
     <!-- customers also bought -->
     {%- liquid
       assign rel_source = section.settings.related_collection

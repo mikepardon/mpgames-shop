@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "mp_game_category": {
+      "type": "mp-game-category",
+      "settings": {
+        "products_per_page": 12
+      }
+    }
+  },
+  "order": [
+    "mp_game_category"
+  ]
+}
