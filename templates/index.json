@@ -1,0 +1,485 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mp_hero": {
+      "type": "mp-hero-carousel",
+      "blocks": {
+        "slide_K9iJqL": {
+          "type": "slide",
+          "settings": {
+            "layout": "image",
+            "image": "shopify://shop_images/banner-wacky-racing-1600x600.png",
+            "image_alt": "",
+            "cta_url": "shopify://collections/racer",
+            "kicker": "TOP-RANKED TABLETOP",
+            "title": "Board games ranked by BoardGameGeek, delivered across the UK",
+            "sub": "Shop by BGG score, player count and play time — next working day dispatch.",
+            "cta_label": "Shop the collection",
+            "bg": "linear-gradient(120deg,#14233A,#2c5466)"
+          }
+        },
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "layout": "image",
+            "image": "shopify://shop_images/banner-trade-ins-1600x600.png",
+            "image_alt": "",
+            "cta_url": "shopify://pages/trade-in",
+            "kicker": "TOP-RANKED TABLETOP",
+            "title": "The biggest names in tabletop, all in one place",
+            "sub": "Games ranked by BoardGameGeek score, player count and play time.",
+            "cta_label": "Shop the collection",
+            "bg": "linear-gradient(120deg,#14233A,#2c5466)"
+          }
+        },
+        "slide_TCTHdh": {
+          "type": "slide",
+          "settings": {
+            "layout": "image",
+            "image": "shopify://shop_images/banner-kingdom-come-1600x600.png",
+            "image_alt": "",
+            "cta_url": "shopify://products/kingdom-come-deliverance-the-board-game-pre-order",
+            "kicker": "TOP-RANKED TABLETOP",
+            "title": "The biggest names in tabletop, all in one place",
+            "sub": "Games ranked by BoardGameGeek score, player count and play time.",
+            "cta_label": "Shop the collection",
+            "bg": "linear-gradient(120deg,#14233A,#2c5466)"
+          }
+        }
+      },
+      "block_order": [
+        "slide_K9iJqL",
+        "s1",
+        "slide_TCTHdh"
+      ],
+      "settings": {
+        "autoplay_seconds": 6,
+        "card_1_kicker": "GIFT IDEAS",
+        "card_1_kicker_color": "#202226",
+        "card_1_title": "Find the perfect Christmas Board Game Gift!",
+        "card_1_title_color": "#1a2633",
+        "card_1_cta": "Find the perfect gift",
+        "card_1_url": "shopify://blogs/news/best-board-games-christmas-2026",
+        "card_1_bg": "linear-gradient(135deg,#fbbf24,#f59e0b)",
+        "card_2_kicker": "TRADE IN YOUR GAMES",
+        "card_2_kicker_color": "#86efac",
+        "card_2_title": "Turn your shelf into store credit",
+        "card_2_title_color": "#ffffff",
+        "card_2_cta": "Get a quote",
+        "card_2_url": "shopify://pages/trade-in",
+        "card_2_bg": "linear-gradient(135deg,#15803d,#166534)"
+      }
+    },
+    "mp_game_finder_ypyQft": {
+      "type": "mp-game-finder",
+      "blocks": {
+        "option_nirmAF": {
+          "type": "option",
+          "settings": {
+            "group": "vibe",
+            "label": "Party",
+            "tag": "filter.p.tag=category-party"
+          }
+        },
+        "option_pTBJrE": {
+          "type": "option",
+          "settings": {
+            "group": "vibe",
+            "label": "Strategy",
+            "tag": "filter.p.tag=category-strategy"
+          }
+        },
+        "option_dzJJ6L": {
+          "type": "option",
+          "settings": {
+            "group": "vibe",
+            "label": "Co-op",
+            "tag": "filter.p.tag=players-coop"
+          }
+        },
+        "option_Gpp9ke": {
+          "type": "option",
+          "settings": {
+            "group": "vibe",
+            "label": "Family",
+            "tag": "filter.p.tag=category-family"
+          }
+        },
+        "option_cTi6DN": {
+          "type": "option",
+          "settings": {
+            "group": "players",
+            "label": "Solo",
+            "tag": "filter.p.m.custom.player_band=Solo"
+          }
+        },
+        "option_aBgy7h": {
+          "type": "option",
+          "settings": {
+            "group": "players",
+            "label": "2",
+            "tag": "filter.p.m.custom.player_band=2+Players"
+          }
+        },
+        "option_ykiebt": {
+          "type": "option",
+          "settings": {
+            "group": "players",
+            "label": "3-4",
+            "tag": "filter.p.m.custom.player_band=3-4+Players"
+          }
+        },
+        "option_NtqGBT": {
+          "type": "option",
+          "settings": {
+            "group": "players",
+            "label": "5+",
+            "tag": "filter.p.m.custom.player_band=5-6+Players"
+          }
+        },
+        "option_fdQAAF": {
+          "type": "option",
+          "settings": {
+            "group": "duration",
+            "label": "Under 45m",
+            "tag": "filter.p.tag=playtime-quick"
+          }
+        },
+        "option_9FREBj": {
+          "type": "option",
+          "settings": {
+            "group": "duration",
+            "label": "~1 hour",
+            "tag": "filter.p.tag=playtime-medium"
+          }
+        },
+        "option_EktUdC": {
+          "type": "option",
+          "settings": {
+            "group": "duration",
+            "label": "~2 hours",
+            "tag": "filter.p.tag=playtime-epic"
+          }
+        },
+        "option_q6Jaqn": {
+          "type": "option",
+          "settings": {
+            "group": "duration",
+            "label": "2h+",
+            "tag": "filter.p.tag=playtime-epic"
+          }
+        }
+      },
+      "block_order": [
+        "option_nirmAF",
+        "option_pTBJrE",
+        "option_dzJJ6L",
+        "option_Gpp9ke",
+        "option_cTi6DN",
+        "option_aBgy7h",
+        "option_ykiebt",
+        "option_NtqGBT",
+        "option_fdQAAF",
+        "option_9FREBj",
+        "option_EktUdC",
+        "option_q6Jaqn"
+      ],
+      "name": "MP Game finder",
+      "settings": {
+        "title": "Find your next game",
+        "subtitle": "Three taps. No jargon.",
+        "vibe_label": "What's the vibe?",
+        "players_label": "How many players?",
+        "duration_label": "How long have you got?",
+        "go_label": "Show games",
+        "base_url": ""
+      }
+    },
+    "mp_category_grid": {
+      "type": "mp-category-grid",
+      "blocks": {
+        "cat_party": {
+          "type": "category",
+          "settings": {
+            "size": "large",
+            "title": "Party Games",
+            "description": "Big groups, loud tables, rules explained in five minutes.",
+            "tagline": "Start with Magical Athlete, Codenames, Hot Streak",
+            "url": "/collections/category-party",
+            "bg": "#c2410c",
+            "text_color": "#ffffff",
+            "image_asset": "party-games-tile-art2x.png"
+          }
+        },
+        "cat_family": {
+          "type": "category",
+          "settings": {
+            "size": "large",
+            "title": "Family Games",
+            "description": "Easy to teach, hard to put down. Great from age 8.",
+            "tagline": "Start with MicroMacro, Fliptoons, No Thanks!",
+            "url": "/collections/category-family",
+            "bg": "#f5b841",
+            "text_color": "#14233a",
+            "image_asset": "family-games-tile-art2x.png"
+          }
+        },
+        "cat_strategy": {
+          "type": "category",
+          "settings": {
+            "size": "small",
+            "title": "Strategy",
+            "description": "Long-haul thinkers for nights that run late.",
+            "tagline": "Drillers, Wingspan Pocket",
+            "url": "/collections/category-strategy",
+            "bg": "#1f4e5a",
+            "text_color": "#ffffff",
+            "image_asset": "strategy-tile-art2x.png"
+          }
+        },
+        "cat_two": {
+          "type": "category",
+          "settings": {
+            "size": "small",
+            "title": "Two-Player",
+            "description": "Head-to-head duels for you and one other.",
+            "tagline": "Leaders, Splendor Duel",
+            "url": "/collections/players-2",
+            "bg": "#2e4a8c",
+            "text_color": "#ffffff",
+            "image_asset": "two-player-tile-art2x.png"
+          }
+        },
+        "cat_coop": {
+          "type": "category",
+          "settings": {
+            "size": "small",
+            "title": "Co-op",
+            "description": "Win together, or lose together.",
+            "tagline": "Mechs vs. Minions, Shackleton Base",
+            "url": "/collections/players-coop",
+            "bg": "#2f6b47",
+            "text_color": "#ffffff",
+            "image_asset": "co-op-tile-art2x.png"
+          }
+        },
+        "cat_card": {
+          "type": "category",
+          "settings": {
+            "size": "small",
+            "title": "Card Games",
+            "description": "Pocket-sized, big on play.",
+            "tagline": "Paper World, Slide",
+            "url": "/collections/category-card",
+            "bg": "#5b3f8c",
+            "text_color": "#ffffff",
+            "image_asset": "card-games-tile-art2x.png"
+          }
+        },
+        "cat_expansions": {
+          "type": "category",
+          "settings": {
+            "size": "large",
+            "title": "Expansions",
+            "description": "More of the games you already love.",
+            "tagline": "Akropolis Athena, Courtisans",
+            "url": "/collections/expansions",
+            "bg": "#ede3d1",
+            "text_color": "#14233a",
+            "image_asset": "expansions-tile-art2x.png"
+          }
+        },
+        "cat_preowned": {
+          "type": "category",
+          "settings": {
+            "size": "large",
+            "title": "Pre-Owned",
+            "description": "Checked, counted and cheaper.",
+            "tagline": "From £3.50",
+            "url": "/collections/pre-owned",
+            "bg": "#1b1e26",
+            "text_color": "#ffffff",
+            "image_asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "cat_party",
+        "cat_family",
+        "cat_strategy",
+        "cat_two",
+        "cat_coop",
+        "cat_card",
+        "cat_expansions",
+        "cat_preowned"
+      ],
+      "settings": {
+        "kicker": "Shop by category",
+        "heading": "What kind of game night is it?",
+        "link_label": "All categories",
+        "link_url": "/collections/all-games"
+      }
+    },
+    "mp_bestsellers": {
+      "type": "mp-product-rail",
+      "settings": {
+        "source": "collection",
+        "collection": "best-sellers",
+        "products_to_show": 12,
+        "kicker": "Top picks",
+        "title": "Best sellers this month",
+        "subtitle": "",
+        "view_all_label": "View all",
+        "view_all_url": "",
+        "card_style": "bestseller",
+        "release_action": "Add"
+      }
+    },
+    "mp_new_in": {
+      "type": "mp-new-in",
+      "settings": {
+        "kicker": "Fresh on the shelf",
+        "title": "New in & coming soon",
+        "tab_new_label": "New in",
+        "tab_pre_label": "Pre-orders",
+        "new_col": "new-releases",
+        "preorder_col": "pre-orders",
+        "products_to_show": 10
+      }
+    },
+    "mp_bgg_reviews": {
+      "type": "mp-bgg-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "body": "Arrived quickly, beautifully packaged and exactly as described. MPGames is our go-to for every game night.",
+            "reviewer": "Sarah M., verified buyer",
+            "rating": 5,
+            "product_name": "",
+            "product_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_1"
+      ],
+      "settings": {
+        "kicker": "The hobbyist corner",
+        "heading": "Highest rated on BoardGameGeek",
+        "collection": "top-rated",
+        "reviews_kicker": "Customers are saying",
+        "rating_fallback": "4.93",
+        "count_fallback": "",
+        "jm_api_token": "U_IdrKBMsy3qA0rjqmSwfgJaRkU"
+      }
+    },
+    "mp_preowned_band": {
+      "type": "mp-preowned-band",
+      "settings": {
+        "kicker": "Pre-owned & trade in",
+        "heading": "Give your games a second life",
+        "body_text": "Sell your games to us or trade them in for store credit. We check, count and photograph every copy before it goes back on sale.",
+        "cta1_label": "Browse pre-owned",
+        "cta1_url": "/collections/pre-owned",
+        "cta2_label": "Trade in your games",
+        "cta2_url": "/pages/trade-in",
+        "collection": "pre-owned"
+      }
+    },
+    "mp_publishers": {
+      "type": "mp-publishers",
+      "settings": {
+        "kicker": "Discover brands",
+        "title": "Shop by publisher",
+        "collection": "all-games",
+        "count": 12,
+        "logo_handles": "stonemaier-games,roxley-games,z-man-games,cephalofair-games,stronghold-games,capstone-games,greater-than-games,plan-b-games,catan-studio,days-of-wonder,flatout-games,starling-games,repos-production,space-cowboys,leder-games,dire-wolf,czech-games-edition,kosmos,cocktail-games,delicious-games,burnt-island-games",
+        "link_label": "All publishers",
+        "link_url": "/pages/publishers"
+      }
+    },
+    "mp_editorial": {
+      "type": "mp-editorial",
+      "settings": {
+        "kicker": "From the blog",
+        "title": "From the MPGames blog",
+        "blog": "news",
+        "articles_to_show": 3,
+        "link_label": "All articles",
+        "link_url": "/blogs/news"
+      }
+    },
+    "mp_newsletter": {
+      "type": "mp-newsletter",
+      "settings": {
+        "kicker": "Club members",
+        "title": "Join the MPGames club",
+        "subtitle": "Early access to restocks, new releases and the guides we publish each week.",
+        "perk_1": "Earn points on every order",
+        "perk_2": "First to know about restocks and new arrivals",
+        "perk_3": "Exclusive subscriber discounts",
+        "placeholder": "Enter your email address",
+        "button_label": "Sign up",
+        "success_text": "Thanks for subscribing!",
+        "consent_text": "Yes, email me restocks, new releases and offers. I can unsubscribe anytime — see our"
+      }
+    },
+    "1789728103c1354ab4": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_a3fa85b_DDpikJ": {
+          "type": "ai_gen_block_a3fa85b",
+          "settings": {
+            "heading": "Notify me when available",
+            "logged_in_message": "Get an email when this product is back in stock.",
+            "logged_out_message": "Sign in or create an account to receive a back-in-stock notification.",
+            "button_label": "Notify me",
+            "sign_in_label": "Sign in",
+            "create_account_label": "Create an account",
+            "sending_message": "Sending your request…",
+            "success_message": "Thanks. We'll email you when it's back in stock.",
+            "success_button_label": "Request submitted",
+            "error_message": "We couldn't submit your request. Please try again.",
+            "endpoint": "https://partners.mpgames.io/webhooks/shopify/stock-notifications",
+            "desktop_width_percent": 100,
+            "background_color": "#f3f3f3",
+            "text_color": "#121212",
+            "border_color": "#b7b7b7",
+            "button_color": "#121212",
+            "button_text_color": "#ffffff",
+            "link_color": "#121212",
+            "border_radius": 0,
+            "button_radius": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_a3fa85b_DDpikJ"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "mp_hero",
+    "mp_game_finder_ypyQft",
+    "mp_category_grid",
+    "mp_bestsellers",
+    "mp_new_in",
+    "mp_bgg_reviews",
+    "mp_preowned_band",
+    "mp_publishers",
+    "mp_editorial",
+    "mp_newsletter",
+    "1789728103c1354ab4"
+  ]
+}
