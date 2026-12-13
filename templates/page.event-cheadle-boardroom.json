@@ -15,17 +15,17 @@
         "do1": {
           "type": "doing",
           "settings": {
-            "icon": "🛒",
-            "title": "Games for sale",
-            "body": "Browse a hand-picked selection of titles from the MPGames catalogue. Cash only on the day."
+            "icon": "🎲",
+            "title": "Games to play",
+            "body": "We're bringing a selection of titles to borrow and play on the day — see the full library list below."
           }
         },
         "do2": {
           "type": "doing",
           "settings": {
-            "icon": "🎲",
-            "title": "Games to play",
-            "body": "We'll have games set up and ready to go. Try something before you buy — or just play for the fun of it."
+            "icon": "🛒",
+            "title": "Games for sale",
+            "body": "Browse a hand-picked selection of titles from the MPGames catalogue. Cash only on the day."
           }
         },
         "do3": {
@@ -40,7 +40,7 @@
           "type": "faq",
           "settings": {
             "question": "What is Bredbury Board Room?",
-            "answer": "<p>Bredbury Board Room is a welcoming board gaming meetup open to players of every level — whether you've never played anything beyond Monopoly or you've got a shelf of unplayed Kickstarters. The 30th December session is a Christmas Recovery gathering and a great chance to get a game to the table before the new year.</p>"
+            "answer": "<p>Bredbury Board Room is a welcoming board gaming meetup in the Stockport area, open to players of every level — whether you've never played anything beyond Monopoly or you've got a shelf of unplayed Kickstarters. The 30th December session is a relaxed end-of-year gathering and a great chance to try something new before the new year.</p>"
           }
         },
         "faq2": {
@@ -94,10 +94,10 @@
         "location": "St Marks Church Hall, Bredbury",
         "badge_sale": true,
         "badge_advice": true,
-        "badge_library": false,
+        "badge_library": true,
         "about_kicker": "ABOUT THE EVENT",
         "about_heading": "Christmas Recovery Board Game Event",
-        "about_body": "<p>Bredbury Board Room is a regular board gaming meetup and their Christmas Recovery event on 30th December is a great way to shake off the festive slump. Doors open at 12pm and the event runs till late — entry is £3 for a half day or £6 for the full day. Payment is cash only.</p><p>MPGames is a proud sponsor and will be there for the whole session with games to try, games to buy, and plenty of advice on what to play next.</p>",
+        "about_body": "<p>Bredbury Board Room is a regular board gaming meetup and their Christmas Recovery event on 30th December is a great way to shake off the festive slump. Doors open at 12pm and the event runs till late — entry is £3 for a half day or £6 for the full day. Payment is cash only.</p><p>MPGames is a proud sponsor and will be there for the whole session with games to borrow and play, games to buy, and plenty of advice on what to play next.</p>",
         "doing_kicker": "MPGAMES WILL BE THERE",
         "doing_heading": "What we're doing on the day",
         "faq_kicker": "QUESTIONS",
@@ -107,7 +107,50 @@
         "cta_label": "Shop now",
         "cta_url": "/collections/all-games"
       }
+    },
+    "mp_event_library": {
+      "type": "mp-event-library",
+      "blocks": {
+        "g01": { "type": "game", "settings": { "name": "No Thanks", "players": "3–7 players", "play_time": "20 min", "product_url": "/products/no-thanks" } },
+        "g02": { "type": "game", "settings": { "name": "Saboteur", "players": "3–10 players", "play_time": "30 min", "product_url": "/products/saboteur" } },
+        "g03": { "type": "game", "settings": { "name": "Space Base", "players": "2–5 players", "play_time": "60 min" } },
+        "g04": { "type": "game", "settings": { "name": "Welcome to the Moon", "players": "1–6 players", "play_time": "25–80 min" } },
+        "g05": { "type": "game", "settings": { "name": "Don't Fall for it", "players": "2–10 players", "play_time": "20–40 min", "product_url": "/products/dont-fall-for-it" } },
+        "g06": { "type": "game", "settings": { "name": "Bears vs Babies", "players": "2–5 players", "play_time": "15–20 min", "product_url": "/products/bears-v-babies" } },
+        "g07": { "type": "game", "settings": { "name": "Magical Athlete", "players": "2–6 players", "play_time": "30–45 min", "product_url": "/products/magical-athlete" } },
+        "g08": { "type": "game", "settings": { "name": "Hot Streak", "players": "3–8 players", "play_time": "30–45 min", "product_url": "/products/hot-streak" } },
+        "g09": { "type": "game", "settings": { "name": "Sagrada", "players": "1–4 players", "play_time": "30–45 min" } },
+        "g10": { "type": "game", "settings": { "name": "Pac-Man Quoridor", "players": "2 players", "play_time": "15–30 min", "product_url": "/products/quoridor-pac-man" } },
+        "g11": { "type": "game", "settings": { "name": "Maybe.Not.Perfect", "players": "2–6 players", "play_time": "15–20 min", "product_url": "/products/maybe-not-perfect" } },
+        "g12": { "type": "game", "settings": { "name": "Wispwood", "players": "1–4 players", "play_time": "30–45 min", "product_url": "/products/wispwood" } },
+        "g13": { "type": "game", "settings": { "name": "The Gang", "players": "1–5 players", "play_time": "20 min", "product_url": "/products/the-gang-card-game" } },
+        "g14": { "type": "game", "settings": { "name": "Dumb Questions to ask your friends", "players": "3–20 players", "play_time": "20–30 min", "product_url": "/products/dumb-questions-to-ask-your-friends" } },
+        "g15": { "type": "game", "settings": { "name": "Perudo", "players": "2–6 players", "play_time": "20–30 min" } },
+        "g16": { "type": "game", "settings": { "name": "Machi Koro", "players": "2–4 players", "play_time": "30 min" } },
+        "g17": { "type": "game", "settings": { "name": "Sausage Sizzle", "players": "2–5 players", "play_time": "15 min" } },
+        "g18": { "type": "game", "settings": { "name": "Worms: The Board Game", "players": "2–4 players", "play_time": "45–60 min" } },
+        "g19": { "type": "game", "settings": { "name": "King of the Dice", "players": "2–6 players", "play_time": "30–45 min" } },
+        "g20": { "type": "game", "settings": { "name": "Planet Unknown", "players": "1–6 players", "play_time": "60–80 min" } },
+        "g21": { "type": "game", "settings": { "name": "Life in Reterra", "players": "1–4 players", "play_time": "45–75 min" } },
+        "g22": { "type": "game", "settings": { "name": "7 Wonders Duel", "players": "2 players", "play_time": "30 min" } },
+        "g23": { "type": "game", "settings": { "name": "King of Tokyo", "players": "2–6 players", "play_time": "30 min" } },
+        "g24": { "type": "game", "settings": { "name": "5 Minute Dungeon", "players": "2–5 players", "play_time": "5 min" } },
+        "g25": { "type": "game", "settings": { "name": "Courtisans", "players": "2–6 players", "play_time": "15–30 min", "product_url": "/products/courtisans" } },
+        "g26": { "type": "game", "settings": { "name": "Skullduggery", "players": "2–4 players", "play_time": "30 min" } },
+        "g27": { "type": "game", "settings": { "name": "Pokemon Monopoly", "players": "2–6 players", "play_time": "60+ min", "product_url": "/products/monopoly-pokemon-edition-paldea-region" } },
+        "g28": { "type": "game", "settings": { "name": "A Gentle Rain", "players": "1 player", "play_time": "20 min", "product_url": "/products/a-gentle-rain" } }
+      },
+      "block_order": [
+        "g01","g02","g03","g04","g05","g06","g07","g08","g09","g10",
+        "g11","g12","g13","g14","g15","g16","g17","g18","g19","g20",
+        "g21","g22","g23","g24","g25","g26","g27","g28"
+      ],
+      "settings": {
+        "kicker": "WHAT WE'RE BRINGING",
+        "title": "Games library",
+        "subtitle": "These are the games we'll have available to play at the Bredbury Board Room Christmas Recovery event. Browse ahead and plan your session — or just turn up and discover something new."
+      }
     }
   },
-  "order": ["mp_event_detail"]
+  "order": ["mp_event_detail", "mp_event_library"]
 }
