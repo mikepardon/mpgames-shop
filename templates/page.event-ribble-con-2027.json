@@ -93,19 +93,7 @@
           }
         }
       },
-      "block_order": [
-        "do1",
-        "do2",
-        "do3",
-        "faq1",
-        "faq2",
-        "faq3",
-        "faq4",
-        "faq5",
-        "faq6",
-        "faq7",
-        "faq8"
-      ],
+      "block_order": ["do1","do2","do3","faq1","faq2","faq3","faq4","faq5","faq6","faq7","faq8"],
       "settings": {
         "kicker": "MPGAMES AT",
         "title": "Ribble Con 2027",
@@ -133,575 +121,79 @@
     "mp_event_library": {
       "type": "mp-event-library",
       "blocks": {
-        "g01": {
-          "type": "game",
-          "settings": {
-            "name": "No Thanks",
-            "players": "3–7 players",
-            "play_time": "20 min",
-            "product_url": "/products/no-thanks"
-          }
-        },
-        "g02": {
-          "type": "game",
-          "settings": {
-            "name": "Saboteur",
-            "players": "3–10 players",
-            "play_time": "30 min",
-            "product_url": "/products/saboteur"
-          }
-        },
-        "g03": {
-          "type": "game",
-          "settings": {
-            "name": "Lure"
-          }
-        },
-        "g04": {
-          "type": "game",
-          "settings": {
-            "name": "Space Base",
-            "players": "2–5 players",
-            "play_time": "60 min"
-          }
-        },
-        "g05": {
-          "type": "game",
-          "settings": {
-            "name": "Welcome to the Moon",
-            "players": "1–6 players",
-            "play_time": "25–80 min"
-          }
-        },
-        "g06": {
-          "type": "game",
-          "settings": {
-            "name": "Don't Fall for it",
-            "product_url": "/products/dont-fall-for-it"
-          }
-        },
-        "g07": {
-          "type": "game",
-          "settings": {
-            "name": "Bears vs Babies",
-            "players": "2–5 players",
-            "play_time": "15–20 min",
-            "product_url": "/products/bears-v-babies"
-          }
-        },
-        "g08": {
-          "type": "game",
-          "settings": {
-            "name": "Magical Athlete",
-            "players": "2–6 players",
-            "play_time": "30–45 min",
-            "product_url": "/products/magical-athlete"
-          }
-        },
-        "g09": {
-          "type": "game",
-          "settings": {
-            "name": "Hot Streak",
-            "players": "3–8 players",
-            "play_time": "30–45 min",
-            "product_url": "/products/hot-streak"
-          }
-        },
-        "g10": {
-          "type": "game",
-          "settings": {
-            "name": "Sagrada",
-            "players": "1–4 players",
-            "play_time": "30–45 min"
-          }
-        },
-        "g11": {
-          "type": "game",
-          "settings": {
-            "name": "Pac-Man Quoridor",
-            "players": "2 players",
-            "play_time": "15–30 min",
-            "product_url": "/products/quoridor-pac-man"
-          }
-        },
-        "g12": {
-          "type": "game",
-          "settings": {
-            "name": "Maybe.Not.Perfect",
-            "product_url": "/products/maybe-not-perfect"
-          }
-        },
-        "g13": {
-          "type": "game",
-          "settings": {
-            "name": "Phantom Ink",
-            "players": "2–8 players",
-            "play_time": "30 min"
-          }
-        },
-        "g14": {
-          "type": "game",
-          "settings": {
-            "name": "Arschmallows",
-            "players": "3–8 players",
-            "play_time": "15 min"
-          }
-        },
-        "g15": {
-          "type": "game",
-          "settings": {
-            "name": "Not Alone",
-            "players": "2–7 players",
-            "play_time": "30–45 min"
-          }
-        },
-        "g16": {
-          "type": "game",
-          "settings": {
-            "name": "Toy Battle",
-            "product_url": "/products/toy-battle"
-          }
-        },
-        "g17": {
-          "type": "game",
-          "settings": {
-            "name": "Medici",
-            "players": "2–6 players",
-            "play_time": "60 min"
-          }
-        },
-        "g18": {
-          "type": "game",
-          "settings": {
-            "name": "Drillers",
-            "product_url": "/products/drillers"
-          }
-        },
-        "g19": {
-          "type": "game",
-          "settings": {
-            "name": "6 Nimmt",
-            "players": "2–10 players",
-            "play_time": "45 min",
-            "product_url": "/products/6-nimmt-30th-anniversary-edition"
-          }
-        },
-        "g20": {
-          "type": "game",
-          "settings": {
-            "name": "Codenames: Marvel",
-            "players": "2–8 players",
-            "play_time": "15–30 min"
-          }
-        },
-        "g21": {
-          "type": "game",
-          "settings": {
-            "name": "Wispwood",
-            "product_url": "/products/wispwood"
-          }
-        },
-        "g22": {
-          "type": "game",
-          "settings": {
-            "name": "The Gang",
-            "players": "1–5 players",
-            "play_time": "20 min",
-            "product_url": "/products/the-gang-card-game"
-          }
-        },
-        "g23": {
-          "type": "game",
-          "settings": {
-            "name": "Dumb Questions to ask your friends",
-            "product_url": "/products/dumb-questions-to-ask-your-friends"
-          }
-        },
-        "g24": {
-          "type": "game",
-          "settings": {
-            "name": "Forest Shuffle",
-            "players": "2–5 players",
-            "play_time": "40–60 min"
-          }
-        },
-        "g25": {
-          "type": "game",
-          "settings": {
-            "name": "Hues and Cues",
-            "players": "3–10 players",
-            "play_time": "30 min"
-          }
-        },
-        "g26": {
-          "type": "game",
-          "settings": {
-            "name": "Secret Hitler",
-            "players": "5–10 players",
-            "play_time": "45 min",
-            "product_url": "/products/secret-hitler"
-          }
-        },
-        "g27": {
-          "type": "game",
-          "settings": {
-            "name": "Greylune",
-            "product_url": "/products/greylune"
-          }
-        },
-        "g28": {
-          "type": "game",
-          "settings": {
-            "name": "Wizard's Cup",
-            "product_url": "/products/wizards-cup"
-          }
-        },
-        "g29": {
-          "type": "game",
-          "settings": {
-            "name": "Perudo",
-            "players": "2–6 players",
-            "play_time": "20–30 min"
-          }
-        },
-        "g30": {
-          "type": "game",
-          "settings": {
-            "name": "Machi Koro",
-            "players": "2–4 players",
-            "play_time": "30 min"
-          }
-        },
-        "g31": {
-          "type": "game",
-          "settings": {
-            "name": "Machi Koro 2",
-            "players": "2–5 players",
-            "play_time": "45 min"
-          }
-        },
-        "g32": {
-          "type": "game",
-          "settings": {
-            "name": "Sausage Sizzle"
-          }
-        },
-        "g33": {
-          "type": "game",
-          "settings": {
-            "name": "Horrified",
-            "players": "1–5 players",
-            "play_time": "60 min"
-          }
-        },
-        "g34": {
-          "type": "game",
-          "settings": {
-            "name": "Finspan",
-            "players": "1–4 players",
-            "play_time": "60–90 min"
-          }
-        },
-        "g35": {
-          "type": "game",
-          "settings": {
-            "name": "Lost Ruins of Arnak",
-            "players": "1–4 players",
-            "play_time": "30–120 min",
-            "product_url": "/products/lost-ruins-of-arnak"
-          }
-        },
-        "g36": {
-          "type": "game",
-          "settings": {
-            "name": "Worms: The Board Game",
-            "players": "2–4 players",
-            "play_time": "45–60 min"
-          }
-        },
-        "g37": {
-          "type": "game",
-          "settings": {
-            "name": "King of the Dice",
-            "players": "2–6 players",
-            "play_time": "30–45 min"
-          }
-        },
-        "g38": {
-          "type": "game",
-          "settings": {
-            "name": "Colour Brain",
-            "players": "2–20 players",
-            "play_time": "25 min"
-          }
-        },
-        "g39": {
-          "type": "game",
-          "settings": {
-            "name": "Planet Unknown",
-            "players": "1–6 players",
-            "play_time": "60–80 min"
-          }
-        },
-        "g40": {
-          "type": "game",
-          "settings": {
-            "name": "Fungi",
-            "players": "2 players",
-            "play_time": "20 min"
-          }
-        },
-        "g41": {
-          "type": "game",
-          "settings": {
-            "name": "Life in Reterra",
-            "players": "1–4 players",
-            "play_time": "45–75 min"
-          }
-        },
-        "g42": {
-          "type": "game",
-          "settings": {
-            "name": "7 Wonders",
-            "players": "3–7 players",
-            "play_time": "30 min"
-          }
-        },
-        "g43": {
-          "type": "game",
-          "settings": {
-            "name": "7 Wonders Duel",
-            "players": "2 players",
-            "play_time": "30 min"
-          }
-        },
-        "g44": {
-          "type": "game",
-          "settings": {
-            "name": "Air, Land and Sea",
-            "players": "2 players",
-            "play_time": "20 min"
-          }
-        },
-        "g45": {
-          "type": "game",
-          "settings": {
-            "name": "Agent Avenue"
-          }
-        },
-        "g46": {
-          "type": "game",
-          "settings": {
-            "name": "King of Tokyo",
-            "players": "2–6 players",
-            "play_time": "30 min"
-          }
-        },
-        "g47": {
-          "type": "game",
-          "settings": {
-            "name": "King of Tokyo Duel"
-          }
-        },
-        "g48": {
-          "type": "game",
-          "settings": {
-            "name": "Dice Forge",
-            "players": "2–4 players",
-            "play_time": "45 min"
-          }
-        },
-        "g49": {
-          "type": "game",
-          "settings": {
-            "name": "5 Minute Dungeon",
-            "players": "2–5 players",
-            "play_time": "5 min"
-          }
-        },
-        "g50": {
-          "type": "game",
-          "settings": {
-            "name": "Mysterium Park",
-            "players": "2–6 players",
-            "play_time": "42 min"
-          }
-        },
-        "g51": {
-          "type": "game",
-          "settings": {
-            "name": "Patchwork",
-            "players": "2 players",
-            "play_time": "15–30 min"
-          }
-        },
-        "g52": {
-          "type": "game",
-          "settings": {
-            "name": "Courtisans",
-            "players": "2–6 players",
-            "play_time": "15–30 min",
-            "product_url": "/products/courtisans"
-          }
-        },
-        "g53": {
-          "type": "game",
-          "settings": {
-            "name": "Skullduggery"
-          }
-        },
-        "g54": {
-          "type": "game",
-          "settings": {
-            "name": "Port Royal",
-            "players": "2–5 players",
-            "play_time": "20–50 min"
-          }
-        },
-        "g55": {
-          "type": "game",
-          "settings": {
-            "name": "Cockroach Poker",
-            "players": "2–6 players",
-            "play_time": "20 min"
-          }
-        },
-        "g56": {
-          "type": "game",
-          "settings": {
-            "name": "Don't Let it Die"
-          }
-        },
-        "g57": {
-          "type": "game",
-          "settings": {
-            "name": "Pokemon Labyrinth",
-            "players": "2–4 players",
-            "play_time": "20–30 min"
-          }
-        },
-        "g58": {
-          "type": "game",
-          "settings": {
-            "name": "Pokemon Monopoly",
-            "players": "2–6 players",
-            "play_time": "60+ min",
-            "product_url": "/products/monopoly-pokemon-edition-paldea-region"
-          }
-        },
-        "g59": {
-          "type": "game",
-          "settings": {
-            "name": "Skyrockets"
-          }
-        },
-        "g60": {
-          "type": "game",
-          "settings": {
-            "name": "Takenoko",
-            "players": "2–4 players",
-            "play_time": "45–60 min"
-          }
-        },
-        "g61": {
-          "type": "game",
-          "settings": {
-            "name": "Ticket to Ride: New York",
-            "players": "2–4 players",
-            "play_time": "10–15 min"
-          }
-        },
-        "g62": {
-          "type": "game",
-          "settings": {
-            "name": "Dune Imperium",
-            "players": "1–4 players",
-            "play_time": "60–120 min"
-          }
-        },
-        "g63": {
-          "type": "game",
-          "settings": {
-            "name": "A Gentle Rain",
-            "players": "1 player",
-            "play_time": "20 min",
-            "product_url": "/products/a-gentle-rain"
-          }
-        },
-        "g64": {
-          "type": "game",
-          "settings": {
-            "name": "Rivals for Catan",
-            "players": "2 players",
-            "play_time": "45–75 min"
-          }
-        }
+        "g01": { "type": "game", "settings": { "name": "No Thanks", "players": "3–7 players", "play_time": "20 min", "product_url": "/products/no-thanks" } },
+        "g02": { "type": "game", "settings": { "name": "Saboteur", "players": "3–10 players", "play_time": "30 min", "product_url": "/products/saboteur" } },
+        "g03": { "type": "game", "settings": { "name": "Lure", "players": "2–5 players", "play_time": "15 min" } },
+        "g04": { "type": "game", "settings": { "name": "Space Base", "players": "2–5 players", "play_time": "60 min" } },
+        "g05": { "type": "game", "settings": { "name": "Welcome to the Moon", "players": "1–6 players", "play_time": "25–80 min" } },
+        "g06": { "type": "game", "settings": { "name": "Don't Fall for it", "players": "2–10 players", "play_time": "20–40 min", "product_url": "/products/dont-fall-for-it" } },
+        "g07": { "type": "game", "settings": { "name": "Bears vs Babies", "players": "2–5 players", "play_time": "15–20 min", "product_url": "/products/bears-v-babies" } },
+        "g08": { "type": "game", "settings": { "name": "Magical Athlete", "players": "2–6 players", "play_time": "30–45 min", "product_url": "/products/magical-athlete" } },
+        "g09": { "type": "game", "settings": { "name": "Hot Streak", "players": "3–8 players", "play_time": "30–45 min", "product_url": "/products/hot-streak" } },
+        "g10": { "type": "game", "settings": { "name": "Sagrada", "players": "1–4 players", "play_time": "30–45 min" } },
+        "g11": { "type": "game", "settings": { "name": "Pac-Man Quoridor", "players": "2 players", "play_time": "15–30 min", "product_url": "/products/quoridor-pac-man" } },
+        "g12": { "type": "game", "settings": { "name": "Maybe.Not.Perfect", "players": "2–6 players", "play_time": "15–20 min", "product_url": "/products/maybe-not-perfect" } },
+        "g13": { "type": "game", "settings": { "name": "Phantom Ink", "players": "2–8 players", "play_time": "30 min" } },
+        "g14": { "type": "game", "settings": { "name": "Arschmallows", "players": "3–8 players", "play_time": "15 min" } },
+        "g15": { "type": "game", "settings": { "name": "Not Alone", "players": "2–7 players", "play_time": "30–45 min" } },
+        "g16": { "type": "game", "settings": { "name": "Toy Battle", "players": "2 players", "play_time": "15 min", "product_url": "/products/toy-battle" } },
+        "g17": { "type": "game", "settings": { "name": "Medici", "players": "2–6 players", "play_time": "60 min" } },
+        "g18": { "type": "game", "settings": { "name": "Drillers", "players": "1–4 players", "play_time": "30–120 min", "product_url": "/products/drillers" } },
+        "g19": { "type": "game", "settings": { "name": "6 Nimmt", "players": "2–10 players", "play_time": "45 min", "product_url": "/products/6-nimmt-30th-anniversary-edition" } },
+        "g20": { "type": "game", "settings": { "name": "Codenames: Marvel", "players": "2–8 players", "play_time": "15–30 min" } },
+        "g21": { "type": "game", "settings": { "name": "Wispwood", "players": "1–4 players", "play_time": "30–45 min", "product_url": "/products/wispwood" } },
+        "g22": { "type": "game", "settings": { "name": "The Gang", "players": "1–5 players", "play_time": "20 min", "product_url": "/products/the-gang-card-game" } },
+        "g23": { "type": "game", "settings": { "name": "Dumb Questions to ask your friends", "players": "3–20 players", "play_time": "20–30 min", "product_url": "/products/dumb-questions-to-ask-your-friends" } },
+        "g24": { "type": "game", "settings": { "name": "Forest Shuffle", "players": "2–5 players", "play_time": "40–60 min" } },
+        "g25": { "type": "game", "settings": { "name": "Hues and Cues", "players": "3–10 players", "play_time": "30 min" } },
+        "g26": { "type": "game", "settings": { "name": "Secret Hitler", "players": "5–10 players", "play_time": "45 min", "product_url": "/products/secret-hitler" } },
+        "g27": { "type": "game", "settings": { "name": "Greylune", "players": "2–4 players", "play_time": "45–90 min", "product_url": "/products/greylune" } },
+        "g28": { "type": "game", "settings": { "name": "Wizard's Cup", "players": "2 players", "play_time": "15–30 min", "product_url": "/products/wizards-cup" } },
+        "g29": { "type": "game", "settings": { "name": "Perudo", "players": "2–6 players", "play_time": "20–30 min" } },
+        "g30": { "type": "game", "settings": { "name": "Machi Koro", "players": "2–4 players", "play_time": "30 min" } },
+        "g31": { "type": "game", "settings": { "name": "Machi Koro 2", "players": "2–5 players", "play_time": "45 min" } },
+        "g32": { "type": "game", "settings": { "name": "Sausage Sizzle", "players": "2–5 players", "play_time": "15 min" } },
+        "g33": { "type": "game", "settings": { "name": "Horrified", "players": "1–5 players", "play_time": "60 min" } },
+        "g34": { "type": "game", "settings": { "name": "Finspan", "players": "1–4 players", "play_time": "60–90 min" } },
+        "g35": { "type": "game", "settings": { "name": "Lost Ruins of Arnak", "players": "1–4 players", "play_time": "30–120 min", "product_url": "/products/lost-ruins-of-arnak" } },
+        "g36": { "type": "game", "settings": { "name": "Worms: The Board Game", "players": "2–4 players", "play_time": "45–60 min" } },
+        "g37": { "type": "game", "settings": { "name": "King of the Dice", "players": "2–6 players", "play_time": "30–45 min" } },
+        "g38": { "type": "game", "settings": { "name": "Colour Brain", "players": "2–20 players", "play_time": "25 min" } },
+        "g39": { "type": "game", "settings": { "name": "Planet Unknown", "players": "1–6 players", "play_time": "60–80 min" } },
+        "g40": { "type": "game", "settings": { "name": "Fungi", "players": "2 players", "play_time": "20 min" } },
+        "g41": { "type": "game", "settings": { "name": "Life in Reterra", "players": "1–4 players", "play_time": "45–75 min" } },
+        "g42": { "type": "game", "settings": { "name": "7 Wonders", "players": "3–7 players", "play_time": "30 min" } },
+        "g43": { "type": "game", "settings": { "name": "7 Wonders Duel", "players": "2 players", "play_time": "30 min" } },
+        "g44": { "type": "game", "settings": { "name": "Air, Land and Sea", "players": "2 players", "play_time": "20 min" } },
+        "g45": { "type": "game", "settings": { "name": "Agent Avenue", "players": "2–4 players", "play_time": "10–20 min" } },
+        "g46": { "type": "game", "settings": { "name": "King of Tokyo", "players": "2–6 players", "play_time": "30 min" } },
+        "g47": { "type": "game", "settings": { "name": "King of Tokyo Duel", "players": "2 players", "play_time": "20 min" } },
+        "g48": { "type": "game", "settings": { "name": "Dice Forge", "players": "2–4 players", "play_time": "45 min" } },
+        "g49": { "type": "game", "settings": { "name": "5 Minute Dungeon", "players": "2–5 players", "play_time": "5 min" } },
+        "g50": { "type": "game", "settings": { "name": "Mysterium Park", "players": "2–6 players", "play_time": "42 min" } },
+        "g51": { "type": "game", "settings": { "name": "Patchwork", "players": "2 players", "play_time": "15–30 min" } },
+        "g52": { "type": "game", "settings": { "name": "Courtisans", "players": "2–6 players", "play_time": "15–30 min", "product_url": "/products/courtisans" } },
+        "g53": { "type": "game", "settings": { "name": "Skullduggery", "players": "2–4 players", "play_time": "30 min" } },
+        "g54": { "type": "game", "settings": { "name": "Port Royal", "players": "2–5 players", "play_time": "20–50 min" } },
+        "g55": { "type": "game", "settings": { "name": "Cockroach Poker", "players": "2–6 players", "play_time": "20 min" } },
+        "g56": { "type": "game", "settings": { "name": "Don't Let it Die", "players": "1–4 players", "play_time": "45–90 min" } },
+        "g57": { "type": "game", "settings": { "name": "Pokemon Labyrinth", "players": "2–4 players", "play_time": "20–30 min" } },
+        "g58": { "type": "game", "settings": { "name": "Pokemon Monopoly", "players": "2–6 players", "play_time": "60+ min", "product_url": "/products/monopoly-pokemon-edition-paldea-region" } },
+        "g59": { "type": "game", "settings": { "name": "Skyrockets", "players": "2–5 players", "play_time": "10–15 min" } },
+        "g60": { "type": "game", "settings": { "name": "Takenoko", "players": "2–4 players", "play_time": "45–60 min" } },
+        "g61": { "type": "game", "settings": { "name": "Ticket to Ride: New York", "players": "2–4 players", "play_time": "10–15 min" } },
+        "g62": { "type": "game", "settings": { "name": "Dune Imperium", "players": "1–4 players", "play_time": "60–120 min" } },
+        "g63": { "type": "game", "settings": { "name": "A Gentle Rain", "players": "1 player", "play_time": "20 min", "product_url": "/products/a-gentle-rain" } },
+        "g64": { "type": "game", "settings": { "name": "Rivals for Catan", "players": "2 players", "play_time": "45–75 min" } }
       },
       "block_order": [
-        "g01",
-        "g02",
-        "g03",
-        "g04",
-        "g05",
-        "g06",
-        "g07",
-        "g08",
-        "g09",
-        "g10",
-        "g11",
-        "g12",
-        "g13",
-        "g14",
-        "g15",
-        "g16",
-        "g17",
-        "g18",
-        "g19",
-        "g20",
-        "g21",
-        "g22",
-        "g23",
-        "g24",
-        "g25",
-        "g26",
-        "g27",
-        "g28",
-        "g29",
-        "g30",
-        "g31",
-        "g32",
-        "g33",
-        "g34",
-        "g35",
-        "g36",
-        "g37",
-        "g38",
-        "g39",
-        "g40",
-        "g41",
-        "g42",
-        "g43",
-        "g44",
-        "g45",
-        "g46",
-        "g47",
-        "g48",
-        "g49",
-        "g50",
-        "g51",
-        "g52",
-        "g53",
-        "g54",
-        "g55",
-        "g56",
-        "g57",
-        "g58",
-        "g59",
-        "g60",
-        "g61",
-        "g62",
-        "g63",
-        "g64"
+        "g01","g02","g03","g04","g05","g06","g07","g08","g09","g10",
+        "g11","g12","g13","g14","g15","g16","g17","g18","g19","g20",
+        "g21","g22","g23","g24","g25","g26","g27","g28","g29","g30",
+        "g31","g32","g33","g34","g35","g36","g37","g38","g39","g40",
+        "g41","g42","g43","g44","g45","g46","g47","g48","g49","g50",
+        "g51","g52","g53","g54","g55","g56","g57","g58","g59","g60",
+        "g61","g62","g63","g64"
       ],
       "settings": {
         "kicker": "WHAT WE'RE BRINGING",
