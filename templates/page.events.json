@@ -15,10 +15,10 @@
         "cheadle_boardroom": {
           "type": "event",
           "settings": {
-            "name": "Cheadle Board Room",
+            "name": "Bredbury Board Room",
             "dates": "30 December 2026",
-            "location": "St Marks Church, Bredbury",
-            "description": "MPGames will be at the Cheadle Board Room Christmas session with games to play, games for sale, and advice on finding your next favourite. Come and try something new before the new year.",
+            "location": "St Marks Church Hall, Bredbury",
+            "description": "MPGames is sponsoring the Bredbury Board Room Christmas Recovery event — games to play, games for sale (cash only), and expert advice. Entry £3 half day / £6 full day. 12pm till late.",
             "page_url": "/pages/cheadle-boardroom-dec-2026",
             "badge_sale": true,
             "badge_advice": true,

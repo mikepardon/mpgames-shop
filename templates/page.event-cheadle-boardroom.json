@@ -17,7 +17,7 @@
           "settings": {
             "icon": "🛒",
             "title": "Games for sale",
-            "body": "Browse a hand-picked selection of titles from the MPGames catalogue. Cash and card accepted on the day."
+            "body": "Browse a hand-picked selection of titles from the MPGames catalogue. Cash only on the day."
           }
         },
         "do2": {
@@ -39,15 +39,15 @@
         "faq1": {
           "type": "faq",
           "settings": {
-            "question": "What is Cheadle Board Room?",
-            "answer": "<p>Cheadle Board Room is a welcoming board gaming meetup in the Stockport area, open to players of every level — whether you've never played anything beyond Monopoly or you've got a shelf of unplayed Kickstarters. The 30th December session is a relaxed end-of-year gathering and a great chance to try something new before the new year.</p>"
+            "question": "What is Bredbury Board Room?",
+            "answer": "<p>Bredbury Board Room is a welcoming board gaming meetup open to players of every level — whether you've never played anything beyond Monopoly or you've got a shelf of unplayed Kickstarters. The 30th December session is a Christmas Recovery gathering and a great chance to get a game to the table before the new year.</p>"
           }
         },
         "faq2": {
           "type": "faq",
           "settings": {
-            "question": "Is it free to attend?",
-            "answer": "<p>Cheadle Board Room events are free to attend. The games MPGames brings are available to play at no charge on the day — and if you fall in love with something, you can buy it from us there and then.</p>"
+            "question": "How much does it cost?",
+            "answer": "<p>Entry is £3 for a half day or £6 for the full day (12pm till late). Payment is cash only — please bring the right money on the day. The games MPGames brings are available to play as part of your session, and anything you'd like to buy is also cash only.</p>"
           }
         },
         "faq3": {
@@ -61,21 +61,21 @@
           "type": "faq",
           "settings": {
             "question": "Do I need to book a place?",
-            "answer": "<p>Check the Cheadle Board Room's own channels for any booking requirements — the event organisers manage attendance directly. No pre-booking is needed specifically to browse or buy from MPGames on the day.</p>"
+            "answer": "<p>Check the Bredbury Board Room's own channels for any booking requirements — the event organisers manage attendance directly. No pre-booking is needed specifically to browse or buy from MPGames on the day.</p>"
           }
         },
         "faq5": {
           "type": "faq",
           "settings": {
             "question": "Where exactly is it?",
-            "answer": "<p>The event is at St Marks Church, Bredbury, Stockport. The Cheadle Board Room organisers will share specific directions and any parking information closer to the event.</p>"
+            "answer": "<p>The event is at St Marks Church Hall, Bredbury, Stockport. The Bredbury Board Room organisers will share specific directions and any parking information closer to the event.</p>"
           }
         },
         "faq6": {
           "type": "faq",
           "settings": {
             "question": "Can I pay by card?",
-            "answer": "<p>Yes — we accept card as well as cash on the day.</p>"
+            "answer": "<p>No — the event is cash only, both for entry and for purchasing games from MPGames. Please bring the right money on the day.</p>"
           }
         },
         "faq7": {
@@ -89,21 +89,21 @@
       "block_order": ["do1", "do2", "do3", "faq1", "faq2", "faq3", "faq4", "faq5", "faq6", "faq7"],
       "settings": {
         "kicker": "MPGAMES AT",
-        "title": "Cheadle Board Room",
+        "title": "Bredbury Board Room",
         "dates": "30 December 2026",
-        "location": "St Marks Church, Bredbury",
+        "location": "St Marks Church Hall, Bredbury",
         "badge_sale": true,
         "badge_advice": true,
         "badge_library": false,
         "about_kicker": "ABOUT THE EVENT",
-        "about_heading": "What is Cheadle Board Room?",
-        "about_body": "<p>Cheadle Board Room is a regular board gaming community that meets in the Stockport area and welcomes players of all backgrounds and experience levels. The 30th December session is a relaxed, end-of-year gathering — a great excuse to get a game to the table before the new year.</p><p>MPGames will be there for the whole session. Come and try something from our collection, pick up a game to take home, or just have a conversation about what's worth playing.</p>",
+        "about_heading": "Christmas Recovery Board Game Event",
+        "about_body": "<p>Bredbury Board Room is a regular board gaming meetup and their Christmas Recovery event on 30th December is a great way to shake off the festive slump. Doors open at 12pm and the event runs till late — entry is £3 for a half day or £6 for the full day. Payment is cash only.</p><p>MPGames is a proud sponsor and will be there for the whole session with games to try, games to buy, and plenty of advice on what to play next.</p>",
         "doing_kicker": "MPGAMES WILL BE THERE",
         "doing_heading": "What we're doing on the day",
         "faq_kicker": "QUESTIONS",
         "faq_heading": "Frequently asked questions",
         "cta_title": "Browse the MPGames catalogue",
-        "cta_text": "Order online for home delivery, or find us at Cheadle Board Room on 30 December.",
+        "cta_text": "Order online for home delivery, or find us at Bredbury Board Room on 30 December.",
         "cta_label": "Shop now",
         "cta_url": "/collections/all-games"
       }
