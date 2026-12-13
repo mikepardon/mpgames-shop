@@ -1,0 +1,598 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mp_event_detail": {
+      "type": "mp-event-detail",
+      "blocks": {
+        "do1": {
+          "type": "doing",
+          "settings": {
+            "icon": "🎲",
+            "title": "Games library",
+            "body": "We're running a large library of games available to borrow and play throughout the convention — hundreds of titles across every genre and play style."
+          }
+        },
+        "do2": {
+          "type": "doing",
+          "settings": {
+            "icon": "📖",
+            "title": "Rules help & teach",
+            "body": "Picked something you've never played? Our team can walk you through the rules and get your group started quickly."
+          }
+        },
+        "do3": {
+          "type": "doing",
+          "settings": {
+            "icon": "💬",
+            "title": "Game recommendations",
+            "body": "Tell us what you enjoy and we'll point you to something you'll love. We know the library inside-out."
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Ribble Con?",
+            "answer": "<p>Ribble Con is a multi-day board gaming convention running from 7th to 11th January 2027. It brings together players for days of gaming, discovering new titles, and spending time with other people who love the hobby. For more information about the event itself, visit the Ribble Con website.</p>"
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the MPGames library free to use?",
+            "answer": "<p>Yes — the library is included as part of your Ribble Con attendance. Pick a game from the shelves, play it at any free table, and return it when you're done. There's no additional charge to borrow games.</p>"
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "How many games will be in the library?",
+            "answer": "<p>We're bringing a large collection — covering a wide range of genres, player counts, and play times. From quick 20-minute filler games to epic 3-hour strategy titles, there's something for every group at every point in the day. The full library list is on this page so you can plan ahead.</p>"
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I get a game taught to me?",
+            "answer": "<p>Absolutely. Our team will be at the library throughout the convention. If you've picked a game you've never played before and want a quick rundown of the rules, just ask — we're happy to get you started.</p>"
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "What if the game I want is already out on a table?",
+            "answer": "<p>Popular games can go quickly at a busy convention. If the one you want isn't on the shelf, check back later — most games come back within a session or two. Our team can suggest similar alternatives while you wait.</p>"
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I buy games from MPGames at Ribble Con?",
+            "answer": "<p>We're there primarily as a library service rather than a sales stall for this event. For the full MPGames catalogue, visit our online shop — we can arrange delivery to your home.</p>"
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need experience to use the library?",
+            "answer": "<p>Not at all — the library is for everyone. If you're new to modern board games, our team can recommend something approachable and explain how it works. Modern games are far more accessible than their reputation suggests, and conventions like Ribble Con are one of the best places to discover that.</p>"
+          }
+        },
+        "faq8": {
+          "type": "faq",
+          "settings": {
+            "question": "How many players do I need?",
+            "answer": "<p>The library covers games for every group size — solo games, two-player titles, and games for larger groups. If you're on your own or struggling to fill a table, ask our team and we'll suggest something that fits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "do1",
+        "do2",
+        "do3",
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5",
+        "faq6",
+        "faq7",
+        "faq8"
+      ],
+      "settings": {
+        "kicker": "MPGAMES AT",
+        "title": "Ribble Con 2027",
+        "dates": "7–11 January 2027",
+        "location": "Ribble Con",
+        "badge_library": true,
+        "badge_sale": false,
+        "badge_advice": false,
+        "hero_cta_label": "Ribble Con website",
+        "hero_cta_url": "https://ribblecon.projectboo.co.uk/",
+        "about_kicker": "ABOUT THE EVENT",
+        "about_heading": "What is Ribble Con?",
+        "about_body": "<p>Ribble Con is a multi-day board gaming convention running from 7th to 11th January 2027. It's a celebration of modern board gaming — a chance to try games you've heard of, discover titles you'd never have found on your own, and spend several days with other people who genuinely love the hobby.</p><p>MPGames is proud to be running the convention's games library this year, bringing a large, carefully chosen collection for attendees to borrow and play throughout the event. Whether you want to tick off a game you've been meaning to try, introduce friends to a new favourite, or just dive in and see what happens — the library is there for you.</p>",
+        "doing_kicker": "MPGAMES WILL BE THERE",
+        "doing_heading": "Running the games library",
+        "doing_intro": "<p>We've put together a broad collection covering every genre and style of play — light games, heavy games, co-ops, two-player titles, big group games, quick fillers, and long epic experiences. Our team will be at the library desk throughout the convention to help you find what you're looking for.</p>",
+        "faq_kicker": "QUESTIONS",
+        "faq_heading": "Frequently asked questions",
+        "cta_title": "Discover more games",
+        "cta_text": "Browse the full MPGames catalogue for titles to take home after the con.",
+        "cta_label": "Shop the catalogue",
+        "cta_url": "/collections/all-games"
+      }
+    },
+    "mp_event_library": {
+      "type": "mp-event-library",
+      "blocks": {
+        "g01": {
+          "type": "game",
+          "settings": {
+            "name": "No Thanks"
+          }
+        },
+        "g02": {
+          "type": "game",
+          "settings": {
+            "name": "Saboteur"
+          }
+        },
+        "g03": {
+          "type": "game",
+          "settings": {
+            "name": "Lure"
+          }
+        },
+        "g04": {
+          "type": "game",
+          "settings": {
+            "name": "Space Base"
+          }
+        },
+        "g05": {
+          "type": "game",
+          "settings": {
+            "name": "Welcome to the Moon"
+          }
+        },
+        "g06": {
+          "type": "game",
+          "settings": {
+            "name": "Don't Fall for it"
+          }
+        },
+        "g07": {
+          "type": "game",
+          "settings": {
+            "name": "Bears vs Babies"
+          }
+        },
+        "g08": {
+          "type": "game",
+          "settings": {
+            "name": "Magical Athlete"
+          }
+        },
+        "g09": {
+          "type": "game",
+          "settings": {
+            "name": "Hot Streak"
+          }
+        },
+        "g10": {
+          "type": "game",
+          "settings": {
+            "name": "Sagrada"
+          }
+        },
+        "g11": {
+          "type": "game",
+          "settings": {
+            "name": "Pac-Man Quoridor"
+          }
+        },
+        "g12": {
+          "type": "game",
+          "settings": {
+            "name": "Maybe.Not.Perfect"
+          }
+        },
+        "g13": {
+          "type": "game",
+          "settings": {
+            "name": "Phantom Ink"
+          }
+        },
+        "g14": {
+          "type": "game",
+          "settings": {
+            "name": "Arschmallows"
+          }
+        },
+        "g15": {
+          "type": "game",
+          "settings": {
+            "name": "Not Alone"
+          }
+        },
+        "g16": {
+          "type": "game",
+          "settings": {
+            "name": "Toy Battle"
+          }
+        },
+        "g17": {
+          "type": "game",
+          "settings": {
+            "name": "Medici"
+          }
+        },
+        "g18": {
+          "type": "game",
+          "settings": {
+            "name": "Drillers"
+          }
+        },
+        "g19": {
+          "type": "game",
+          "settings": {
+            "name": "6 Nimmt"
+          }
+        },
+        "g20": {
+          "type": "game",
+          "settings": {
+            "name": "Codenames: Marvel"
+          }
+        },
+        "g21": {
+          "type": "game",
+          "settings": {
+            "name": "Wispwood"
+          }
+        },
+        "g22": {
+          "type": "game",
+          "settings": {
+            "name": "The Gang"
+          }
+        },
+        "g23": {
+          "type": "game",
+          "settings": {
+            "name": "Dumb Questions to ask your friends"
+          }
+        },
+        "g24": {
+          "type": "game",
+          "settings": {
+            "name": "Forest Shuffle"
+          }
+        },
+        "g25": {
+          "type": "game",
+          "settings": {
+            "name": "Hues and Cues"
+          }
+        },
+        "g26": {
+          "type": "game",
+          "settings": {
+            "name": "Secret Hitler"
+          }
+        },
+        "g27": {
+          "type": "game",
+          "settings": {
+            "name": "Greylune"
+          }
+        },
+        "g28": {
+          "type": "game",
+          "settings": {
+            "name": "Wizard's Cup"
+          }
+        },
+        "g29": {
+          "type": "game",
+          "settings": {
+            "name": "Perudo"
+          }
+        },
+        "g30": {
+          "type": "game",
+          "settings": {
+            "name": "Machi Koro"
+          }
+        },
+        "g31": {
+          "type": "game",
+          "settings": {
+            "name": "Machi Koro 2"
+          }
+        },
+        "g32": {
+          "type": "game",
+          "settings": {
+            "name": "Sausage Sizzle"
+          }
+        },
+        "g33": {
+          "type": "game",
+          "settings": {
+            "name": "Horrified"
+          }
+        },
+        "g34": {
+          "type": "game",
+          "settings": {
+            "name": "Finspan"
+          }
+        },
+        "g35": {
+          "type": "game",
+          "settings": {
+            "name": "Lost Ruins of Arnak"
+          }
+        },
+        "g36": {
+          "type": "game",
+          "settings": {
+            "name": "Worms: The Board Game"
+          }
+        },
+        "g37": {
+          "type": "game",
+          "settings": {
+            "name": "King of the Dice"
+          }
+        },
+        "g38": {
+          "type": "game",
+          "settings": {
+            "name": "Colour Brain"
+          }
+        },
+        "g39": {
+          "type": "game",
+          "settings": {
+            "name": "Planet Unknown"
+          }
+        },
+        "g40": {
+          "type": "game",
+          "settings": {
+            "name": "Fungi"
+          }
+        },
+        "g41": {
+          "type": "game",
+          "settings": {
+            "name": "Life in Reterra"
+          }
+        },
+        "g42": {
+          "type": "game",
+          "settings": {
+            "name": "7 Wonders"
+          }
+        },
+        "g43": {
+          "type": "game",
+          "settings": {
+            "name": "7 Wonders Duel"
+          }
+        },
+        "g44": {
+          "type": "game",
+          "settings": {
+            "name": "Air, Land and Sea"
+          }
+        },
+        "g45": {
+          "type": "game",
+          "settings": {
+            "name": "Agent Avenue"
+          }
+        },
+        "g46": {
+          "type": "game",
+          "settings": {
+            "name": "King of Tokyo"
+          }
+        },
+        "g47": {
+          "type": "game",
+          "settings": {
+            "name": "King of Tokyo Duel"
+          }
+        },
+        "g48": {
+          "type": "game",
+          "settings": {
+            "name": "Dice Forge"
+          }
+        },
+        "g49": {
+          "type": "game",
+          "settings": {
+            "name": "5 Minute Dungeon"
+          }
+        },
+        "g50": {
+          "type": "game",
+          "settings": {
+            "name": "Mysterium Park"
+          }
+        },
+        "g51": {
+          "type": "game",
+          "settings": {
+            "name": "Patchwork"
+          }
+        },
+        "g52": {
+          "type": "game",
+          "settings": {
+            "name": "Courtisans"
+          }
+        },
+        "g53": {
+          "type": "game",
+          "settings": {
+            "name": "Skullduggery"
+          }
+        },
+        "g54": {
+          "type": "game",
+          "settings": {
+            "name": "Port Royal"
+          }
+        },
+        "g55": {
+          "type": "game",
+          "settings": {
+            "name": "Cockroach Poker"
+          }
+        },
+        "g56": {
+          "type": "game",
+          "settings": {
+            "name": "Don't Let it Die"
+          }
+        },
+        "g57": {
+          "type": "game",
+          "settings": {
+            "name": "Pokemon Labyrinth"
+          }
+        },
+        "g58": {
+          "type": "game",
+          "settings": {
+            "name": "Pokemon Monopoly"
+          }
+        },
+        "g59": {
+          "type": "game",
+          "settings": {
+            "name": "Skyrockets"
+          }
+        },
+        "g60": {
+          "type": "game",
+          "settings": {
+            "name": "Takenoko"
+          }
+        },
+        "g61": {
+          "type": "game",
+          "settings": {
+            "name": "Ticket to Ride: New York"
+          }
+        },
+        "g62": {
+          "type": "game",
+          "settings": {
+            "name": "Dune Imperium"
+          }
+        },
+        "g63": {
+          "type": "game",
+          "settings": {
+            "name": "A Gentle Rain"
+          }
+        },
+        "g64": {
+          "type": "game",
+          "settings": {
+            "name": "Rivals for Catan"
+          }
+        }
+      },
+      "block_order": [
+        "g01",
+        "g02",
+        "g03",
+        "g04",
+        "g05",
+        "g06",
+        "g07",
+        "g08",
+        "g09",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15",
+        "g16",
+        "g17",
+        "g18",
+        "g19",
+        "g20",
+        "g21",
+        "g22",
+        "g23",
+        "g24",
+        "g25",
+        "g26",
+        "g27",
+        "g28",
+        "g29",
+        "g30",
+        "g31",
+        "g32",
+        "g33",
+        "g34",
+        "g35",
+        "g36",
+        "g37",
+        "g38",
+        "g39",
+        "g40",
+        "g41",
+        "g42",
+        "g43",
+        "g44",
+        "g45",
+        "g46",
+        "g47",
+        "g48",
+        "g49",
+        "g50",
+        "g51",
+        "g52",
+        "g53",
+        "g54",
+        "g55",
+        "g56",
+        "g57",
+        "g58",
+        "g59",
+        "g60",
+        "g61",
+        "g62",
+        "g63",
+        "g64"
+      ],
+      "settings": {
+        "kicker": "WHAT WE'RE BRINGING",
+        "title": "Games library",
+        "subtitle": "These are the games we'll have available to play at Ribble Con 2027. Browse the list and plan your sessions — or just turn up and discover something new."
+      }
+    }
+  },
+  "order": [
+    "mp_event_detail",
+    "mp_event_library"
+  ]
+}

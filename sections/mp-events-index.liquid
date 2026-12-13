@@ -1,0 +1,141 @@
+{%- comment -%} MPGames Events Index — upcoming events & appearances listing. {%- endcomment -%}
+{%- style -%}
+  .mp-evi-{{ section.id }} { font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif; color: #16323f; padding-bottom: 56px; }
+  .mp-evi-{{ section.id }} .evi__hero { background: linear-gradient(115deg,#16323f 0%,#1d4252 60%,#2c5466 100%); margin: 18px 24px 0; border-radius: 16px; padding: 52px 36px 56px; text-align: center; background-size: cover; background-position: center; }
+  .mp-evi-{{ section.id }} .evi__kick { display: inline-block; background: rgba(242,135,47,.18); color: #ffd2b0; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; letter-spacing: .5px; }
+  .mp-evi-{{ section.id }} .evi__htitle { font-size: 48px; font-weight: 700; color: #fff; margin: 16px auto 0; line-height: 1.0; max-width: 680px; }
+  .mp-evi-{{ section.id }} .evi__hsub { color: #cfe0e6; font-size: 16px; margin: 14px auto 0; max-width: 580px; line-height: 1.65; }
+  .mp-evi-{{ section.id }} .evi__body { max-width: 1080px; margin: 0 auto; padding: 44px 28px 0; }
+  .mp-evi-{{ section.id }} .evi__section { margin-bottom: 44px; }
+  .mp-evi-{{ section.id }} .evi__sh { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #B4530F; margin: 0 0 20px; }
+  .mp-evi-{{ section.id }} .evi__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .mp-evi-{{ section.id }} .evi__card { border: 1px solid #e7ddcb; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(20,40,50,.06); display: flex; flex-direction: column; }
+  .mp-evi-{{ section.id }} .evi__card--past { opacity: .6; }
+  .mp-evi-{{ section.id }} .evi__cmedia { aspect-ratio: 16 / 7; background: linear-gradient(115deg,#16323f,#2c5466); background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 14px; gap: 6px; flex-wrap: wrap; }
+  .mp-evi-{{ section.id }} .evi__badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px; }
+  .mp-evi-{{ section.id }} .evi__badge--sale { background: #f2872f; color: #fff; }
+  .mp-evi-{{ section.id }} .evi__badge--library { background: #16323f; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .mp-evi-{{ section.id }} .evi__badge--advice { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+  .mp-evi-{{ section.id }} .evi__badge--past { background: rgba(0,0,0,.35); color: #ccc; }
+  .mp-evi-{{ section.id }} .evi__cbody { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+  .mp-evi-{{ section.id }} .evi__cdate { font-size: 13.5px; font-weight: 700; color: #f2872f; letter-spacing: .3px; }
+  .mp-evi-{{ section.id }} .evi__cname { font-size: 24px; font-weight: 700; color: #14233A; margin-top: 4px; line-height: 1.1; }
+  .mp-evi-{{ section.id }} .evi__cloc { font-size: 12.5px; color: #8a8278; margin-top: 5px; }
+  .mp-evi-{{ section.id }} .evi__cdesc { font-size: 14px; color: #4a443c; margin-top: 12px; line-height: 1.65; flex: 1; }
+  .mp-evi-{{ section.id }} .evi__cfoot { margin-top: 18px; }
+  .mp-evi-{{ section.id }} .evi__clink { display: inline-block; background: #16323f; color: #fff; font-size: 13.5px; font-weight: 700; padding: 11px 20px; border-radius: 9px; text-decoration: none; }
+  .mp-evi-{{ section.id }} .evi__clink:hover { background: #1d4252; }
+  .mp-evi-{{ section.id }} .evi__clink--muted { background: #8a8278; }
+  .mp-evi-{{ section.id }} .evi__clink--muted:hover { background: #6e6760; }
+  .mp-evi-{{ section.id }} .evi__empty { color: #8a8278; font-size: 14px; padding: 24px 0; }
+  @media (max-width: 749px) {
+    .mp-evi-{{ section.id }} .evi__hero { margin: 14px 16px 0; padding: 36px 20px 44px; }
+    .mp-evi-{{ section.id }} .evi__htitle { font-size: 32px; }
+    .mp-evi-{{ section.id }} .evi__body { padding: 32px 16px 0; }
+    .mp-evi-{{ section.id }} .evi__grid { grid-template-columns: 1fr; }
+  }
+{%- endstyle -%}
+
+{%- assign all_events = section.blocks | where: 'type', 'event' -%}
+
+<div class="mp-evi-{{ section.id }}">
+  <div class="evi__hero"{% if section.settings.hero_image %} style="background-image:linear-gradient(115deg,rgba(22,50,63,.88),rgba(44,84,102,.76)),url('{{ section.settings.hero_image | image_url: width: 1600 }}')"{% endif %}>
+    <span class="evi__kick mp-cond">{{ section.settings.kicker }}</span>
+    <h1 class="evi__htitle mp-cond">{{ section.settings.title }}</h1>
+    <div class="evi__hsub">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="evi__body">
+    {%- if all_events.size > 0 -%}
+      <div class="evi__section">
+        <div class="evi__sh">Upcoming events</div>
+        <div class="evi__grid">
+          {%- for b in all_events -%}
+            {%- unless b.settings.is_past -%}
+              <div class="evi__card" {{ b.shopify_attributes }}>
+                <div class="evi__cmedia"{% if b.settings.image %} style="background-image:url('{{ b.settings.image | image_url: width: 900 }}')"{% endif %}>
+                  {%- if b.settings.badge_sale -%}<span class="evi__badge evi__badge--sale">Games for sale</span>{%- endif -%}
+                  {%- if b.settings.badge_library -%}<span class="evi__badge evi__badge--library">Games library</span>{%- endif -%}
+                  {%- if b.settings.badge_advice -%}<span class="evi__badge evi__badge--advice">Advice & demos</span>{%- endif -%}
+                </div>
+                <div class="evi__cbody">
+                  <div class="evi__cdate mp-cond">{{ b.settings.dates }}</div>
+                  <div class="evi__cname mp-cond">{{ b.settings.name }}</div>
+                  {%- if b.settings.location != blank -%}<div class="evi__cloc">📍 {{ b.settings.location }}</div>{%- endif -%}
+                  {%- if b.settings.description != blank -%}<div class="evi__cdesc">{{ b.settings.description }}</div>{%- endif -%}
+                  {%- if b.settings.page_url != blank -%}
+                    <div class="evi__cfoot"><a class="evi__clink mp-cond" href="{{ b.settings.page_url }}">Find out more &#8594;</a></div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- assign has_past = false -%}
+      {%- for b in all_events -%}{%- if b.settings.is_past -%}{%- assign has_past = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- if has_past -%}
+        <div class="evi__section">
+          <div class="evi__sh">Past events</div>
+          <div class="evi__grid">
+            {%- for b in all_events -%}
+              {%- if b.settings.is_past -%}
+                <div class="evi__card evi__card--past" {{ b.shopify_attributes }}>
+                  <div class="evi__cmedia"{% if b.settings.image %} style="background-image:url('{{ b.settings.image | image_url: width: 900 }}')"{% endif %}>
+                    <span class="evi__badge evi__badge--past">Past</span>
+                  </div>
+                  <div class="evi__cbody">
+                    <div class="evi__cdate mp-cond">{{ b.settings.dates }}</div>
+                    <div class="evi__cname mp-cond">{{ b.settings.name }}</div>
+                    {%- if b.settings.location != blank -%}<div class="evi__cloc">📍 {{ b.settings.location }}</div>{%- endif -%}
+                    {%- if b.settings.description != blank -%}<div class="evi__cdesc">{{ b.settings.description }}</div>{%- endif -%}
+                    {%- if b.settings.page_url != blank -%}
+                      <div class="evi__cfoot"><a class="evi__clink evi__clink--muted mp-cond" href="{{ b.settings.page_url }}">View event &#8594;</a></div>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="evi__empty">No upcoming events at the moment — check back soon.</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MP Events Index",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "GET INVOLVED" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Events & Appearances" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Find MPGames at a show near you — with games to play, buy, and talk about." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background image" }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Event name" },
+        { "type": "text", "id": "dates", "label": "Date(s)", "info": "e.g. 30 December 2026 or 7–11 January 2027" },
+        { "type": "text", "id": "location", "label": "Location", "info": "Venue name, town/city" },
+        { "type": "textarea", "id": "description", "label": "Short description" },
+        { "type": "url", "id": "page_url", "label": "Event page URL" },
+        { "type": "image_picker", "id": "image", "label": "Event image" },
+        { "type": "header", "content": "What MPGames is doing" },
+        { "type": "checkbox", "id": "badge_sale", "label": "Games for sale", "default": false },
+        { "type": "checkbox", "id": "badge_library", "label": "Games library", "default": false },
+        { "type": "checkbox", "id": "badge_advice", "label": "Advice & demos", "default": false },
+        { "type": "header", "content": "Status" },
+        { "type": "checkbox", "id": "is_past", "label": "Past event", "default": false }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["page"] },
+  "presets": [ { "name": "MP Events Index" } ]
+}
+{% endschema %}

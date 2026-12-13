@@ -1,0 +1,127 @@
+{%- comment -%} MPGames Event Library — searchable grid of games available to play at an event. {%- endcomment -%}
+{%- style -%}
+  .mp-evl-{{ section.id }} { font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif; color: #16323f; padding-bottom: 56px; }
+  .mp-evl-{{ section.id }} .evl__head { max-width: 1080px; margin: 0 auto; padding: 48px 28px 0; }
+  .mp-evl-{{ section.id }} .evl__kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #B4530F; margin: 0 0 8px; }
+  .mp-evl-{{ section.id }} .evl__title { font-size: 30px; font-weight: 700; color: #14233A; line-height: 1.1; margin: 0 0 10px; }
+  .mp-evl-{{ section.id }} .evl__sub { font-size: 14.5px; color: #4a443c; line-height: 1.65; max-width: 620px; }
+  .mp-evl-{{ section.id }} .evl__controls { display: flex; align-items: center; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+  .mp-evl-{{ section.id }} .evl__search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2ddd1; border-radius: 9px; padding: 4px 6px 4px 14px; flex: 1; max-width: 420px; }
+  .mp-evl-{{ section.id }} .evl__search input { flex: 1; border: 0; outline: 0; padding: 9px 0; font-size: 13.5px; font-family: inherit; background: transparent; min-width: 0; }
+  .mp-evl-{{ section.id }} .evl__count { font-size: 13px; color: #8a8278; white-space: nowrap; }
+  .mp-evl-{{ section.id }} .evl__grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 12px; max-width: 1080px; margin: 22px auto 0; padding: 0 28px 0; }
+  .mp-evl-{{ section.id }} .evl__card { border: 1px solid #e7ddcb; border-radius: 13px; background: #fff; padding: 15px 15px 17px; box-shadow: 0 1px 2px rgba(20,40,50,.04); display: flex; flex-direction: column; }
+  .mp-evl-{{ section.id }} .evl__card[data-hidden] { display: none; }
+  .mp-evl-{{ section.id }} .evl__cname { font-size: 14.5px; font-weight: 700; color: #14233A; line-height: 1.25; }
+  .mp-evl-{{ section.id }} .evl__cpub { font-size: 11.5px; color: #9b948a; margin-top: 3px; }
+  .mp-evl-{{ section.id }} .evl__cmeta { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .mp-evl-{{ section.id }} .evl__cpill { font-size: 11px; color: #4a6872; background: #edf4f6; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+  .mp-evl-{{ section.id }} .evl__cbgg { display: inline-flex; align-items: center; gap: 3px; background: #2b2233; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .mp-evl-{{ section.id }} .evl__cfoot { margin-top: auto; padding-top: 11px; }
+  .mp-evl-{{ section.id }} .evl__clink { font-size: 12px; color: #f2872f; font-weight: 600; text-decoration: none; }
+  .mp-evl-{{ section.id }} .evl__clink:hover { text-decoration: underline; }
+  .mp-evl-{{ section.id }} .evl__empty { display: none; color: #8a8278; font-size: 14px; padding: 24px 28px; max-width: 1080px; margin: 0 auto; }
+  .mp-evl-{{ section.id }} .evl__empty.is-visible { display: block; }
+  .mp-evl-{{ section.id }} .evl__placeholder { color: #8a8278; font-size: 13px; padding: 20px 28px; }
+  @media (max-width: 749px) {
+    .mp-evl-{{ section.id }} .evl__head { padding: 32px 16px 0; }
+    .mp-evl-{{ section.id }} .evl__grid { padding: 0 16px; grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); }
+    .mp-evl-{{ section.id }} .evl__empty { padding: 16px 16px; }
+  }
+{%- endstyle -%}
+
+{%- assign game_blocks = section.blocks | where: 'type', 'game' -%}
+
+<div class="mp-evl-{{ section.id }}">
+  <div class="evl__head">
+    {%- if section.settings.kicker != blank -%}<div class="evl__kicker mp-cond">{{ section.settings.kicker }}</div>{%- endif -%}
+    <h2 class="evl__title mp-cond">{{ section.settings.title | default: 'Games library' }}</h2>
+    {%- if section.settings.subtitle != blank -%}<div class="evl__sub">{{ section.settings.subtitle }}</div>{%- endif -%}
+    {%- if game_blocks.size > 0 -%}
+      <div class="evl__controls">
+        <div class="evl__search">
+          <span style="color:#a39c92;font-size:15px">&#128269;</span>
+          <input type="search" data-evl-search placeholder="Search games…" aria-label="Search the library">
+        </div>
+        <div class="evl__count" data-evl-count>{{ game_blocks.size }} {{ game_blocks.size | pluralize: 'game', 'games' }}</div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if game_blocks.size > 0 -%}
+    <div class="evl__grid" data-evl-grid>
+      {%- for b in game_blocks -%}
+        <div class="evl__card" data-evl-game="{{ b.settings.name | downcase | escape }}" {{ b.shopify_attributes }}>
+          <div class="evl__cname mp-cond">{{ b.settings.name }}</div>
+          {%- if b.settings.publisher != blank -%}<div class="evl__cpub">{{ b.settings.publisher }}</div>{%- endif -%}
+          {%- assign has_meta = false -%}
+          {%- if b.settings.players != blank or b.settings.play_time != blank or b.settings.bgg_score != blank -%}{%- assign has_meta = true -%}{%- endif -%}
+          {%- if has_meta -%}
+            <div class="evl__cmeta">
+              {%- if b.settings.players != blank -%}<span class="evl__cpill">👥 {{ b.settings.players }}</span>{%- endif -%}
+              {%- if b.settings.play_time != blank -%}<span class="evl__cpill">⏱ {{ b.settings.play_time }}</span>{%- endif -%}
+              {%- if b.settings.bgg_score != blank -%}<span class="evl__cbgg">BGG {{ b.settings.bgg_score }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if b.settings.product_url != blank -%}
+            <div class="evl__cfoot"><a class="evl__clink" href="{{ b.settings.product_url }}">View in shop &#8594;</a></div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="evl__empty" data-evl-empty>No games match your search.</div>
+  {%- elsif request.design_mode -%}
+    <div class="evl__placeholder">Add game blocks to populate the library — use the "+" button in the sidebar.</div>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.mp-evl-{{ section.id }}');
+    if (!root) return;
+    var input = root.querySelector('[data-evl-search]');
+    var grid = root.querySelector('[data-evl-grid]');
+    var empty = root.querySelector('[data-evl-empty]');
+    var counter = root.querySelector('[data-evl-count]');
+    if (!input || !grid) return;
+    input.addEventListener('input', function () {
+      var query = input.value.trim().toLowerCase();
+      var visible = 0;
+      grid.querySelectorAll('[data-evl-game]').forEach(function (card) {
+        var match = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+        card.toggleAttribute('data-hidden', !match);
+        if (match) visible++;
+      });
+      if (counter) counter.textContent = visible + (visible === 1 ? ' game' : ' games');
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MP Event Library",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "WHAT WE'RE BRINGING" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Games library" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle" }
+  ],
+  "blocks": [
+    {
+      "type": "game",
+      "name": "Game",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Game name" },
+        { "type": "text", "id": "publisher", "label": "Publisher (optional)" },
+        { "type": "text", "id": "players", "label": "Player count (optional)", "info": "e.g. 2–5 players" },
+        { "type": "text", "id": "play_time", "label": "Play time (optional)", "info": "e.g. 60–90 min" },
+        { "type": "text", "id": "bgg_score", "label": "BGG score (optional)", "info": "e.g. 7.8" },
+        { "type": "url", "id": "product_url", "label": "Shop page URL (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 70,
+  "enabled_on": { "templates": ["page"] },
+  "presets": [ { "name": "MP Event Library" } ]
+}
+{% endschema %}

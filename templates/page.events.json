@@ -1,0 +1,53 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mp_events_index": {
+      "type": "mp-events-index",
+      "blocks": {
+        "cheadle_boardroom": {
+          "type": "event",
+          "settings": {
+            "name": "Cheadle Board Room",
+            "dates": "30 December 2026",
+            "location": "St Marks Church, Bredbury",
+            "description": "MPGames will be at the Cheadle Board Room Christmas session with games to play, games for sale, and advice on finding your next favourite. Come and try something new before the new year.",
+            "page_url": "/pages/cheadle-boardroom-dec-2026",
+            "badge_sale": true,
+            "badge_advice": true,
+            "badge_library": false,
+            "is_past": false
+          }
+        },
+        "ribble_con_2027": {
+          "type": "event",
+          "settings": {
+            "name": "Ribble Con 2027",
+            "dates": "7–11 January 2027",
+            "location": "Ribble Con",
+            "description": "MPGames is running the games library at Ribble Con 2027 — a large collection of titles for attendees to borrow and play throughout the five-day convention.",
+            "page_url": "/pages/ribble-con-2027",
+            "badge_library": true,
+            "badge_sale": false,
+            "badge_advice": false,
+            "is_past": false
+          }
+        }
+      },
+      "block_order": ["cheadle_boardroom", "ribble_con_2027"],
+      "settings": {
+        "kicker": "GET INVOLVED",
+        "title": "Events & Appearances",
+        "subtitle": "Find MPGames at a show near you — with games to play, buy, and talk about."
+      }
+    }
+  },
+  "order": ["mp_events_index"]
+}

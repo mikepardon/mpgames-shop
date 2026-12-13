@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mp_event_detail": {
+      "type": "mp-event-detail",
+      "blocks": {
+        "do1": {
+          "type": "doing",
+          "settings": {
+            "icon": "🛒",
+            "title": "Games for sale",
+            "body": "Browse a hand-picked selection of titles from the MPGames catalogue. Cash and card accepted on the day."
+          }
+        },
+        "do2": {
+          "type": "doing",
+          "settings": {
+            "icon": "🎲",
+            "title": "Games to play",
+            "body": "We'll have games set up and ready to go. Try something before you buy — or just play for the fun of it."
+          }
+        },
+        "do3": {
+          "type": "doing",
+          "settings": {
+            "icon": "💬",
+            "title": "Advice & guidance",
+            "body": "Not sure what to play next? We know the catalogue inside-out and love a good recommendation. Just ask."
+          }
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Cheadle Board Room?",
+            "answer": "<p>Cheadle Board Room is a welcoming board gaming meetup in the Stockport area, open to players of every level — whether you've never played anything beyond Monopoly or you've got a shelf of unplayed Kickstarters. The 30th December session is a relaxed end-of-year gathering and a great chance to try something new before the new year.</p>"
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it free to attend?",
+            "answer": "<p>Cheadle Board Room events are free to attend. The games MPGames brings are available to play at no charge on the day — and if you fall in love with something, you can buy it from us there and then.</p>"
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "What games will MPGames have for sale?",
+            "answer": "<p>We'll be bringing a selection from our current catalogue — a mix of crowd-pleasing favourites and lesser-known gems worth discovering. Stock on the day is limited, so if there's something specific you'd like, get in touch beforehand or order online for home delivery.</p>"
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to book a place?",
+            "answer": "<p>Check the Cheadle Board Room's own channels for any booking requirements — the event organisers manage attendance directly. No pre-booking is needed specifically to browse or buy from MPGames on the day.</p>"
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "Where exactly is it?",
+            "answer": "<p>The event is at St Marks Church, Bredbury, Stockport. The Cheadle Board Room organisers will share specific directions and any parking information closer to the event.</p>"
+          }
+        },
+        "faq6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I pay by card?",
+            "answer": "<p>Yes — we accept card as well as cash on the day.</p>"
+          }
+        },
+        "faq7": {
+          "type": "faq",
+          "settings": {
+            "question": "I'm new to modern board games. Will I be overwhelmed?",
+            "answer": "<p>Not at all — this is exactly the kind of event that's great for newcomers. We can point you to approachable games, explain the basics, and help you find something that fits your group and how long you've got. Modern board games are far more accessible than their reputation suggests.</p>"
+          }
+        }
+      },
+      "block_order": ["do1", "do2", "do3", "faq1", "faq2", "faq3", "faq4", "faq5", "faq6", "faq7"],
+      "settings": {
+        "kicker": "MPGAMES AT",
+        "title": "Cheadle Board Room",
+        "dates": "30 December 2026",
+        "location": "St Marks Church, Bredbury",
+        "badge_sale": true,
+        "badge_advice": true,
+        "badge_library": false,
+        "about_kicker": "ABOUT THE EVENT",
+        "about_heading": "What is Cheadle Board Room?",
+        "about_body": "<p>Cheadle Board Room is a regular board gaming community that meets in the Stockport area and welcomes players of all backgrounds and experience levels. The 30th December session is a relaxed, end-of-year gathering — a great excuse to get a game to the table before the new year.</p><p>MPGames will be there for the whole session. Come and try something from our collection, pick up a game to take home, or just have a conversation about what's worth playing.</p>",
+        "doing_kicker": "MPGAMES WILL BE THERE",
+        "doing_heading": "What we're doing on the day",
+        "faq_kicker": "QUESTIONS",
+        "faq_heading": "Frequently asked questions",
+        "cta_title": "Browse the MPGames catalogue",
+        "cta_text": "Order online for home delivery, or find us at Cheadle Board Room on 30 December.",
+        "cta_label": "Shop now",
+        "cta_url": "/collections/all-games"
+      }
+    }
+  },
+  "order": ["mp_event_detail"]
+}

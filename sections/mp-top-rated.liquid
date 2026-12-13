@@ -64,7 +64,15 @@
             assign rated_products = collections.all.products
           endif
           assign keyed = ''
+          assign min_ratings = section.settings.min_ratings_count | default: 100
           for p in rated_products
+            assign ratings_count = p.metafields.custom.bgg_ratings_count.value | default: 0
+            if ratings_count < min_ratings
+              continue
+            endif
+            unless p.available
+              continue
+            endunless
             assign r = p.metafields.custom.bgg_rating.value | default: 0 | times: 10 | round | plus: 100000
             assign keyed = keyed | append: r | append: '|' | append: p.handle | append: ','
           endfor
@@ -137,6 +145,7 @@
   "settings": [
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Cards are sorted automatically by BGG rating (highest first) and numbered." },
     { "type": "range", "id": "products_to_show", "min": 4, "max": 16, "step": 1, "label": "Products to show", "default": 8 },
+    { "type": "range", "id": "min_ratings_count", "min": 0, "max": 500, "step": 25, "label": "Minimum BGG ratings count", "default": 100, "info": "Hide games with fewer ratings — filters out new titles whose score may be skewed." },
     { "type": "text", "id": "title", "label": "Title", "default": "Highest rated on BGG" },
     { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "The board game community's top-scoring titles" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "See full ranking" },
