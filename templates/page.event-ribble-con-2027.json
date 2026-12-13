@@ -176,7 +176,7 @@
         "g53": { "type": "game", "settings": { "name": "Skullduggery", "players": "2–4 players", "play_time": "30 min" } },
         "g54": { "type": "game", "settings": { "name": "Port Royal", "players": "2–5 players", "play_time": "20–50 min" } },
         "g55": { "type": "game", "settings": { "name": "Cockroach Poker", "players": "2–6 players", "play_time": "20 min" } },
-        "g56": { "type": "game", "settings": { "name": "Don't Let it Die", "players": "1–4 players", "play_time": "45–90 min" } },
+        "g56": { "type": "game", "settings": { "name": "Don't Let it Die", "players": "2–5 players", "play_time": "15 min" } },
         "g57": { "type": "game", "settings": { "name": "Pokemon Labyrinth", "players": "2–4 players", "play_time": "20–30 min" } },
         "g58": { "type": "game", "settings": { "name": "Pokemon Monopoly", "players": "2–6 players", "play_time": "60+ min", "product_url": "/products/monopoly-pokemon-edition-paldea-region" } },
         "g59": { "type": "game", "settings": { "name": "Skyrockets", "players": "2–5 players", "play_time": "10–15 min" } },
