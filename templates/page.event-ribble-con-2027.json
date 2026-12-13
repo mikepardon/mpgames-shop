@@ -136,13 +136,19 @@
         "g01": {
           "type": "game",
           "settings": {
-            "name": "No Thanks"
+            "name": "No Thanks",
+            "players": "3–7 players",
+            "play_time": "20 min",
+            "product_url": "/products/no-thanks"
           }
         },
         "g02": {
           "type": "game",
           "settings": {
-            "name": "Saboteur"
+            "name": "Saboteur",
+            "players": "3–10 players",
+            "play_time": "30 min",
+            "product_url": "/products/saboteur"
           }
         },
         "g03": {
@@ -154,169 +160,224 @@
         "g04": {
           "type": "game",
           "settings": {
-            "name": "Space Base"
+            "name": "Space Base",
+            "players": "2–5 players",
+            "play_time": "60 min"
           }
         },
         "g05": {
           "type": "game",
           "settings": {
-            "name": "Welcome to the Moon"
+            "name": "Welcome to the Moon",
+            "players": "1–6 players",
+            "play_time": "25–80 min"
           }
         },
         "g06": {
           "type": "game",
           "settings": {
-            "name": "Don't Fall for it"
+            "name": "Don't Fall for it",
+            "product_url": "/products/dont-fall-for-it"
           }
         },
         "g07": {
           "type": "game",
           "settings": {
-            "name": "Bears vs Babies"
+            "name": "Bears vs Babies",
+            "players": "2–5 players",
+            "play_time": "15–20 min",
+            "product_url": "/products/bears-v-babies"
           }
         },
         "g08": {
           "type": "game",
           "settings": {
-            "name": "Magical Athlete"
+            "name": "Magical Athlete",
+            "players": "2–6 players",
+            "play_time": "30–45 min",
+            "product_url": "/products/magical-athlete"
           }
         },
         "g09": {
           "type": "game",
           "settings": {
-            "name": "Hot Streak"
+            "name": "Hot Streak",
+            "players": "3–8 players",
+            "play_time": "30–45 min",
+            "product_url": "/products/hot-streak"
           }
         },
         "g10": {
           "type": "game",
           "settings": {
-            "name": "Sagrada"
+            "name": "Sagrada",
+            "players": "1–4 players",
+            "play_time": "30–45 min"
           }
         },
         "g11": {
           "type": "game",
           "settings": {
-            "name": "Pac-Man Quoridor"
+            "name": "Pac-Man Quoridor",
+            "players": "2 players",
+            "play_time": "15–30 min",
+            "product_url": "/products/quoridor-pac-man"
           }
         },
         "g12": {
           "type": "game",
           "settings": {
-            "name": "Maybe.Not.Perfect"
+            "name": "Maybe.Not.Perfect",
+            "product_url": "/products/maybe-not-perfect"
           }
         },
         "g13": {
           "type": "game",
           "settings": {
-            "name": "Phantom Ink"
+            "name": "Phantom Ink",
+            "players": "2–8 players",
+            "play_time": "30 min"
           }
         },
         "g14": {
           "type": "game",
           "settings": {
-            "name": "Arschmallows"
+            "name": "Arschmallows",
+            "players": "3–8 players",
+            "play_time": "15 min"
           }
         },
         "g15": {
           "type": "game",
           "settings": {
-            "name": "Not Alone"
+            "name": "Not Alone",
+            "players": "2–7 players",
+            "play_time": "30–45 min"
           }
         },
         "g16": {
           "type": "game",
           "settings": {
-            "name": "Toy Battle"
+            "name": "Toy Battle",
+            "product_url": "/products/toy-battle"
           }
         },
         "g17": {
           "type": "game",
           "settings": {
-            "name": "Medici"
+            "name": "Medici",
+            "players": "2–6 players",
+            "play_time": "60 min"
           }
         },
         "g18": {
           "type": "game",
           "settings": {
-            "name": "Drillers"
+            "name": "Drillers",
+            "product_url": "/products/drillers"
           }
         },
         "g19": {
           "type": "game",
           "settings": {
-            "name": "6 Nimmt"
+            "name": "6 Nimmt",
+            "players": "2–10 players",
+            "play_time": "45 min",
+            "product_url": "/products/6-nimmt-30th-anniversary-edition"
           }
         },
         "g20": {
           "type": "game",
           "settings": {
-            "name": "Codenames: Marvel"
+            "name": "Codenames: Marvel",
+            "players": "2–8 players",
+            "play_time": "15–30 min"
           }
         },
         "g21": {
           "type": "game",
           "settings": {
-            "name": "Wispwood"
+            "name": "Wispwood",
+            "product_url": "/products/wispwood"
           }
         },
         "g22": {
           "type": "game",
           "settings": {
-            "name": "The Gang"
+            "name": "The Gang",
+            "players": "1–5 players",
+            "play_time": "20 min",
+            "product_url": "/products/the-gang-card-game"
           }
         },
         "g23": {
           "type": "game",
           "settings": {
-            "name": "Dumb Questions to ask your friends"
+            "name": "Dumb Questions to ask your friends",
+            "product_url": "/products/dumb-questions-to-ask-your-friends"
           }
         },
         "g24": {
           "type": "game",
           "settings": {
-            "name": "Forest Shuffle"
+            "name": "Forest Shuffle",
+            "players": "2–5 players",
+            "play_time": "40–60 min"
           }
         },
         "g25": {
           "type": "game",
           "settings": {
-            "name": "Hues and Cues"
+            "name": "Hues and Cues",
+            "players": "3–10 players",
+            "play_time": "30 min"
           }
         },
         "g26": {
           "type": "game",
           "settings": {
-            "name": "Secret Hitler"
+            "name": "Secret Hitler",
+            "players": "5–10 players",
+            "play_time": "45 min",
+            "product_url": "/products/secret-hitler"
           }
         },
         "g27": {
           "type": "game",
           "settings": {
-            "name": "Greylune"
+            "name": "Greylune",
+            "product_url": "/products/greylune"
           }
         },
         "g28": {
           "type": "game",
           "settings": {
-            "name": "Wizard's Cup"
+            "name": "Wizard's Cup",
+            "product_url": "/products/wizards-cup"
           }
         },
         "g29": {
           "type": "game",
           "settings": {
-            "name": "Perudo"
+            "name": "Perudo",
+            "players": "2–6 players",
+            "play_time": "20–30 min"
           }
         },
         "g30": {
           "type": "game",
           "settings": {
-            "name": "Machi Koro"
+            "name": "Machi Koro",
+            "players": "2–4 players",
+            "play_time": "30 min"
           }
         },
         "g31": {
           "type": "game",
           "settings": {
-            "name": "Machi Koro 2"
+            "name": "Machi Koro 2",
+            "players": "2–5 players",
+            "play_time": "45 min"
           }
         },
         "g32": {
@@ -328,73 +389,98 @@
         "g33": {
           "type": "game",
           "settings": {
-            "name": "Horrified"
+            "name": "Horrified",
+            "players": "1–5 players",
+            "play_time": "60 min"
           }
         },
         "g34": {
           "type": "game",
           "settings": {
-            "name": "Finspan"
+            "name": "Finspan",
+            "players": "1–4 players",
+            "play_time": "60–90 min"
           }
         },
         "g35": {
           "type": "game",
           "settings": {
-            "name": "Lost Ruins of Arnak"
+            "name": "Lost Ruins of Arnak",
+            "players": "1–4 players",
+            "play_time": "30–120 min",
+            "product_url": "/products/lost-ruins-of-arnak"
           }
         },
         "g36": {
           "type": "game",
           "settings": {
-            "name": "Worms: The Board Game"
+            "name": "Worms: The Board Game",
+            "players": "2–4 players",
+            "play_time": "45–60 min"
           }
         },
         "g37": {
           "type": "game",
           "settings": {
-            "name": "King of the Dice"
+            "name": "King of the Dice",
+            "players": "2–6 players",
+            "play_time": "30–45 min"
           }
         },
         "g38": {
           "type": "game",
           "settings": {
-            "name": "Colour Brain"
+            "name": "Colour Brain",
+            "players": "2–20 players",
+            "play_time": "25 min"
           }
         },
         "g39": {
           "type": "game",
           "settings": {
-            "name": "Planet Unknown"
+            "name": "Planet Unknown",
+            "players": "1–6 players",
+            "play_time": "60–80 min"
           }
         },
         "g40": {
           "type": "game",
           "settings": {
-            "name": "Fungi"
+            "name": "Fungi",
+            "players": "2 players",
+            "play_time": "20 min"
           }
         },
         "g41": {
           "type": "game",
           "settings": {
-            "name": "Life in Reterra"
+            "name": "Life in Reterra",
+            "players": "1–4 players",
+            "play_time": "45–75 min"
           }
         },
         "g42": {
           "type": "game",
           "settings": {
-            "name": "7 Wonders"
+            "name": "7 Wonders",
+            "players": "3–7 players",
+            "play_time": "30 min"
           }
         },
         "g43": {
           "type": "game",
           "settings": {
-            "name": "7 Wonders Duel"
+            "name": "7 Wonders Duel",
+            "players": "2 players",
+            "play_time": "30 min"
           }
         },
         "g44": {
           "type": "game",
           "settings": {
-            "name": "Air, Land and Sea"
+            "name": "Air, Land and Sea",
+            "players": "2 players",
+            "play_time": "20 min"
           }
         },
         "g45": {
@@ -406,7 +492,9 @@
         "g46": {
           "type": "game",
           "settings": {
-            "name": "King of Tokyo"
+            "name": "King of Tokyo",
+            "players": "2–6 players",
+            "play_time": "30 min"
           }
         },
         "g47": {
@@ -418,31 +506,42 @@
         "g48": {
           "type": "game",
           "settings": {
-            "name": "Dice Forge"
+            "name": "Dice Forge",
+            "players": "2–4 players",
+            "play_time": "45 min"
           }
         },
         "g49": {
           "type": "game",
           "settings": {
-            "name": "5 Minute Dungeon"
+            "name": "5 Minute Dungeon",
+            "players": "2–5 players",
+            "play_time": "5 min"
           }
         },
         "g50": {
           "type": "game",
           "settings": {
-            "name": "Mysterium Park"
+            "name": "Mysterium Park",
+            "players": "2–6 players",
+            "play_time": "42 min"
           }
         },
         "g51": {
           "type": "game",
           "settings": {
-            "name": "Patchwork"
+            "name": "Patchwork",
+            "players": "2 players",
+            "play_time": "15–30 min"
           }
         },
         "g52": {
           "type": "game",
           "settings": {
-            "name": "Courtisans"
+            "name": "Courtisans",
+            "players": "2–6 players",
+            "play_time": "15–30 min",
+            "product_url": "/products/courtisans"
           }
         },
         "g53": {
@@ -454,13 +553,17 @@
         "g54": {
           "type": "game",
           "settings": {
-            "name": "Port Royal"
+            "name": "Port Royal",
+            "players": "2–5 players",
+            "play_time": "20–50 min"
           }
         },
         "g55": {
           "type": "game",
           "settings": {
-            "name": "Cockroach Poker"
+            "name": "Cockroach Poker",
+            "players": "2–6 players",
+            "play_time": "20 min"
           }
         },
         "g56": {
@@ -472,13 +575,18 @@
         "g57": {
           "type": "game",
           "settings": {
-            "name": "Pokemon Labyrinth"
+            "name": "Pokemon Labyrinth",
+            "players": "2–4 players",
+            "play_time": "20–30 min"
           }
         },
         "g58": {
           "type": "game",
           "settings": {
-            "name": "Pokemon Monopoly"
+            "name": "Pokemon Monopoly",
+            "players": "2–6 players",
+            "play_time": "60+ min",
+            "product_url": "/products/monopoly-pokemon-edition-paldea-region"
           }
         },
         "g59": {
@@ -490,31 +598,42 @@
         "g60": {
           "type": "game",
           "settings": {
-            "name": "Takenoko"
+            "name": "Takenoko",
+            "players": "2–4 players",
+            "play_time": "45–60 min"
           }
         },
         "g61": {
           "type": "game",
           "settings": {
-            "name": "Ticket to Ride: New York"
+            "name": "Ticket to Ride: New York",
+            "players": "2–4 players",
+            "play_time": "10–15 min"
           }
         },
         "g62": {
           "type": "game",
           "settings": {
-            "name": "Dune Imperium"
+            "name": "Dune Imperium",
+            "players": "1–4 players",
+            "play_time": "60–120 min"
           }
         },
         "g63": {
           "type": "game",
           "settings": {
-            "name": "A Gentle Rain"
+            "name": "A Gentle Rain",
+            "players": "1 player",
+            "play_time": "20 min",
+            "product_url": "/products/a-gentle-rain"
           }
         },
         "g64": {
           "type": "game",
           "settings": {
-            "name": "Rivals for Catan"
+            "name": "Rivals for Catan",
+            "players": "2 players",
+            "play_time": "45–75 min"
           }
         }
       },
