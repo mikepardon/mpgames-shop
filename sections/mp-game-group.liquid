@@ -229,7 +229,7 @@
       unless gh_base
         assign gh_base = product
       endunless
-    elsif product.type == 'Expansion'
+    elsif product.type == 'Board Game Expansion' or product.type == 'Board Game Expansion+Standalone'
       assign gh_exp_count = gh_exp_count | plus: 1
     elsif product.type == 'Board Game Insert'
       assign gh_insert_count = gh_insert_count | plus: 1
@@ -330,7 +330,7 @@
             </div>
           {%- endif -%}
           {%- for product in collection.products -%}
-            {%- if product.type == 'Expansion' -%}
+            {%- if product.type == 'Board Game Expansion' or product.type == 'Board Game Expansion+Standalone' -%}
               <div class="gh__shelf-row" data-shelf-item data-handle="{{ product.handle }}" data-on="false">
                 <span class="gh__shelf-name">{{ product.title }}</span>
                 <button class="gh__shelf-add" type="button" aria-pressed="false">Add</button>
@@ -345,7 +345,7 @@
             <button class="gh__shelf-pill" type="button" data-shelf-pill data-handle="base" data-on="true" aria-pressed="true">{{ gh_base.title }}</button>
           {%- endif -%}
           {%- for product in collection.products -%}
-            {%- if product.type == 'Expansion' -%}
+            {%- if product.type == 'Board Game Expansion' or product.type == 'Board Game Expansion+Standalone' -%}
               <button class="gh__shelf-pill" type="button" data-shelf-pill data-handle="{{ product.handle }}" data-on="false" aria-pressed="false">{{ product.title }}</button>
             {%- endif -%}
           {%- endfor -%}
@@ -480,7 +480,7 @@
         </div>
         <div class="gh__grid gh__grid--2">
           {%- for product in collection.products -%}
-            {%- if product.type != 'Expansion' -%}{%- continue -%}{%- endif -%}
+            {%- unless product.type == 'Board Game Expansion' or product.type == 'Board Game Expansion+Standalone' -%}{%- continue -%}{%- endunless -%}
             {%- liquid
               assign ex_sale = false
               if product.compare_at_price > product.price
@@ -496,6 +496,7 @@
                   {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.title, loading: 'lazy', widths: '400,800', width: 400, height: 300 }}
                 {%- endif -%}
               </a>
+              <div class="gh__card-body">
               <div class="gh__card-body">
                 <div class="gh__card-eyebrow mp-cond">{{ product.type | upcase }}{%- if ex_year != blank %} · {{ ex_year }}{%- endif -%}</div>
                 <a class="gh__card-name" href="{{ product.url }}">{{ product.title }}</a>
@@ -552,6 +553,7 @@
               endif
               assign ins_pre = product.metafields.custom.is_preorder.value
 
+              # Build fits-games attribute (handles) from insert_for_game metafield
               assign ins_fits = ''
               assign ins_fits_label = ''
               assign ins_game_list = product.metafields.custom.insert_for_game.value
@@ -705,9 +707,9 @@
           <p class="gh__section-kicker mp-cond">{{ section.settings.accessories_kicker | default: 'At the table' }}</p>
           <h2 class="gh__section-title mp-cond">Accessories</h2>
         </div>
-        <div class="gh__grid gh__grid--2">
+        <div class="gh__grid gh__grid--{{ section.settings.accessories_cols | default: '3' }}">
           {%- for product in collection.products -%}
-            {%- if product.type == 'Board Game' or product.type == 'Expansion' or product.type == 'Board Game Insert' -%}{%- continue -%}{%- endif -%}
+            {%- if product.type == 'Board Game' or product.type == 'Board Game Expansion' or product.type == 'Board Game Expansion+Standalone' or product.type == 'Board Game Insert' -%}{%- continue -%}{%- endif -%}
             {%- liquid
               assign ac_sale = false
               if product.compare_at_price > product.price
@@ -715,7 +717,7 @@
               endif
               assign ac_pre = product.metafields.custom.is_preorder.value
             -%}
-            <article class="gh__card js-addon" data-fits="base">
+            <article class="gh__card{%- if section.settings.accessories_show_fits %} js-addon{% endif %}"{% if section.settings.accessories_show_fits %} data-fits="base"{% endif %}>
               <a class="gh__card-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
                 {%- if product.featured_image -%}
                   {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.title, loading: 'lazy', widths: '400,800', width: 400, height: 300 }}
@@ -727,10 +729,12 @@
                 {%- if product.description != blank -%}
                   <p class="gh__card-desc">{{ product.description | strip_html | truncatewords: 18 }}</p>
                 {%- endif -%}
-                <div class="gh__fits js-fits-badge" aria-live="polite">
-                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F7A4A"/><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                  Fits your copy
-                </div>
+                {%- if section.settings.accessories_show_fits -%}
+                  <div class="gh__fits js-fits-badge" aria-live="polite">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F7A4A"/><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    Fits your copy
+                  </div>
+                {%- endif -%}
                 {%- if ac_pre -%}
                   <div class="gh__card-status" style="color:#B4530F"><span class="gh__card-dot" style="background:#F59A3A"></span>Pre-order</div>
                 {%- elsif product.available == false -%}
@@ -862,6 +866,7 @@
   function updateFits() {
     var addons = sectionEl.querySelectorAll('.js-addon');
     var fitting = 0;
+    var total = addons.length;
 
     addons.forEach(function (card) {
       var fitsAttr = card.dataset.fits || '';
@@ -1033,6 +1038,27 @@
       "id": "accessories_kicker",
       "label": "Accessories — kicker",
       "default": "At the table"
+    },
+    {
+      "type": "header",
+      "content": "Accessories grid"
+    },
+    {
+      "type": "select",
+      "id": "accessories_cols",
+      "label": "Columns",
+      "options": [
+        {"value": "2", "label": "2 columns"},
+        {"value": "3", "label": "3 columns"}
+      ],
+      "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "accessories_show_fits",
+      "label": "Show 'Fits your copy' badge",
+      "default": false,
+      "info": "Enable only for accessories specific to this game. Leave off for generic items."
     }
   ],
   "presets": [
