@@ -1,0 +1,1044 @@
+{%- comment -%}
+  mp-game-group.liquid
+  Game Hub collection page. URL: /collections/game-group-{handle}
+
+  Products within the collection are filtered by type:
+    "Board Game"        → The game section
+    "Expansion"         → Expansions section
+    "Board Game Insert" → Inserts & storage section
+    anything else       → Accessories section
+
+  Collection metafields used (custom.*):
+    game_edition       — single_line_text, e.g. "Fourth Edition"
+    sleeve_guide       — json: [{card_type,source,source_id,size_mm,count,sleeve_url}]
+                         source_id is "base" for base-game cards, or the expansion's
+                         product handle for expansion-specific cards.
+    inserts_collection — single_line_text: collection handle for the "All inserts" link
+
+  The shelf widget tracks which boxes the user owns (base game + expansions) in
+  localStorage and updates "Fits your copy" badges live on the page. Each insert
+  card carries data-fits="base,expansion-handle,…" derived from the insert's
+  custom.insert_for_game metafield (list.product_reference).
+{%- endcomment -%}
+
+{%- style -%}
+  /* ── Root ─────────────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} { background: #FBF7F0; font-family: 'Barlow', ui-sans-serif, system-ui, sans-serif; color: #14233A; overflow-x: clip; }
+  .mp-gh-{{ section.id }} .gh__wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Breadcrumb ────────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__crumb { padding: 16px 0 0; font-size: 13px; color: #4F5D70; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .mp-gh-{{ section.id }} .gh__crumb a { color: #4F5D70; text-decoration: none; }
+  .mp-gh-{{ section.id }} .gh__crumb a:hover { color: #B4530F; }
+
+  /* ── Hero ──────────────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__hero { margin-top: 16px; border-radius: 24px; background: #14233A; padding: 36px 44px 40px; display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 40px; align-items: start; overflow: hidden; }
+  .mp-gh-{{ section.id }} .gh__hero-left { display: flex; flex-direction: column; gap: 14px; }
+  .mp-gh-{{ section.id }} .gh__hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #F5B841; margin: 0; }
+  .mp-gh-{{ section.id }} .gh__hero-title { margin: 0; font-size: clamp(44px,6vw,88px); font-weight: 800; line-height: .92; text-transform: uppercase; color: #fff; }
+  .mp-gh-{{ section.id }} .gh__hero-desc { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.8); max-width: 480px; }
+  .mp-gh-{{ section.id }} .gh__hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mp-gh-{{ section.id }} .gh__badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .mp-gh-{{ section.id }} .gh__badge--bgg { background: rgba(245,184,65,.12); border-color: rgba(245,184,65,.3); color: #F5B841; }
+
+  /* ── Shelf widget ──────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__shelf { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .mp-gh-{{ section.id }} .gh__shelf-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 0; }
+  .mp-gh-{{ section.id }} .gh__shelf-hint { font-size: 13px; color: rgba(255,255,255,.65); margin: 0; }
+  .mp-gh-{{ section.id }} .gh__shelf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+  .mp-gh-{{ section.id }} .gh__shelf-row[data-on="true"] { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); }
+  .mp-gh-{{ section.id }} .gh__shelf-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.9); flex: 1; min-width: 0; }
+  .mp-gh-{{ section.id }} .gh__shelf-check { width: 20px; height: 20px; border-radius: 999px; background: #1F7A4A; border: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .mp-gh-{{ section.id }} .gh__shelf-add { font-size: 13px; font-weight: 700; color: #F5B841; background: 0; border: 1.5px solid rgba(245,184,65,.5); border-radius: 8px; padding: 5px 12px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+  .mp-gh-{{ section.id }} .gh__shelf-add:hover, .mp-gh-{{ section.id }} .gh__shelf-row[data-on="true"] .gh__shelf-add { background: rgba(245,184,65,.15); border-color: #F5B841; }
+  .mp-gh-{{ section.id }} [data-on="true"] .gh__shelf-add { color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
+  .mp-gh-{{ section.id }} .gh__shelf-tally { font-size: 13px; color: rgba(255,255,255,.65); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mp-gh-{{ section.id }} .gh__shelf-tally b { color: #fff; }
+  .mp-gh-{{ section.id }} .gh__shelf-show { font-size: 13px; font-weight: 600; color: #F5B841; text-decoration: none; white-space: nowrap; }
+  .mp-gh-{{ section.id }} .gh__shelf-show:hover { text-decoration: underline; }
+
+  /* Mobile shelf pills (replaces desktop widget rows on small screens) */
+  .mp-gh-{{ section.id }} .gh__shelf-pills { display: none; flex-wrap: wrap; gap: 8px; }
+  .mp-gh-{{ section.id }} .gh__shelf-pill { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.8); background: rgba(255,255,255,.07); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  .mp-gh-{{ section.id }} .gh__shelf-pill[data-on="true"] { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5); color: #fff; }
+
+  /* ── Tab nav ───────────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__tabs-wrap { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid #ECE3D3; margin-top: 28px; }
+  .mp-gh-{{ section.id }} .gh__tabs { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .mp-gh-{{ section.id }} .gh__tabs::-webkit-scrollbar { display: none; }
+  .mp-gh-{{ section.id }} .gh__tab { display: inline-flex; align-items: center; gap: 7px; padding: 14px 20px; font-size: 14px; font-weight: 700; color: #6A7686; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; cursor: pointer; background: 0; border-top: 0; border-left: 0; border-right: 0; border-radius: 0; font-family: inherit; }
+  .mp-gh-{{ section.id }} .gh__tab:hover { color: #14233A; }
+  .mp-gh-{{ section.id }} .gh__tab.is-active { color: #14233A; border-bottom-color: #E8640C; }
+  .mp-gh-{{ section.id }} .gh__tab-count { background: #ECE3D3; color: #4F5D70; border-radius: 999px; font-size: 11px; font-weight: 800; padding: 2px 7px; line-height: 1.4; }
+  .mp-gh-{{ section.id }} .gh__tab.is-active .gh__tab-count { background: #FDE9D4; color: #B4530F; }
+
+  /* ── Section layout ────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__section { padding: 56px 0; border-bottom: 1px solid #ECE3D3; }
+  .mp-gh-{{ section.id }} .gh__section:last-of-type { border-bottom: 0; }
+  .mp-gh-{{ section.id }} .gh__section-head { margin-bottom: 28px; }
+  .mp-gh-{{ section.id }} .gh__section-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #B4530F; margin: 0 0 8px; }
+  .mp-gh-{{ section.id }} .gh__section-title { margin: 0; font-size: clamp(28px,3.5vw,44px); font-weight: 800; text-transform: uppercase; line-height: .95; color: #14233A; }
+  .mp-gh-{{ section.id }} .gh__section-sub { margin: 10px 0 0; font-size: 15px; color: #4F5D70; line-height: 1.6; max-width: 560px; }
+  .mp-gh-{{ section.id }} .gh__section-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mp-gh-{{ section.id }} .gh__see-all { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #B4530F; text-decoration: none; white-space: nowrap; align-self: flex-end; padding-bottom: 4px; }
+  .mp-gh-{{ section.id }} .gh__see-all:hover { text-decoration: underline; }
+
+  /* ── The Game (horizontal card) ────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__game-card { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 40px; align-items: start; background: #fff; border: 1px solid #ECE3D3; border-radius: 20px; overflow: hidden; }
+  .mp-gh-{{ section.id }} .gh__game-media { background: #F3EDE2; min-height: 320px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .mp-gh-{{ section.id }} .gh__game-media img { max-width: calc(100% - 40px); max-height: 280px; object-fit: contain; }
+  .mp-gh-{{ section.id }} .gh__game-body { padding: 32px 40px 32px 0; display: flex; flex-direction: column; gap: 12px; }
+  .mp-gh-{{ section.id }} .gh__game-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #4F5D70; }
+  .mp-gh-{{ section.id }} .gh__game-title { margin: 0; font-size: clamp(22px,2.5vw,32px); font-weight: 800; color: #14233A; line-height: 1.1; }
+  .mp-gh-{{ section.id }} .gh__game-desc { font-size: 15px; line-height: 1.65; color: #34445A; margin: 0; }
+  .mp-gh-{{ section.id }} .gh__game-status { display: flex; align-items: flex-start; gap: 10px; background: #FBF7F0; border: 1px solid #ECE3D3; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #4F5D70; line-height: 1.5; }
+  .mp-gh-{{ section.id }} .gh__game-status-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; margin-top: 5px; }
+  .mp-gh-{{ section.id }} .gh__game-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .mp-gh-{{ section.id }} .gh__game-price { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #14233A; margin-left: auto; }
+  .mp-gh-{{ section.id }} .gh__btn-primary { min-height: 44px; padding: 0 20px; border-radius: 10px; background: #E8640C; color: #fff; font: 700 14px/1 'Barlow', sans-serif; border: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; transition: background .15s; }
+  .mp-gh-{{ section.id }} .gh__btn-primary:hover { background: #CF5309; }
+  .mp-gh-{{ section.id }} .gh__btn-outline { min-height: 44px; padding: 0 20px; border-radius: 10px; background: 0; color: #14233A; font: 700 14px/1 'Barlow', sans-serif; border: 1.5px solid #D9CFBE; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; transition: border-color .15s; }
+  .mp-gh-{{ section.id }} .gh__btn-outline:hover { border-color: #14233A; }
+
+  /* ── Expansion cards (2-col grid) ──────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__grid { display: grid; gap: 16px; }
+  .mp-gh-{{ section.id }} .gh__grid--2 { grid-template-columns: repeat(2,1fr); }
+  .mp-gh-{{ section.id }} .gh__grid--3 { grid-template-columns: repeat(3,1fr); }
+  .mp-gh-{{ section.id }} .gh__card { background: #fff; border: 1px solid #ECE3D3; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .mp-gh-{{ section.id }} .gh__card-media { aspect-ratio: 4/3; background: #F3EDE2; display: block; position: relative; overflow: hidden; text-decoration: none; }
+  .mp-gh-{{ section.id }} .gh__card-media img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); max-width: calc(100% - 32px); max-height: calc(100% - 32px); object-fit: contain; }
+  .mp-gh-{{ section.id }} .gh__card-media-sq { aspect-ratio: 1/1; }
+  .mp-gh-{{ section.id }} .gh__card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .mp-gh-{{ section.id }} .gh__card-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #6A7686; }
+  .mp-gh-{{ section.id }} .gh__card-name { font-size: 17px; font-weight: 700; color: #14233A; text-decoration: none; line-height: 1.25; }
+  .mp-gh-{{ section.id }} .gh__card-name:hover { color: #B4530F; }
+  .mp-gh-{{ section.id }} .gh__card-desc { font-size: 13px; line-height: 1.6; color: #4F5D70; margin: 0; flex: 1; }
+  .mp-gh-{{ section.id }} .gh__fits { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #1F7A4A; }
+  .mp-gh-{{ section.id }} .gh__fits svg { flex: none; }
+  .mp-gh-{{ section.id }} .gh__fits-sub { font-size: 12px; color: #6A7686; }
+  .mp-gh-{{ section.id }} .gh__card-status { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .mp-gh-{{ section.id }} .gh__card-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+  .mp-gh-{{ section.id }} .gh__card-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .mp-gh-{{ section.id }} .gh__card-price { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; line-height: 1; color: #14233A; }
+  .mp-gh-{{ section.id }} .gh__card-rrp { font-size: 12px; color: #6A7686; text-decoration: line-through; display: block; }
+  .mp-gh-{{ section.id }} .gh__card-add { min-height: 40px; padding: 0 14px; border-radius: 9px; background: #14233A; color: #fff; font: 700 13px/1 'Barlow', sans-serif; border: 0; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .mp-gh-{{ section.id }} .gh__card-add:hover { background: #1E3555; }
+  .mp-gh-{{ section.id }} .gh__card-notify { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1.5px solid #14233A; color: #14233A; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+  .mp-gh-{{ section.id }} .gh__card form { margin: 0; }
+
+  /* ── Sleeve guide ───────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__sleeve-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 32px; align-items: start; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table-wrap { overflow-x: auto; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #6A7686; padding: 0 12px 10px 0; border-bottom: 1.5px solid #ECE3D3; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid #ECE3D3; color: #34445A; vertical-align: top; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table tr:last-child td { border-bottom: 0; }
+  .mp-gh-{{ section.id }} .gh__sleeve-table td:first-child { font-weight: 600; color: #14233A; }
+  .mp-gh-{{ section.id }} .gh__sleeve-link { color: #B4530F; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .mp-gh-{{ section.id }} .gh__sleeve-link:hover { text-decoration: underline; }
+  .mp-gh-{{ section.id }} .gh__sleeve-more { display: none; margin-top: 14px; }
+  .mp-gh-{{ section.id }} .gh__sleeve-more-btn { background: 0; border: 0; color: #B4530F; font: 700 14px 'Barlow', sans-serif; cursor: pointer; padding: 0; text-decoration: underline; }
+
+  /* Sleeve bundle panel */
+  .mp-gh-{{ section.id }} .gh__bundle { background: #fff; border: 1px solid #ECE3D3; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .mp-gh-{{ section.id }} .gh__bundle-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B4530F; margin: 0; }
+  .mp-gh-{{ section.id }} .gh__bundle-title { font-size: 20px; font-weight: 800; text-transform: uppercase; color: #14233A; margin: 0; line-height: 1.1; }
+  .mp-gh-{{ section.id }} .gh__bundle-sub { font-size: 13px; color: #4F5D70; margin: 0; }
+  .mp-gh-{{ section.id }} .gh__bundle-rows { display: flex; flex-direction: column; gap: 6px; }
+  .mp-gh-{{ section.id }} .gh__bundle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; padding: 8px 0; border-bottom: 1px solid #F3EDE2; }
+  .mp-gh-{{ section.id }} .gh__bundle-row:last-child { border-bottom: 0; }
+  .mp-gh-{{ section.id }} .gh__bundle-row-name { color: #34445A; font-weight: 600; }
+  .mp-gh-{{ section.id }} .gh__bundle-row-packs { color: #6A7686; font-size: 12px; }
+  .mp-gh-{{ section.id }} .gh__bundle-price { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; color: #14233A; line-height: 1; }
+  .mp-gh-{{ section.id }} .gh__bundle-price-hint { font-size: 12px; color: #6A7686; }
+  .mp-gh-{{ section.id }} .gh__bundle-empty { font-size: 13px; color: #6A7686; font-style: italic; }
+
+  /* ── Follow CTA ─────────────────────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__follow { background: #E8640C; padding: 48px 0; margin-top: 0; }
+  .mp-gh-{{ section.id }} .gh__follow-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: center; }
+  .mp-gh-{{ section.id }} .gh__follow-title { margin: 0 0 6px; font-size: clamp(22px,2.5vw,32px); font-weight: 800; text-transform: uppercase; color: #fff; }
+  .mp-gh-{{ section.id }} .gh__follow-sub { margin: 0; font-size: 14px; color: rgba(255,255,255,.8); }
+  .mp-gh-{{ section.id }} .gh__follow-form { display: flex; gap: 10px; align-items: center; }
+  .mp-gh-{{ section.id }} .gh__follow-input { min-height: 48px; padding: 0 16px; border-radius: 10px; border: 0; font: inherit; font-size: 14px; color: #14233A; background: #fff; min-width: 240px; }
+  .mp-gh-{{ section.id }} .gh__follow-input::placeholder { color: #9B948A; }
+  .mp-gh-{{ section.id }} .gh__follow-btn { min-height: 48px; padding: 0 20px; border-radius: 10px; background: #14233A; color: #fff; font: 700 14px/1 'Barlow', sans-serif; border: 0; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .mp-gh-{{ section.id }} .gh__follow-btn:hover { background: #1E3555; }
+  .mp-gh-{{ section.id }} .gh__follow-thanks { display: none; font-size: 15px; font-weight: 700; color: #fff; }
+
+  /* ── Mobile sticky follow bar ──────────────────────────────── */
+  .mp-gh-{{ section.id }} .gh__sticky-bar { display: none; }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .mp-gh-{{ section.id }} .gh__hero { grid-template-columns: 1fr; }
+    .mp-gh-{{ section.id }} .gh__sleeve-layout { grid-template-columns: 1fr; }
+    .mp-gh-{{ section.id }} .gh__bundle { order: -1; }
+  }
+  @media (max-width: 860px) {
+    .mp-gh-{{ section.id }} .gh__hero { padding: 28px 24px 32px; }
+    .mp-gh-{{ section.id }} .gh__game-card { grid-template-columns: 200px minmax(0,1fr); gap: 24px; }
+    .mp-gh-{{ section.id }} .gh__game-body { padding: 24px 24px 24px 0; }
+    .mp-gh-{{ section.id }} .gh__grid--3 { grid-template-columns: repeat(2,1fr); }
+    .mp-gh-{{ section.id }} .gh__follow-inner { grid-template-columns: 1fr; gap: 24px; }
+    .mp-gh-{{ section.id }} .gh__follow-form { flex-wrap: wrap; }
+    .mp-gh-{{ section.id }} .gh__follow-input { min-width: 0; flex: 1; }
+  }
+  @media (max-width: 749px) {
+    .mp-gh-{{ section.id }} .gh__wrap { padding: 0 16px; }
+    .mp-gh-{{ section.id }} .gh__hero { border-radius: 16px; }
+    .mp-gh-{{ section.id }} .gh__hero-title { font-size: clamp(40px,10vw,56px); }
+
+    /* Show pill shelf, hide row shelf on mobile */
+    .mp-gh-{{ section.id }} .gh__shelf-rows { display: none; }
+    .mp-gh-{{ section.id }} .gh__shelf-pills { display: flex; }
+
+    .mp-gh-{{ section.id }} .gh__tab { padding: 12px 14px; font-size: 13px; }
+    .mp-gh-{{ section.id }} .gh__section { padding: 40px 0; }
+    .mp-gh-{{ section.id }} .gh__section-title { font-size: 28px; }
+    .mp-gh-{{ section.id }} .gh__game-card { grid-template-columns: 1fr; }
+    .mp-gh-{{ section.id }} .gh__game-media { min-height: 220px; }
+    .mp-gh-{{ section.id }} .gh__game-body { padding: 20px; }
+    .mp-gh-{{ section.id }} .gh__grid--2, .mp-gh-{{ section.id }} .gh__grid--3 { grid-template-columns: 1fr; }
+    .mp-gh-{{ section.id }} .gh__sleeve-more { display: block; }
+
+    /* Mobile sticky bar */
+    .mp-gh-{{ section.id }} .gh__sticky-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; border-top: 1px solid #ECE3D3; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(20,35,58,.08); }
+    .mp-gh-{{ section.id }} .gh__sticky-bar-text { font-size: 12px; color: #4F5D70; line-height: 1.4; }
+    .mp-gh-{{ section.id }} .gh__sticky-bar-text strong { display: block; font-size: 13px; color: #14233A; }
+    body:has(.mp-gh-{{ section.id }}) { padding-bottom: 80px; }
+
+    .mp-gh-{{ section.id }} .gh__follow { padding: 36px 0; }
+    .mp-gh-{{ section.id }} .gh__follow-inner { gap: 20px; }
+  }
+{%- endstyle -%}
+
+{%- paginate collection.products by 50 -%}
+
+{%- liquid
+  assign gh_edition = collection.metafields.custom.game_edition.value
+  assign gh_sleeve_guide = collection.metafields.custom.sleeve_guide.value
+  assign gh_inserts_coll = collection.metafields.custom.inserts_collection.value
+
+  assign gh_base = blank
+  assign gh_exp_count = 0
+  assign gh_insert_count = 0
+  assign gh_acc_count = 0
+
+  for product in collection.products
+    if product.type == 'Board Game'
+      unless gh_base
+        assign gh_base = product
+      endunless
+    elsif product.type == 'Expansion'
+      assign gh_exp_count = gh_exp_count | plus: 1
+    elsif product.type == 'Board Game Insert'
+      assign gh_insert_count = gh_insert_count | plus: 1
+    else
+      assign gh_acc_count = gh_acc_count | plus: 1
+    endif
+  endfor
+
+  assign gh_m = blank
+  if gh_base != blank
+    assign gh_m = gh_base.metafields.custom
+  endif
+
+  assign gh_players = gh_m.player_count.value
+  assign gh_time = gh_m.play_time.value
+  assign gh_age = gh_m.min_age.value
+
+  assign gh_bgg_raw = gh_m.bgg_rating.value
+  assign gh_bgg_rank = gh_m.bgg_rank.value
+
+  assign gh_addon_count = gh_insert_count | plus: gh_acc_count
+
+  assign gh_inserts_url = '/collections/board-game-inserts'
+  if gh_inserts_coll != blank
+    assign gh_inserts_url = '/collections/' | append: gh_inserts_coll
+  endif
+
+  assign gh_title = collection.title
+  if gh_base != blank and gh_base.title != blank
+    assign gh_title = gh_base.title
+  endif
+-%}
+
+<div class="mp-gh-{{ section.id }}">
+
+  <div class="gh__wrap">
+    {%- comment -%} Breadcrumb {%- endcomment -%}
+    <nav class="gh__crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">›</span>
+      {%- if section.settings.parent_label != blank and section.settings.parent_url != blank -%}
+        <a href="{{ section.settings.parent_url }}">{{ section.settings.parent_label }}</a>
+        <span aria-hidden="true">›</span>
+      {%- endif -%}
+      <span aria-current="page" style="color:#14233A;font-weight:600">{{ collection.title }}</span>
+    </nav>
+
+    {%- comment -%} Hero {%- endcomment -%}
+    <div class="gh__hero">
+      <div class="gh__hero-left">
+        {%- capture gh_kicker -%}Game hub{%- if gh_edition != blank %} · {{ gh_edition }}{%- endif -%}{%- endcapture -%}
+        <p class="gh__hero-kicker mp-cond">{{ gh_kicker | upcase }}</p>
+        <h1 class="gh__hero-title mp-cond">{{ collection.title }}</h1>
+        {%- assign gh_desc = collection.description | strip_html -%}
+        {%- if gh_desc == blank and gh_base != blank -%}
+          {%- assign gh_desc = gh_base.description | strip_html | truncatewords: 35 -%}
+        {%- endif -%}
+        {%- if gh_desc != blank -%}
+          <p class="gh__hero-desc">{{ gh_desc | truncatewords: 35 }}</p>
+        {%- endif -%}
+        <div class="gh__hero-badges">
+          {%- if gh_players != blank -%}
+            <span class="gh__badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 11a4 4 0 0 1 0-8"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              {{ gh_players }} players
+            </span>
+          {%- endif -%}
+          {%- if gh_time != blank -%}
+            <span class="gh__badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{ gh_time }}
+            </span>
+          {%- endif -%}
+          {%- if gh_age != blank -%}
+            <span class="gh__badge">Ages {{ gh_age }}</span>
+          {%- endif -%}
+          {%- if gh_bgg_raw != blank -%}
+            <span class="gh__badge gh__badge--bgg">
+              BGG {{ gh_bgg_raw }}{%- if gh_bgg_rank != blank %} · #{{ gh_bgg_rank }}{%- endif -%}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Shelf widget {%- endcomment -%}
+      <div class="gh__shelf" id="gh-shelf-{{ section.id }}" aria-label="What's on your shelf">
+        <p class="gh__shelf-label">What's on your shelf?</p>
+        <p class="gh__shelf-hint">Pick what you own. Every card below updates to show if it fits.</p>
+
+        {%- comment -%} Desktop rows {%- endcomment -%}
+        <div class="gh__shelf-rows">
+          {%- if gh_base != blank -%}
+            <div class="gh__shelf-row" data-shelf-item data-handle="base" data-on="true">
+              <span class="gh__shelf-name">{{ gh_base.title }}{%- if gh_edition != blank %} ({{ gh_edition }}){%- endif -%}</span>
+              <span class="gh__shelf-check" aria-label="Owned">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+          {%- endif -%}
+          {%- for product in collection.products -%}
+            {%- if product.type == 'Expansion' -%}
+              <div class="gh__shelf-row" data-shelf-item data-handle="{{ product.handle }}" data-on="false">
+                <span class="gh__shelf-name">{{ product.title }}</span>
+                <button class="gh__shelf-add" type="button" aria-pressed="false">Add</button>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Mobile pills {%- endcomment -%}
+        <div class="gh__shelf-pills" aria-label="Owned items">
+          {%- if gh_base != blank -%}
+            <button class="gh__shelf-pill" type="button" data-shelf-pill data-handle="base" data-on="true" aria-pressed="true">{{ gh_base.title }}</button>
+          {%- endif -%}
+          {%- for product in collection.products -%}
+            {%- if product.type == 'Expansion' -%}
+              <button class="gh__shelf-pill" type="button" data-shelf-pill data-handle="{{ product.handle }}" data-on="false" aria-pressed="false">{{ product.title }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if gh_addon_count > 0 -%}
+          <div class="gh__shelf-tally">
+            <span><b class="js-fits-count">{{ gh_addon_count }}</b> of {{ gh_addon_count }} add-ons fit your copy</span>
+            <a href="#gh-inserts" class="gh__shelf-show">Show them &rarr;</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Tab nav {%- endcomment -%}
+  <div class="gh__tabs-wrap" id="gh-tabs-{{ section.id }}">
+    <nav class="gh__tabs" aria-label="Page sections">
+      <button class="gh__tab is-active" type="button" data-tab-target="gh-game">
+        {{ section.settings.game_kicker | default: 'The game' }}
+      </button>
+      {%- if gh_exp_count > 0 -%}
+        <button class="gh__tab" type="button" data-tab-target="gh-expansions">
+          Expansions <span class="gh__tab-count">{{ gh_exp_count }}</span>
+        </button>
+      {%- endif -%}
+      {%- if gh_insert_count > 0 -%}
+        <button class="gh__tab" type="button" data-tab-target="gh-inserts">
+          Inserts &amp; storage <span class="gh__tab-count">{{ gh_insert_count }}</span>
+        </button>
+      {%- endif -%}
+      {%- if gh_sleeve_guide != blank -%}
+        <button class="gh__tab" type="button" data-tab-target="gh-sleeves">
+          Sleeves
+        </button>
+      {%- endif -%}
+      {%- if gh_acc_count > 0 -%}
+        <button class="gh__tab" type="button" data-tab-target="gh-accessories">
+          Accessories <span class="gh__tab-count">{{ gh_acc_count }}</span>
+        </button>
+      {%- endif -%}
+    </nav>
+  </div>
+
+  <div class="gh__wrap">
+
+    {%- comment -%} ── The Game ── {%- endcomment -%}
+    <section class="gh__section" id="gh-game">
+      <div class="gh__section-head">
+        <p class="gh__section-kicker mp-cond">{{ section.settings.game_kicker | default: 'Start here' }}</p>
+        <h2 class="gh__section-title mp-cond">The game</h2>
+      </div>
+
+      {%- if gh_base != blank -%}
+        {%- liquid
+          assign gb_sale = false
+          if gh_base.compare_at_price > gh_base.price
+            assign gb_sale = true
+          endif
+          assign gb_pre = gh_base.metafields.custom.is_preorder.value
+          assign gb_eta = gh_base.metafields.custom.preorder_eta.value
+        -%}
+        <article class="gh__game-card">
+          <a class="gh__game-media" href="{{ gh_base.url }}" aria-label="{{ gh_base.title | escape }}">
+            {%- if gh_base.featured_image -%}
+              {{ gh_base.featured_image | image_url: width: 600 | image_tag: alt: gh_base.title, loading: 'eager', widths: '300,600', width: 280, height: 320 }}
+            {%- else -%}
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C4B9A8" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            {%- endif -%}
+          </a>
+          <div class="gh__game-body">
+            {%- capture gb_eyebrow -%}
+              {{- gh_base.type -}}
+              {%- if gh_base.vendor != blank %} · {{ gh_base.vendor }}{%- endif -%}
+            {%- endcapture -%}
+            <div class="gh__game-eyebrow mp-cond">{{ gb_eyebrow | upcase }}</div>
+            <h3 class="gh__game-title"><a href="{{ gh_base.url }}" style="color:inherit;text-decoration:none">{{ gh_base.title }}</a></h3>
+            {%- if gh_base.description != blank -%}
+              <p class="gh__game-desc">{{ gh_base.description | strip_html | truncatewords: 40 }}</p>
+            {%- endif -%}
+
+            {%- if gb_pre -%}
+              <div class="gh__game-status">
+                <span class="gh__game-status-dot" style="background:#F59A3A"></span>
+                <span>Pre-order{% if gb_eta != blank %} — estimated {{ gb_eta }}{% endif %}</span>
+              </div>
+            {%- elsif gh_base.available == false -%}
+              <div class="gh__game-status">
+                <span class="gh__game-status-dot" style="background:#D97847"></span>
+                <span>Not on our shelves right now. Pre-owned copies appear here first when one comes in.</span>
+              </div>
+            {%- endif -%}
+
+            <div class="gh__game-actions">
+              {%- if gb_pre -%}
+                {%- assign gb_variant = gh_base.selected_or_first_available_variant -%}
+                <form action="{{ routes.cart_add_url }}" method="post">
+                  <input type="hidden" name="id" value="{{ gb_variant.id }}">
+                  <button type="submit" class="gh__btn-primary mp-cond">Pre-order</button>
+                </form>
+              {%- elsif gh_base.available -%}
+                {%- assign gb_variant = gh_base.selected_or_first_available_variant -%}
+                <form action="{{ routes.cart_add_url }}" method="post">
+                  <input type="hidden" name="id" value="{{ gb_variant.id }}">
+                  <button type="submit" class="gh__btn-primary mp-cond">Add to basket</button>
+                </form>
+              {%- else -%}
+                <a class="gh__btn-primary mp-cond" href="{{ gh_base.url }}">Notify me when it's in</a>
+              {%- endif -%}
+              <a class="gh__btn-outline mp-cond" href="/pages/trade">Trade in your copy</a>
+              {%- if gh_base.price > 0 -%}
+                <span class="gh__game-price mp-cond">
+                  {%- if gb_sale -%}<s style="font-size:18px;color:#9B948A;font-weight:400">{{ gh_base.compare_at_price | money }}</s> {%- endif -%}
+                  {{ gh_base.price | money }}
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- else -%}
+        <p style="color:#4F5D70;font-size:15px">The base game hasn't been added to this hub yet.</p>
+      {%- endif -%}
+    </section>
+
+    {%- comment -%} ── Expansions ── {%- endcomment -%}
+    {%- if gh_exp_count > 0 -%}
+      <section class="gh__section" id="gh-expansions">
+        <div class="gh__section-head">
+          <p class="gh__section-kicker mp-cond">{{ section.settings.expansions_kicker | default: 'Expand your collection' }}</p>
+          <h2 class="gh__section-title mp-cond">Expansions</h2>
+          <p class="gh__section-sub">Both need the base game. Neither needs the other.</p>
+        </div>
+        <div class="gh__grid gh__grid--2">
+          {%- for product in collection.products -%}
+            {%- if product.type != 'Expansion' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign ex_sale = false
+              if product.compare_at_price > product.price
+                assign ex_sale = true
+              endif
+              assign ex_pre = product.metafields.custom.is_preorder.value
+              assign ex_eta = product.metafields.custom.preorder_eta.value
+              assign ex_year = product.metafields.custom.release_year.value
+            -%}
+            <article class="gh__card">
+              <a class="gh__card-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.title, loading: 'lazy', widths: '400,800', width: 400, height: 300 }}
+                {%- endif -%}
+              </a>
+              <div class="gh__card-body">
+                <div class="gh__card-eyebrow mp-cond">{{ product.type | upcase }}{%- if ex_year != blank %} · {{ ex_year }}{%- endif -%}</div>
+                <a class="gh__card-name" href="{{ product.url }}">{{ product.title }}</a>
+                {%- if product.description != blank -%}
+                  <p class="gh__card-desc">{{ product.description | strip_html | truncatewords: 20 }}</p>
+                {%- endif -%}
+                {%- if ex_pre -%}
+                  <div class="gh__card-status" style="color:#B4530F"><span class="gh__card-dot" style="background:#F59A3A"></span>Pre-order{% if ex_eta != blank %} · ETA {{ ex_eta }}{% endif %}</div>
+                {%- elsif product.available == false -%}
+                  <div class="gh__card-status" style="color:#6A7686"><span class="gh__card-dot" style="background:#C4B9A8"></span>Not stocked yet</div>
+                {%- else -%}
+                  <div class="gh__card-status" style="color:#1F7A4A"><span class="gh__card-dot" style="background:#1F7A4A"></span>In stock</div>
+                {%- endif -%}
+                <div class="gh__card-foot">
+                  <div>
+                    {%- if ex_sale -%}<span class="gh__card-rrp">{{ product.compare_at_price | money }}</span>{%- endif -%}
+                    <span class="gh__card-price mp-cond">{{ product.price | money }}</span>
+                  </div>
+                  {%- if ex_pre or product.available -%}
+                    {%- assign ex_variant = product.selected_or_first_available_variant -%}
+                    <form action="{{ routes.cart_add_url }}" method="post">
+                      <input type="hidden" name="id" value="{{ ex_variant.id }}">
+                      <button type="submit" class="gh__card-add mp-cond">{% if ex_pre %}Pre-order{% else %}Add{% endif %}</button>
+                    </form>
+                  {%- else -%}
+                    <a href="{{ product.url }}" class="gh__card-notify mp-cond">Notify me</a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- comment -%} ── Inserts & Storage ── {%- endcomment -%}
+    {%- if gh_insert_count > 0 -%}
+      <section class="gh__section" id="gh-inserts">
+        <div class="gh__section-top">
+          <div class="gh__section-head" style="margin-bottom:0">
+            <p class="gh__section-kicker mp-cond">{{ section.settings.inserts_kicker | default: 'Made for this box' }}</p>
+            <h2 class="gh__section-title mp-cond">Inserts &amp; storage</h2>
+            <p class="gh__section-sub">3D-printed to fit. Faster setup, nothing rattling in the box.</p>
+          </div>
+          <a href="{{ gh_inserts_url }}" class="gh__see-all mp-cond">All inserts &rarr;</a>
+        </div>
+        <div class="gh__grid gh__grid--3" style="margin-top:28px">
+          {%- for product in collection.products -%}
+            {%- if product.type != 'Board Game Insert' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign ins_sale = false
+              if product.compare_at_price > product.price
+                assign ins_sale = true
+              endif
+              assign ins_pre = product.metafields.custom.is_preorder.value
+
+              assign ins_fits = ''
+              assign ins_fits_label = ''
+              assign ins_game_list = product.metafields.custom.insert_for_game.value
+              if ins_game_list != blank
+                for ins_game in ins_game_list
+                  unless forloop.first
+                    assign ins_fits = ins_fits | append: ','
+                    assign ins_fits_label = ins_fits_label | append: ' + '
+                  endunless
+                  if gh_base != blank and ins_game.handle == gh_base.handle
+                    assign ins_fits = ins_fits | append: 'base'
+                    assign ins_fits_label = ins_fits_label | append: ins_game.title
+                  else
+                    assign ins_fits = ins_fits | append: ins_game.handle
+                    assign ins_fits_label = ins_fits_label | append: ins_game.title
+                  endif
+                endfor
+              endif
+            -%}
+            <article class="gh__card js-addon" data-fits="{{ ins_fits }}">
+              <a class="gh__card-media gh__card-media-sq" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy', widths: '300,600', width: 300, height: 300 }}
+                {%- endif -%}
+              </a>
+              <div class="gh__card-body">
+                <div class="gh__card-eyebrow mp-cond">{{ product.type | upcase }}</div>
+                <a class="gh__card-name" href="{{ product.url }}">{{ product.title }}</a>
+                {%- if ins_fits != blank -%}
+                  <div class="gh__fits js-fits-badge" aria-live="polite">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#1F7A4A" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" fill="#1F7A4A" stroke="none"/><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    Fits your copy
+                  </div>
+                  {%- if ins_fits_label != blank -%}
+                    <div class="gh__fits-sub js-fits-sub">{{ ins_fits_label }}</div>
+                  {%- endif -%}
+                {%- endif -%}
+                {%- if ins_pre -%}
+                  <div class="gh__card-status" style="color:#B4530F"><span class="gh__card-dot" style="background:#F59A3A"></span>Pre-order</div>
+                {%- elsif product.available == false -%}
+                  <div class="gh__card-status" style="color:#8A3B2E"><span class="gh__card-dot" style="background:#8A3B2E"></span>Sold out</div>
+                {%- else -%}
+                  <div class="gh__card-status" style="color:#1F7A4A"><span class="gh__card-dot" style="background:#1F7A4A"></span>In stock</div>
+                {%- endif -%}
+                <div class="gh__card-foot">
+                  <div>
+                    {%- if ins_sale -%}<span class="gh__card-rrp">{{ product.compare_at_price | money }}</span>{%- endif -%}
+                    <span class="gh__card-price mp-cond">{{ product.price | money }}</span>
+                  </div>
+                  {%- if ins_pre or product.available -%}
+                    {%- assign ins_variant = product.selected_or_first_available_variant -%}
+                    <form action="{{ routes.cart_add_url }}" method="post">
+                      <input type="hidden" name="id" value="{{ ins_variant.id }}">
+                      <button type="submit" class="gh__card-add mp-cond">{% if ins_pre %}Pre-order{% else %}Add{% endif %}</button>
+                    </form>
+                  {%- else -%}
+                    <a href="{{ product.url }}" class="gh__card-notify mp-cond">Notify me</a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- comment -%} ── Sleeve guide ── {%- endcomment -%}
+    {%- if gh_sleeve_guide != blank -%}
+      <section class="gh__section" id="gh-sleeves">
+        <div class="gh__section-head">
+          <p class="gh__section-kicker mp-cond">{{ section.settings.sleeves_kicker | default: 'Protect the cards' }}</p>
+          <h2 class="gh__section-title mp-cond">Sleeve guide</h2>
+          <p class="gh__section-sub">Every card type in the box, the sleeve it takes and how many you need.</p>
+        </div>
+
+        <div class="gh__sleeve-layout">
+          <div>
+            <div class="gh__sleeve-table-wrap">
+              <table class="gh__sleeve-table" id="gh-sleeve-table-{{ section.id }}">
+                <thead>
+                  <tr>
+                    <th scope="col">Card type</th>
+                    <th scope="col">From</th>
+                    <th scope="col">Size (mm)</th>
+                    <th scope="col">Cards</th>
+                    <th scope="col">Sleeves</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- assign sg_shown = 0 -%}
+                  {%- for row in gh_sleeve_guide -%}
+                    {%- assign sg_shown = sg_shown | plus: 1 -%}
+                    <tr data-sleeve-row data-source-id="{{ row.source_id }}"
+                      {%- if sg_shown > 4 %} class="gh__sleeve-extra" style="display:none"{% endif -%}>
+                      <td>{{ row.card_type }}</td>
+                      <td style="color:#6A7686">{{ row.source }}</td>
+                      <td style="color:#6A7686">{{ row.size_mm }}</td>
+                      <td style="color:#6A7686">{{ row.count }}</td>
+                      <td>
+                        {%- if row.sleeve_url != blank -%}
+                          <a class="gh__sleeve-link" href="{{ row.sleeve_url }}">Sleeve pack</a>
+                        {%- else -%}
+                          <span style="color:#9B948A">—</span>
+                        {%- endif -%}
+                      </td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {%- if sg_shown > 4 -%}
+              <div class="gh__sleeve-more">
+                <button class="gh__sleeve-more-btn" type="button" id="gh-sleeve-more-{{ section.id }}">
+                  See all card types ({{ sg_shown | minus: 4 }} more)
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Bundle panel {%- endcomment -%}
+          <aside class="gh__bundle" aria-label="Sleeve bundle">
+            <p class="gh__bundle-kicker mp-cond">Sleeve the lot</p>
+            <h3 class="gh__bundle-title mp-cond">One bundle<br>for your copy</h3>
+            <p class="gh__bundle-sub">The right packs for the boxes you picked above.</p>
+            <div class="gh__bundle-rows js-bundle-rows">
+              {%- assign gh_bundle_sources = '' -%}
+              {%- for row in gh_sleeve_guide -%}
+                {%- unless gh_bundle_sources contains row.source_id -%}
+                  {%- assign gh_bundle_sources = gh_bundle_sources | append: row.source_id | append: ',' -%}
+                  <div class="gh__bundle-row" data-bundle-source="{{ row.source_id }}">
+                    <span class="gh__bundle-row-name">{{ row.source }}</span>
+                    <span class="gh__bundle-row-packs js-bundle-packs">—</span>
+                  </div>
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+            <div>
+              <div class="gh__bundle-price-hint">Complete sleeve bundle</div>
+              <div class="gh__bundle-price mp-cond js-bundle-price">—</div>
+            </div>
+            <a href="{{ gh_inserts_url | default: '/collections' }}" class="gh__btn-primary mp-cond" style="justify-content:center">Browse sleeve packs</a>
+          </aside>
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- comment -%} ── Accessories ── {%- endcomment -%}
+    {%- if gh_acc_count > 0 -%}
+      <section class="gh__section" id="gh-accessories">
+        <div class="gh__section-head">
+          <p class="gh__section-kicker mp-cond">{{ section.settings.accessories_kicker | default: 'At the table' }}</p>
+          <h2 class="gh__section-title mp-cond">Accessories</h2>
+        </div>
+        <div class="gh__grid gh__grid--2">
+          {%- for product in collection.products -%}
+            {%- if product.type == 'Board Game' or product.type == 'Expansion' or product.type == 'Board Game Insert' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign ac_sale = false
+              if product.compare_at_price > product.price
+                assign ac_sale = true
+              endif
+              assign ac_pre = product.metafields.custom.is_preorder.value
+            -%}
+            <article class="gh__card js-addon" data-fits="base">
+              <a class="gh__card-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.title, loading: 'lazy', widths: '400,800', width: 400, height: 300 }}
+                {%- endif -%}
+              </a>
+              <div class="gh__card-body">
+                <div class="gh__card-eyebrow mp-cond">{{ product.type | upcase }}</div>
+                <a class="gh__card-name" href="{{ product.url }}">{{ product.title }}</a>
+                {%- if product.description != blank -%}
+                  <p class="gh__card-desc">{{ product.description | strip_html | truncatewords: 18 }}</p>
+                {%- endif -%}
+                <div class="gh__fits js-fits-badge" aria-live="polite">
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F7A4A"/><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  Fits your copy
+                </div>
+                {%- if ac_pre -%}
+                  <div class="gh__card-status" style="color:#B4530F"><span class="gh__card-dot" style="background:#F59A3A"></span>Pre-order</div>
+                {%- elsif product.available == false -%}
+                  <div class="gh__card-status" style="color:#8A3B2E"><span class="gh__card-dot" style="background:#8A3B2E"></span>Sold out</div>
+                {%- else -%}
+                  <div class="gh__card-status" style="color:#1F7A4A"><span class="gh__card-dot" style="background:#1F7A4A"></span>In stock</div>
+                {%- endif -%}
+                <div class="gh__card-foot">
+                  <div>
+                    {%- if ac_sale -%}<span class="gh__card-rrp">{{ product.compare_at_price | money }}</span>{%- endif -%}
+                    <span class="gh__card-price mp-cond">{{ product.price | money }}</span>
+                  </div>
+                  {%- if ac_pre or product.available -%}
+                    {%- assign ac_variant = product.selected_or_first_available_variant -%}
+                    <form action="{{ routes.cart_add_url }}" method="post">
+                      <input type="hidden" name="id" value="{{ ac_variant.id }}">
+                      <button type="submit" class="gh__card-add mp-cond">{% if ac_pre %}Pre-order{% else %}Add{% endif %}</button>
+                    </form>
+                  {%- else -%}
+                    <a href="{{ product.url }}" class="gh__card-notify mp-cond">Notify me</a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+  </div>{%- comment -%} /gh__wrap {%- endcomment -%}
+
+  {%- comment -%} Follow CTA {%- endcomment -%}
+  <div class="gh__follow" id="gh-follow">
+    <div class="gh__follow-inner">
+      <div>
+        <h2 class="gh__follow-title mp-cond">Follow {{ collection.title }}</h2>
+        <p class="gh__follow-sub">One email when anything on this page is back in stock or new. Nothing else.</p>
+      </div>
+      <div>
+        <form class="gh__follow-form" action="/contact" method="post" data-follow-form>
+          <input type="hidden" name="form_type" value="contact">
+          <input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="contact[tags]" value="game-follow:{{ collection.handle }}">
+          <input type="hidden" name="contact[body]" value="Follow game hub: {{ collection.title }}">
+          <input class="gh__follow-input" type="email" name="contact[email]" placeholder="Your email address" required aria-label="Email address">
+          <button class="gh__follow-btn mp-cond" type="submit">Follow this game</button>
+        </form>
+        <p class="gh__follow-thanks" aria-live="polite">You're in. We'll email you when anything changes.</p>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile sticky bar {%- endcomment -%}
+  <div class="gh__sticky-bar" aria-hidden="true">
+    <div class="gh__sticky-bar-text">
+      Restock alerts for
+      <strong>{{ collection.title }}</strong>
+    </div>
+    <a href="{{ collection.url }}#gh-follow" class="gh__btn-primary mp-cond" style="font-size:13px;min-height:40px;padding:0 16px">Follow this game</a>
+  </div>
+
+</div>
+
+{%- endpaginate -%}
+
+<script>
+(function () {
+  var sectionEl = document.querySelector('.mp-gh-{{ section.id }}');
+  if (!sectionEl) return;
+
+  var SHELF_KEY = 'mpg-shelf-{{ collection.handle }}';
+
+  /* ── Shelf state ───────────────────────────────────────────── */
+  function loadShelf() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(SHELF_KEY));
+      if (Array.isArray(stored)) return stored;
+    } catch (e) {}
+    return ['base'];
+  }
+
+  function saveShelf(shelf) {
+    try { localStorage.setItem(SHELF_KEY, JSON.stringify(shelf)); } catch (e) {}
+  }
+
+  var shelf = loadShelf();
+
+  function shelfHas(handle) {
+    return shelf.indexOf(handle) !== -1;
+  }
+
+  function shelfToggle(handle) {
+    var idx = shelf.indexOf(handle);
+    if (idx === -1) { shelf.push(handle); }
+    else if (handle !== 'base') { shelf.splice(idx, 1); }
+    saveShelf(shelf);
+    updateAll();
+  }
+
+  /* ── Desktop shelf rows ────────────────────────────────────── */
+  sectionEl.querySelectorAll('[data-shelf-item]').forEach(function (row) {
+    var handle = row.dataset.handle;
+    if (handle === 'base') return;
+    var btn = row.querySelector('.gh__shelf-add');
+    if (!btn) return;
+    function syncRow() {
+      var on = shelfHas(handle);
+      row.dataset.on = on;
+      btn.textContent = on ? 'Remove' : 'Add';
+      btn.setAttribute('aria-pressed', on);
+    }
+    syncRow();
+    btn.addEventListener('click', function () { shelfToggle(handle); syncRow(); });
+  });
+
+  /* ── Mobile pills ──────────────────────────────────────────── */
+  sectionEl.querySelectorAll('[data-shelf-pill]').forEach(function (pill) {
+    var handle = pill.dataset.handle;
+    function syncPill() {
+      var on = shelfHas(handle);
+      pill.dataset.on = on;
+      pill.setAttribute('aria-pressed', on);
+    }
+    syncPill();
+    pill.addEventListener('click', function () { shelfToggle(handle); syncPill(); });
+  });
+
+  /* ── Fits badges ───────────────────────────────────────────── */
+  function updateFits() {
+    var addons = sectionEl.querySelectorAll('.js-addon');
+    var fitting = 0;
+
+    addons.forEach(function (card) {
+      var fitsAttr = card.dataset.fits || '';
+      var required = fitsAttr ? fitsAttr.split(',') : [];
+      var fits = required.length === 0 || required.every(function (h) { return shelfHas(h.trim()); });
+      if (fits) fitting++;
+
+      var badge = card.querySelector('.js-fits-badge');
+      var sub = card.querySelector('.js-fits-sub');
+      if (badge) {
+        badge.style.display = fits ? '' : 'none';
+        badge.style.opacity = fits ? '1' : '0.35';
+      }
+      if (sub) {
+        sub.style.display = fits ? '' : 'none';
+      }
+    });
+
+    var tally = sectionEl.querySelector('.js-fits-count');
+    if (tally) tally.textContent = fitting;
+  }
+
+  /* ── Sleeve table rows ─────────────────────────────────────── */
+  function updateSleeveTable() {
+    sectionEl.querySelectorAll('[data-sleeve-row]').forEach(function (row) {
+      var sourceId = row.dataset.sourceId;
+      var fitsShelf = sourceId === 'base' || shelfHas(sourceId);
+      var isExtra = row.classList.contains('gh__sleeve-extra');
+      /* Only filter rows that are not extra-hidden (extra rows need "see all" first) */
+      if (!isExtra || row.classList.contains('gh__sleeve-revealed')) {
+        row.style.display = fitsShelf ? '' : 'none';
+      }
+    });
+  }
+
+  /* ── All updates ───────────────────────────────────────────── */
+  function updateAll() {
+    updateFits();
+    updateSleeveTable();
+  }
+
+  updateAll();
+
+  /* ── Tab navigation ────────────────────────────────────────── */
+  var tabs = sectionEl.querySelectorAll('[data-tab-target]');
+  var tabsBar = sectionEl.querySelector('.gh__tabs-wrap');
+
+  function activateTab(target) {
+    tabs.forEach(function (t) {
+      t.classList.toggle('is-active', t.dataset.tabTarget === target);
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.dataset.tabTarget;
+      activateTab(target);
+      var section = document.getElementById(target);
+      if (!section) return;
+      var offset = (tabsBar ? tabsBar.offsetHeight : 0) + 16;
+      var top = section.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* Scroll spy */
+  var sectionIds = Array.from(tabs).map(function (t) { return t.dataset.tabTarget; });
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          activateTab(entry.target.id);
+          var activeTab = sectionEl.querySelector('.gh__tab.is-active');
+          if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+    sectionIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  /* ── Sleeve "see all" ──────────────────────────────────────── */
+  var moreBtn = document.getElementById('gh-sleeve-more-{{ section.id }}');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      sectionEl.querySelectorAll('.gh__sleeve-extra').forEach(function (row) {
+        row.classList.add('gh__sleeve-revealed');
+      });
+      moreBtn.parentElement.style.display = 'none';
+      updateAll();
+    });
+  }
+
+  /* ── Follow form ───────────────────────────────────────────── */
+  var followForm = sectionEl.querySelector('[data-follow-form]');
+  if (followForm) {
+    followForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = followForm.querySelector('[type=email]').value;
+      if (!email) return;
+      followForm.style.display = 'none';
+      var thanks = followForm.nextElementSibling;
+      if (thanks && thanks.classList.contains('gh__follow-thanks')) {
+        thanks.style.display = 'block';
+      }
+      /* Fire-and-forget the contact form submission */
+      var data = new FormData(followForm);
+      fetch('/contact', { method: 'POST', body: data });
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Game hub",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "parent_label",
+      "label": "Parent breadcrumb label",
+      "default": "Game hubs"
+    },
+    {
+      "type": "url",
+      "id": "parent_url",
+      "label": "Parent breadcrumb URL"
+    },
+    {
+      "type": "header",
+      "content": "Section kickers"
+    },
+    {
+      "type": "text",
+      "id": "game_kicker",
+      "label": "The game — kicker",
+      "default": "Start here"
+    },
+    {
+      "type": "text",
+      "id": "expansions_kicker",
+      "label": "Expansions — kicker",
+      "default": "Expand your collection"
+    },
+    {
+      "type": "text",
+      "id": "inserts_kicker",
+      "label": "Inserts — kicker",
+      "default": "Made for this box"
+    },
+    {
+      "type": "text",
+      "id": "sleeves_kicker",
+      "label": "Sleeve guide — kicker",
+      "default": "Protect the cards"
+    },
+    {
+      "type": "text",
+      "id": "accessories_kicker",
+      "label": "Accessories — kicker",
+      "default": "At the table"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Game hub"
+    }
+  ]
+}
+{% endschema %}
