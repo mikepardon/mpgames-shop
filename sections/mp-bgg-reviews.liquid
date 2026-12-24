@@ -152,6 +152,14 @@
     .mp-br-{{ section.id }} .mp-br__slide-quote { overflow-wrap: break-word; word-break: break-word; }
     .mp-br-{{ section.id }} .mp-br__slide-product { flex-wrap: wrap; gap: 8px; }
   }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__bgg-card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__heading { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__rname { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__rprice { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__row { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__radd { border-color: var(--mpg-btn); color: var(--mpg-btn); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__radd:hover { background: var(--mpg-btn); color: var(--mpg-btn-text); border-color: var(--mpg-btn); }
+  [data-theme="dark"] .mp-br-{{ section.id }} .mp-br__rthumb { background: var(--mpg-tint); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-br-{{ section.id }}">

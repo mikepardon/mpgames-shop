@@ -629,3 +629,6 @@
 
 /* ── Global dark mode body background ── */
 [data-theme="dark"] body { background-color: var(--mpg-bg); color: var(--mpg-text); }
+
+/* ── mp-cream utility — used as the outer wrapper on every section ── */
+[data-theme="dark"] .mp-cream { background: var(--mpg-bg); }
