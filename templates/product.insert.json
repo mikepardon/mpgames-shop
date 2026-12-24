@@ -9,19 +9,27 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "mp-product-insert",
+    "insert_hero": {
+      "type": "mpg-insert-hero",
       "settings": {
-        "delivery_line": "Free UK delivery over £50",
-        "print_dispatch": "3–5 working days"
+        "free_delivery_threshold_pence": 4000,
+        "warning_text": "Made to order — please allow 7–10 business days for dispatch."
       }
     },
-    "app": {
-      "type": "apps",
+    "insert_body": {
+      "type": "mpg-insert-body",
+      "blocks": {
+        "faqs": {
+          "type": "faq_group",
+          "settings": {}
+        }
+      },
+      "block_order": ["faqs"],
       "settings": {
-        "include_margins": true
+        "show_whats_included": true,
+        "delivery_content": "<p>Made-to-order inserts are dispatched within 7–10 business days. Free delivery on orders over £40.</p>"
       }
     }
   },
-  "order": ["main", "app"]
+  "order": ["insert_hero", "insert_body"]
 }

@@ -1,0 +1,209 @@
+{%- liquid
+  assign game_boxes_meta = collection.metafields.custom.game_boxes
+  assign hero_subtitle = collection.metafields.custom.hero_subtitle | default: collection.description
+  assign featured_image = collection.image
+  assign cave_url = featured_image | image_url: width: 1600
+  assign game_products = collection.products | where: 'type', 'Game'
+  assign expansion_products = collection.products | where: 'type', 'Expansion'
+  assign insert_products = collection.products | where: 'type', 'Insert'
+  assign sleeve_products = collection.products | where: 'type', 'Sleeve'
+  assign accessory_products = collection.products | where: 'type', 'Accessory'
+-%}
+<script>window.mpgShelfBoxes = {{ game_boxes_meta | default: '[]' | json }};</script>
+<div class="mpg mpg-cave" style="--cave-img: url('{{ cave_url }}')">
+  <div class="mpg-container">
+    <div class="mpg-hero">
+      <nav class="mpg-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a><span class="mpg-breadcrumb__sep">›</span>
+        <a href="{{ routes.collections_url }}">Game Hubs</a><span class="mpg-breadcrumb__sep">›</span>
+        <span>{{ collection.title }}</span>
+      </nav>
+      <div class="mpg-hero__grid mpg-hero__grid--collection">
+        <div>
+          {%- if featured_image -%}
+            <div style="border-radius:14px;overflow:hidden;background:var(--mpg-picture);">
+              <img src="{{ featured_image | image_url: width: 800 }}" srcset="{{ featured_image | image_url: width: 400 }} 400w, {{ featured_image | image_url: width: 800 }} 800w" sizes="(max-width:749px) 100vw, 33vw" alt="{{ featured_image.alt | escape | default: collection.title }}" style="width:100%;display:block;" loading="eager" width="800">
+            </div>
+          {%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+        </div>
+        <div class="mpg-info">
+          <p class="mpg-label mpg-info__pre">Game hub</p>
+          <h1 class="mpg-title mpg-title--hero">{{ collection.title }}</h1>
+          {%- if hero_subtitle != blank -%}<p class="mpg-info__tagline">{{ hero_subtitle }}</p>{%- endif -%}
+          <dl class="mpg-stats">
+            {%- if expansion_products.size > 0 -%}<div class="mpg-stat"><dt>Expansions</dt><dd>{{ expansion_products.size }}</dd></div>{%- endif -%}
+            {%- if insert_products.size > 0 -%}<div class="mpg-stat"><dt>Inserts</dt><dd>{{ insert_products.size }}</dd></div>{%- endif -%}
+            {%- if sleeve_products.size > 0 -%}<div class="mpg-stat"><dt>Sleeve options</dt><dd>{{ sleeve_products.size }}</dd></div>{%- endif -%}
+          </dl>
+        </div>
+        <div>
+          <div class="mpg-shelf" id="mpg-shelf">
+            <p class="mpg-shelf__title">What's on your shelf?</p>
+            <p style="font-size:13px;color:var(--mpg-quiet);margin-bottom:14px;">Tick what you own to see what fits and your sleeve card totals.</p>
+            {%- if game_boxes_meta != blank -%}
+              {%- for box in game_boxes_meta -%}
+                <label class="mpg-shelf__checkbox">
+                  <input type="checkbox" value="{{ box.key }}" {% if box.type == 'Base game' %}checked{% endif %}>
+                  <span>{{ box.name }}</span>
+                  {%- if box.type -%}<span class="mpg-fit-badge mpg-fit-badge--type" style="margin-left:auto;">{{ box.type }}</span>{%- endif -%}
+                </label>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for product in collection.products limit: 8 -%}
+                {%- if product.type == 'Game' or product.type == 'Expansion' -%}
+                  <label class="mpg-shelf__checkbox">
+                    <input type="checkbox" value="{{ product.handle }}" {% if product.type == 'Game' %}checked{% endif %}>
+                    <span>{{ product.title }}</span>
+                    {%- if product.type -%}<span class="mpg-fit-badge mpg-fit-badge--type" style="margin-left:auto;">{{ product.type }}</span>{%- endif -%}
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+            <label class="mpg-shelf__checkbox" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--mpg-line);">
+              <input type="checkbox" id="mpg-only-fits"><span>Only show what fits my copy</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="mpg-sticky-nav mpg mpg-container" aria-label="Section navigation">
+  <div class="mpg-sticky-nav__inner">
+    {%- if game_products.size > 0 or expansion_products.size > 0 -%}<a href="#mpg-games" class="mpg-sticky-nav__link">The game</a>{%- endif -%}
+    {%- if expansion_products.size > 0 -%}<a href="#mpg-expansions" class="mpg-sticky-nav__link">Expansions</a>{%- endif -%}
+    {%- if insert_products.size > 0 -%}<a href="#mpg-inserts" class="mpg-sticky-nav__link">Inserts</a>{%- endif -%}
+    {%- if sleeve_products.size > 0 -%}<a href="#mpg-sleeves" class="mpg-sticky-nav__link">Sleeves</a>{%- endif -%}
+    {%- if accessory_products.size > 0 -%}<a href="#mpg-accessories" class="mpg-sticky-nav__link">Accessories</a>{%- endif -%}
+  </div>
+</nav>
+<div class="mpg"><div class="mpg-container">
+  {%- if game_products.size > 0 -%}
+    <div class="mpg-section" id="mpg-games">
+      <h2 class="mpg-section__heading">The game</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:20px;">
+        {%- for product in game_products -%}
+          <a class="mpg-wide-card" href="{{ product.url }}">
+            {%- if product.featured_image -%}<img class="mpg-wide-card__img" src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape | default: product.title }}" loading="lazy" width="800">{%- endif -%}
+            <div class="mpg-wide-card__body"><p style="font-size:13px;color:var(--mpg-quiet);margin:0;">Base game</p><p style="font-size:20px;font-weight:700;margin:4px 0 8px;">{{ product.title }}</p><p style="font-size:20px;font-weight:700;margin:0;">{{ product.price | money }}</p></div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if expansion_products.size > 0 -%}
+    <div class="mpg-section" id="mpg-expansions">
+      <h2 class="mpg-section__heading">Expansions</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;">
+        {%- for product in expansion_products -%}
+          <a class="mpg-wide-card" href="{{ product.url }}">
+            {%- if product.featured_image -%}<img class="mpg-wide-card__img" src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape | default: product.title }}" loading="lazy" width="800">{%- endif -%}
+            <div class="mpg-wide-card__body"><p style="font-size:13px;color:var(--mpg-quiet);margin:0;">Expansion</p><p style="font-size:20px;font-weight:700;margin:4px 0 8px;">{{ product.title }}</p><p style="font-size:20px;font-weight:700;margin:0;">{{ product.price | money }}</p></div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if insert_products.size > 0 -%}
+    <div class="mpg-section" id="mpg-inserts">
+      <h2 class="mpg-section__heading">Inserts</h2>
+      {%- for product in insert_products -%}
+        {%- assign compatible_raw = product.metafields.custom.compatible_boxes | json -%}
+        {%- if compatible_raw == blank or compatible_raw == 'null' -%}{%- assign compatible_raw = '[]' -%}{%- endif -%}
+        <div class="mpg-split mpg-split--insert" style="margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--mpg-line);" data-requires="{{ compatible_raw }}">
+          <div>
+            {%- if product.featured_image -%}
+              <a href="{{ product.url }}" style="display:block;border-radius:14px;overflow:hidden;background:var(--mpg-picture);">
+                <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | escape | default: product.title }}" style="width:100%;display:block;object-fit:cover;" loading="lazy" width="600">
+              </a>
+            {%- endif -%}
+          </div>
+          <div>
+            <span class="mpg-fit-badge mpg-fit-badge--yes" style="margin-bottom:12px;">Fits your copy</span>
+            <h3 style="font-size:24px;font-weight:700;margin:8px 0 10px;"><a href="{{ product.url }}" class="mpg-link" style="color:var(--mpg-text);">{{ product.title }}</a></h3>
+            {%- assign insert_tagline = product.metafields.descriptors.subtitle -%}
+            {%- if insert_tagline -%}<p style="color:var(--mpg-quiet);font-size:15px;margin-bottom:14px;">{{ insert_tagline }}</p>{%- endif -%}
+            <div style="font-size:15px;color:var(--mpg-quiet);line-height:1.65;">{{ product.description | truncatewords: 40 }}</div>
+          </div>
+          <div>
+            <div class="mpg-buy-panel" style="position:static;">
+              <p style="font-size:28px;font-weight:700;margin:0;">{{ product.price | money }}</p>
+              {%- form 'product', product, novalidate: true -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <button type="submit" name="add" class="mpg-btn" {% unless product.available %}disabled{% endunless %}>{%- if product.available -%}Add to basket{%- else -%}Sold out{%- endif -%}</button>
+              {%- endform -%}
+              <a href="{{ product.url }}" class="mpg-btn mpg-btn--outline" style="text-align:center;">View details</a>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+  {%- if sleeve_products.size > 0 -%}
+    <div class="mpg-section" id="mpg-sleeves">
+      <h2 class="mpg-section__heading">Sleeves</h2>
+      <p style="font-size:15px;color:var(--mpg-quiet);margin-bottom:24px;">Tick your boxes above to see exact card and pack counts.</p>
+      {%- for product in sleeve_products -%}
+        {%- assign card_counts_raw = product.metafields.custom.card_counts | json -%}
+        {%- if card_counts_raw == blank or card_counts_raw == 'null' -%}{%- assign card_counts_raw = '{}' -%}{%- endif -%}
+        {%- assign pack_size = product.metafields.custom.pack_size | default: 100 -%}
+        {%- assign card_size = product.metafields.custom.card_size | default: '' -%}
+        {%- assign sleeve_rec = product.metafields.custom.sleeve_recommendation -%}
+        <div class="mpg-sleeve-card" data-card-counts="{{ card_counts_raw }}" data-pack-size="{{ pack_size }}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+            <div>
+              {%- if card_size -%}<p class="mpg-label" style="margin-bottom:4px;">{{ card_size }}</p>{%- endif -%}
+              <h3 style="font-size:20px;font-weight:700;margin:0;"><a href="{{ product.url }}" style="color:var(--mpg-text);text-decoration:none;">{{ product.title }}</a></h3>
+              {%- if sleeve_rec -%}<p class="mpg-sleeve-rec">{{ sleeve_rec }}</p>{%- endif -%}
+            </div>
+            <div style="text-align:right;">
+              <p style="font-size:13px;color:var(--mpg-quiet);margin:0;">Cards to sleeve</p>
+              <p style="font-size:28px;font-weight:700;margin:0;"><span data-card-total>0</span></p>
+              <p style="font-size:13px;color:var(--mpg-quiet);margin:0;">Packs needed: <span data-pack-total>0</span></p>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <table class="mpg-table"><thead><tr><th>Sleeve</th><th>Size</th><th>Pack size</th><th>Price</th><th></th></tr></thead>
+              <tbody><tr>
+                <td><strong>{{ product.title }}</strong></td>
+                <td>{{ card_size }}</td><td>{{ pack_size }}</td><td>{{ product.price | money }}</td>
+                <td>{%- form 'product', product, novalidate: true -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><button type="submit" name="add" class="mpg-btn mpg-btn--sm" style="width:auto;padding:0 16px;" {% unless product.available %}disabled{% endunless %}>{%- if product.available -%}Add{%- else -%}Out of stock{%- endif -%}</button>{%- endform -%}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+  {%- if accessory_products.size > 0 -%}
+    <div class="mpg-section" id="mpg-accessories">
+      <h2 class="mpg-section__heading">Accessories</h2>
+      <div class="mpg-auto-grid">
+        {%- for product in accessory_products -%}
+          <a class="mpg-product-card" href="{{ product.url }}">
+            {%- if product.featured_image -%}<img class="mpg-product-card__img" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | escape | default: product.title }}" loading="lazy" width="600">{%- else -%}<div class="mpg-product-card__img" style="display:flex;align-items:center;justify-content:center;background:var(--mpg-picture);">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>{%- endif -%}
+            <div class="mpg-product-card__body">
+              <span class="mpg-product-card__title">{{ product.title }}</span>
+              {%- if product.metafields.descriptors.subtitle -%}<span style="font-size:13px;color:var(--mpg-quiet);">{{ product.metafields.descriptors.subtitle }}</span>{%- endif -%}
+              <span class="mpg-product-card__price">{{ product.price | money }}</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if section.settings.show_follow_cta -%}
+    <div class="mpg-section">
+      <div class="mpg-follow">
+        <div>
+          <h2 class="mpg-follow__heading">{{ section.settings.follow_heading | default: 'Stay in the loop' }}</h2>
+          {%- if section.settings.follow_text -%}<p style="color:rgba(255,255,255,0.8);margin:8px 0 0;font-size:15px;">{{ section.settings.follow_text }}</p>{%- endif -%}
+        </div>
+        {%- if section.settings.follow_button_label != blank and section.settings.follow_button_url != blank -%}
+          <a href="{{ section.settings.follow_button_url }}" class="mpg-btn" style="width:auto;min-width:180px;">{{ section.settings.follow_button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div></div>
+{% schema %}{"name":"Game group","tag":"section","settings":[{"type":"header","content":"Follow CTA"},{"type":"checkbox","id":"show_follow_cta","label":"Show follow CTA","default":true},{"type":"text","id":"follow_heading","label":"CTA heading","default":"Stay in the loop"},{"type":"text","id":"follow_text","label":"CTA subtext"},{"type":"text","id":"follow_button_label","label":"Button label","default":"Follow MP Games"},{"type":"url","id":"follow_button_url","label":"Button URL"}],"presets":[{"name":"Game group"}]}{% endschema %}

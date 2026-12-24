@@ -1,0 +1,184 @@
+/* MP Games Theme JS */
+(function () {
+  'use strict';
+
+  /* ── Dark mode toggle ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('mpg-theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('mpg-theme', next); } catch (e) {}
+    });
+  });
+
+  /* ── Gallery picker ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.mpg-gallery').forEach(function (gallery) {
+      var mainImg = gallery.querySelector('#mpg-gallery-main-img');
+      if (!mainImg) return;
+      gallery.querySelectorAll('.mpg-gallery__thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          var src = thumb.getAttribute('data-src');
+          var srcset = thumb.getAttribute('data-srcset');
+          var alt = thumb.getAttribute('data-alt');
+          if (src) mainImg.src = src;
+          if (srcset) mainImg.srcset = srcset;
+          if (alt) mainImg.alt = alt;
+          gallery.querySelectorAll('.mpg-gallery__thumb').forEach(function (t) {
+            t.classList.remove('mpg-gallery__thumb--active');
+          });
+          thumb.classList.add('mpg-gallery__thumb--active');
+        });
+      });
+    });
+  });
+
+  /* ── Delivery bar ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-delivery-fill]').forEach(function (el) {
+      var pct = parseFloat(el.getAttribute('data-delivery-fill')) || 0;
+      el.style.width = Math.min(pct, 100) + '%';
+    });
+  });
+
+  /* ── Colour variant picker ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.mpg-variants').forEach(function (picker) {
+      var form = picker.closest('form');
+      if (!form) return;
+      var hiddenId = form.querySelector('input[name="id"]');
+      var priceEl = form.closest('.mpg-buy-panel') && form.closest('.mpg-buy-panel').querySelector('.mpg-price');
+
+      picker.querySelectorAll('.mpg-variant-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          picker.querySelectorAll('.mpg-variant-btn').forEach(function (b) {
+            b.classList.remove('mpg-variant-btn--active');
+          });
+          btn.classList.add('mpg-variant-btn--active');
+          var variantId = btn.getAttribute('data-variant-id');
+          var priceFmt = btn.getAttribute('data-variant-price-formatted');
+          if (hiddenId && variantId) hiddenId.value = variantId;
+          if (priceEl && priceFmt) priceEl.textContent = priceFmt;
+        });
+      });
+
+      /* Activate first available */
+      var firstAvail = picker.querySelector('.mpg-variant-btn:not([disabled])');
+      if (firstAvail) firstAvail.classList.add('mpg-variant-btn--active');
+    });
+  });
+
+  /* ── Quantity stepper ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.mpg-qty').forEach(function (qty) {
+      var input = qty.querySelector('.mpg-qty__input');
+      qty.querySelector('[data-qty-dec]').addEventListener('click', function () {
+        var v = parseInt(input.value, 10) || 1;
+        if (v > 1) input.value = v - 1;
+      });
+      qty.querySelector('[data-qty-inc]').addEventListener('click', function () {
+        var v = parseInt(input.value, 10) || 1;
+        input.value = v + 1;
+      });
+    });
+  });
+
+  /* ── Sticky nav active state ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var navLinks = document.querySelectorAll('.mpg-sticky-nav__link');
+    if (!navLinks.length || !('IntersectionObserver' in window)) return;
+
+    var sectionIds = [];
+    navLinks.forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (href && href.startsWith('#')) sectionIds.push(href.slice(1));
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          link.classList.toggle('mpg-sticky-nav__link--active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+    sectionIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  });
+
+  /* ── Shelf filter ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var shelf = document.getElementById('mpg-shelf');
+    if (!shelf) return;
+
+    function getCheckedBoxes() {
+      var checked = [];
+      shelf.querySelectorAll('input[type="checkbox"]:not(#mpg-only-fits)').forEach(function (cb) {
+        if (cb.checked) checked.push(cb.value);
+      });
+      return checked;
+    }
+
+    function updateInserts() {
+      var checkedBoxes = getCheckedBoxes();
+      var onlyFits = document.getElementById('mpg-only-fits');
+      var filterActive = onlyFits && onlyFits.checked;
+
+      document.querySelectorAll('[data-requires]').forEach(function (row) {
+        var requires = [];
+        try { requires = JSON.parse(row.getAttribute('data-requires')); } catch (e) {}
+
+        var fits = requires.length === 0 || requires.some(function (key) { return checkedBoxes.indexOf(key) !== -1; });
+        var badge = row.querySelector('.mpg-fit-badge--yes, .mpg-fit-badge--need');
+
+        if (badge) {
+          badge.className = badge.className.replace('mpg-fit-badge--yes', '').replace('mpg-fit-badge--need', '').trim();
+          badge.classList.add(fits ? 'mpg-fit-badge--yes' : 'mpg-fit-badge--need');
+          badge.textContent = fits ? 'Fits your copy' : 'May not fit';
+        }
+
+        if (filterActive) {
+          row.style.display = fits ? '' : 'none';
+        } else {
+          row.style.display = '';
+        }
+      });
+    }
+
+    function updateSleeves() {
+      var checkedBoxes = getCheckedBoxes();
+
+      document.querySelectorAll('[data-card-counts]').forEach(function (card) {
+        var cardCounts = {};
+        var packSize = parseInt(card.getAttribute('data-pack-size'), 10) || 100;
+        try { cardCounts = JSON.parse(card.getAttribute('data-card-counts')); } catch (e) {}
+
+        var total = 0;
+        checkedBoxes.forEach(function (key) {
+          if (cardCounts[key]) total += cardCounts[key];
+        });
+
+        var totalEl = card.querySelector('[data-card-total]');
+        var packEl = card.querySelector('[data-pack-total]');
+        if (totalEl) totalEl.textContent = total;
+        if (packEl) packEl.textContent = Math.ceil(total / packSize);
+      });
+    }
+
+    shelf.addEventListener('change', function () {
+      updateInserts();
+      updateSleeves();
+    });
+
+    updateInserts();
+    updateSleeves();
+  });
+
+}());

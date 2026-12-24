@@ -1,0 +1,121 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign images = product.images
+  assign featured_image = product.featured_image
+  assign tagline = product.metafields.descriptors.subtitle | default: product.metafields.custom.tagline
+  assign insert_for_games = product.metafields.custom.insert_for_games
+  assign warning_text = section.settings.warning_text
+  assign threshold = section.settings.free_delivery_threshold_pence | default: 4000
+  assign cart_pence = cart.total_price
+  if cart_pence >= threshold
+    assign delivery_percent = 100
+    assign delivery_text = 'Your order qualifies for free delivery!'
+  else
+    assign remaining_pence = threshold | minus: cart_pence
+    assign delivery_percent = cart_pence | times: 100.0 | divided_by: threshold
+    assign remaining_formatted = remaining_pence | money
+    assign delivery_text = 'Add ' | append: remaining_formatted | append: ' more for free delivery'
+  endif
+  assign has_colour_option = false
+  for option in product.options_with_values
+    if option.name == 'Colour' or option.name == 'Color'
+      assign has_colour_option = true
+      assign colour_option = option
+    endif
+  endfor
+  assign cave_url = featured_image | image_url: width: 1600
+-%}
+<div class="mpg mpg-cave" style="--cave-img: url('{{ cave_url }}')">
+  <div class="mpg-container">
+    <div class="mpg-hero">
+      {%- if product.collections.size > 0 -%}
+        <nav class="mpg-breadcrumb" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">Home</a><span class="mpg-breadcrumb__sep">›</span>
+          <a href="{{ routes.collections_url }}">Inserts</a><span class="mpg-breadcrumb__sep">›</span>
+          <span>{{ product.title }}</span>
+        </nav>
+      {%- endif -%}
+      <div class="mpg-hero__grid mpg-hero__grid--insert">
+        <div class="mpg-gallery mpg-gallery--insert" role="region" aria-label="Product images">
+          <div class="mpg-gallery__main">
+            {%- if featured_image -%}
+              <img src="{{ featured_image | image_url: width: 800 }}" srcset="{{ featured_image | image_url: width: 400 }} 400w, {{ featured_image | image_url: width: 800 }} 800w" sizes="(max-width:749px) 100vw, 36vw" alt="{{ featured_image.alt | escape | default: product.title }}" width="800" height="800" loading="eager">
+            {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+          </div>
+          <div class="mpg-gallery__thumbs">
+            {%- for image in images limit: 8 -%}
+              <button class="mpg-gallery__thumb" data-src="{{ image | image_url: width: 800 }}" data-srcset="{{ image | image_url: width: 400 }} 400w, {{ image | image_url: width: 800 }} 800w" data-alt="{{ image.alt | escape | default: product.title }}" aria-label="{{ image.alt | default: product.title }} — image {{ forloop.index }}" type="button">
+                <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | escape | default: product.title }}" loading="{{ forloop.first | default: 'lazy' | replace: 'true', 'eager' }}" width="200" height="200">
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="mpg-info">
+          {%- if product.vendor != blank -%}<p class="mpg-label mpg-info__pre">{{ product.vendor }}</p>{%- endif -%}
+          <h1 class="mpg-title mpg-title--hero">{{ product.title }}</h1>
+          {%- if tagline != blank -%}<p class="mpg-info__tagline">{{ tagline }}</p>{%- endif -%}
+          {%- if product.description != blank -%}<div class="rte" style="margin-top:20px;font-size:15px;line-height:1.65;color:var(--mpg-quiet);">{{ product.description }}</div>{%- endif -%}
+          {%- if insert_for_games != blank -%}
+            {%- for game_id in insert_for_games -%}
+              {%- assign linked_game = all_products[game_id] -%}
+              {%- if linked_game -%}
+                <a href="{{ linked_game.url }}" class="mpg-made-for">
+                  {%- if linked_game.featured_image -%}<img class="mpg-made-for__img" src="{{ linked_game.featured_image | image_url: width: 120 }}" alt="{{ linked_game.featured_image.alt | escape | default: linked_game.title }}" width="56" height="56" loading="lazy">{%- endif -%}
+                  <div><p style="font-size:12px;color:var(--mpg-quiet);margin:0;">Made for</p><p style="font-weight:700;margin:0;">{{ linked_game.title }}</p></div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--mpg-quiet);" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif section.settings.game_product != blank -%}
+            {%- assign linked_game = section.settings.game_product -%}
+            <a href="{{ linked_game.url }}" class="mpg-made-for">
+              {%- if linked_game.featured_image -%}<img class="mpg-made-for__img" src="{{ linked_game.featured_image | image_url: width: 120 }}" alt="{{ linked_game.featured_image.alt | escape | default: linked_game.title }}" width="56" height="56" loading="lazy">{%- endif -%}
+              <div><p style="font-size:12px;color:var(--mpg-quiet);margin:0;">Made for</p><p style="font-weight:700;margin:0;">{{ linked_game.title }}</p></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--mpg-quiet);" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+        <div>
+          {%- form 'product', product, id: 'mpg-insert-product-form', novalidate: true -%}
+            <div class="mpg-buy-panel">
+              {%- if warning_text != blank -%}
+                <div class="mpg-warning" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>{{ warning_text }}</span></div>
+              {%- endif -%}
+              <div class="mpg-price" aria-live="polite">
+                {%- if selected_variant.compare_at_price > selected_variant.price -%}<span class="visually-hidden">Sale price </span>{{ selected_variant.price | money }}<span class="mpg-price__compare" aria-label="Regular price">{{ selected_variant.compare_at_price | money }}</span>{%- else -%}{{ selected_variant.price | money }}{%- endif -%}
+              </div>
+              {%- if has_colour_option -%}
+                <div><p class="mpg-label" style="margin-bottom:8px;">Colour</p>
+                  <div class="mpg-variants" role="group" aria-label="Select colour">
+                    {%- for value in colour_option.values -%}
+                      {%- assign matching_variant = product.variants | where: 'option1', value | first -%}
+                      {%- if matching_variant == blank -%}{%- assign matching_variant = product.variants | where: 'option2', value | first -%}{%- endif -%}
+                      {%- assign swatch_key = 'swatch_' | append: value | handleize -%}
+                      {%- assign swatch_color = product.metafields.custom[swatch_key] | default: '#CCCCCC' -%}
+                      <button type="button" class="mpg-variant-btn" data-variant-id="{{ matching_variant.id }}" data-variant-price="{{ matching_variant.price }}" data-variant-price-formatted="{{ matching_variant.price | money }}" {% unless matching_variant.available %}disabled{% endunless %} aria-label="{{ value }}{% unless matching_variant.available %} — sold out{% endunless %}">
+                        <span class="mpg-variant-swatch" style="background:{{ swatch_color }}" aria-hidden="true"></span>
+                        <span>{{ value }}{% unless matching_variant.available %} <span style="color:var(--mpg-quiet);">(sold out)</span>{% endunless %}</span>
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              <input type="hidden" name="id" value="{{ selected_variant.id }}">
+              <div class="mpg-qty" aria-label="Quantity">
+                <button class="mpg-qty__btn" type="button" data-qty-dec aria-label="Decrease quantity">−</button>
+                <input class="mpg-qty__input" type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+                <button class="mpg-qty__btn" type="button" data-qty-inc aria-label="Increase quantity">+</button>
+              </div>
+              <div class="mpg-btn-row">
+                <button type="submit" name="add" class="mpg-btn" {% unless selected_variant.available %}disabled{% endunless %}>{%- if selected_variant.available -%}Add to basket{%- else -%}Sold out{%- endif -%}</button>
+                <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              </div>
+              <div class="mpg-delivery"><span>{{ delivery_text }}</span><div class="mpg-delivery__track"><div class="mpg-delivery__fill" data-delivery-fill="{{ delivery_percent | round: 1 }}"></div></div></div>
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}{"name":"Insert hero","tag":"section","settings":[{"type":"number","id":"free_delivery_threshold_pence","label":"Free delivery threshold (pence)","info":"e.g. 4000 = £40.00","default":4000},{"type":"text","id":"warning_text","label":"Warning banner text","info":"Leave blank to hide."},{"type":"product","id":"game_product","label":"Made for (game product)","info":"Fallback if the insert_for_games metafield is not set."}],"presets":[{"name":"Insert hero"}]}{% endschema %}

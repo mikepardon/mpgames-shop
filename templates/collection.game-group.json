@@ -9,20 +9,15 @@
  */
 {
   "sections": {
-    "mp_game_group": {
-      "type": "mp-game-group",
+    "game_group": {
+      "type": "mpg-game-group",
       "settings": {
-        "parent_label": "Game hubs",
-        "parent_url": "/pages/game-hubs",
-        "game_kicker": "Start here",
-        "expansions_kicker": "Expand your collection",
-        "inserts_kicker": "Made for this box",
-        "sleeves_kicker": "Protect the cards",
-        "accessories_kicker": "At the table"
+        "show_follow_cta": true,
+        "follow_heading": "Stay in the loop",
+        "follow_button_label": "Follow MP Games",
+        "follow_button_url": ""
       }
     }
   },
-  "order": [
-    "mp_game_group"
-  ]
+  "order": ["game_group"]
 }
