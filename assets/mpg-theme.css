@@ -653,3 +653,6 @@
 [data-theme="dark"] .totals { color: var(--mpg-text); }
 [data-theme="dark"] .totals__total { color: var(--mpg-text); }
 [data-theme="dark"] .totals__total-value { color: var(--mpg-text); }
+
+/* ── Insert product: reduce oversized hero title ── */
+.mpg-hero__grid--insert .mpg-title--hero { font-size: clamp(32px, 4vw, 56px); line-height: 1; }
