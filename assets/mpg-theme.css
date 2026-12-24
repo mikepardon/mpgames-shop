@@ -49,7 +49,7 @@
   color: var(--mpg-text);
   margin: 0;
 }
-.mpg-title--hero    { font-size: 104px; }
+.mpg-title--hero    { font-size: clamp(42px, 6vw, 76px); line-height: 1; }
 .mpg-title--xl      { font-size: 72px; line-height: 1; }
 .mpg-title--lg      { font-size: 48px; line-height: 1.1; }
 .mpg-title--section { font-size: 36px; line-height: 1.1; }
@@ -137,7 +137,9 @@
   cursor: pointer; color: var(--mpg-quiet); transition: color .15s, border-color .15s; padding: 0;
 }
 .mpg-btn--wishlist:hover,
-.mpg-btn--wishlist.is-wishlisted { color: #E05252; border-color: #E05252; }
+.mpg-btn--wishlist.is-wishlisted,
+.mpg-btn--wishlist.is-wished { color: #E05252; border-color: #E05252; border-width: 2px; }
+.mpg-btn--wishlist.is-wished svg { fill: #E05252; }
 .mpg-btn-row { display: flex; gap: 10px; align-items: stretch; }
 .mpg-btn-row .mpg-btn { flex: 1; }
 
@@ -272,7 +274,7 @@
 
 @media (max-width: 749px) {
   .mpg-hero { padding: 24px 0 32px; }
-  .mpg-title--hero { font-size: 56px; }
+  .mpg-title--hero { font-size: clamp(32px, 8vw, 48px); }
   .mpg-price { font-size: 36px; }
   .mpg-buy-panel { position: static; }
   .mpg-bento { padding: 24px 0; }
