@@ -134,7 +134,7 @@
           {%- endif -%}
           <div class="mpg-info__meta">
             {%- if product.type != blank -%}<span class="mpg-type-tag">{{ product.type }}</span>{%- endif -%}
-            {%- if bgg != blank -%}<span class="mpg-info__bgg"><b>BGG&nbsp;</b><b style="color:{{ bgg_color }}">{{ bgg }}</b>{%- if m.bgg_rank.value != blank -%}<span class="mpg-info__bgg-rank"> &middot; #{{ m.bgg_rank.value }}</span>{%- endif -%}</span>{%- endif -%}
+            {%- if bgg != blank -%}<span class="mpg-info__bgg"><b>BGG&nbsp;</b><b style="color:{{ bgg_color }}">{{ bgg | round: 1 }}</b>{%- if m.bgg_rank.value != blank -%}<span class="mpg-info__bgg-rank"> &middot; #{{ m.bgg_rank.value }}</span>{%- endif -%}</span>{%- endif -%}
           </div>
           {%- if tagline != blank -%}<p class="mpg-info__tagline">{{ tagline }}</p>{%- endif -%}
           {%- if m.player_count.value != blank or m.play_time.value != blank or m.min_age.value != blank or bgg != blank -%}
@@ -142,7 +142,7 @@
               {%- if m.player_count.value != blank -%}<div class="mpg-stat"><dt>Players</dt><dd>{{ m.player_count.value }}</dd></div>{%- endif -%}
               {%- if m.play_time.value != blank -%}<div class="mpg-stat"><dt>Play time</dt><dd>{{ m.play_time.value }}</dd></div>{%- endif -%}
               {%- if m.min_age.value != blank -%}<div class="mpg-stat"><dt>Age</dt><dd>{{ m.min_age.value }}+</dd></div>{%- endif -%}
-              {%- if bgg != blank -%}<div class="mpg-stat"><dt>BGG rating</dt><dd>{{ bgg }}</dd></div>{%- endif -%}
+              {%- if bgg != blank -%}<div class="mpg-stat"><dt>BGG rating</dt><dd>{{ bgg | round: 1 }}</dd></div>{%- endif -%}
             </dl>
           {%- endif -%}
           {%- if product.description != blank -%}

@@ -123,7 +123,7 @@
             {%- if bgg != blank -%}
               <div class="mpg-rating-card">
                 <p class="mpg-rating-card__label">BoardGameGeek rating</p>
-                <div class="mpg-rating-card__score"><span class="mpg-rating-card__num">{{ bgg }}</span><span class="mpg-rating-card__denom">/ 10</span></div>
+                <div class="mpg-rating-card__score"><span class="mpg-rating-card__num">{{ bgg | round: 1 }}</span><span class="mpg-rating-card__denom">/ 10</span></div>
                 <div class="mpg-rating-bar"><span style="width:{{ bggpct }}%;background:{% if bggn >= 8.0 %}#5fbf7e{% elsif bggn >= 7.0 %}#9ccf63{% else %}#e0b441{% endif %}"></span></div>
                 <p class="mpg-rating-card__sub">{%- if bgg_rank != blank -%}Ranked #{{ bgg_rank }}{%- else -%}Community rating{%- endif -%}</p>
               </div>
@@ -221,7 +221,7 @@
               {%- if features != blank and features.size > 0 -%}
                 {%- for feat in features -%}<li>{{ feat }}</li>{%- endfor -%}
               {%- else -%}
-                {%- if bgg != blank -%}<li>Rated {{ bgg }} on BoardGameGeek{% if bgg_rank != blank %}, ranked #{{ bgg_rank }}{% endif %}</li>{%- endif -%}
+                {%- if bgg != blank -%}<li>Rated {{ bgg | round: 1 }} on BoardGameGeek{% if bgg_rank != blank %}, ranked #{{ bgg_rank }}{% endif %}</li>{%- endif -%}
                 {%- if complexity_label != blank and weight != blank -%}<li>{{ complexity_label }}-weight, {{ m.play_time.value | default: 'satisfying play length' }}</li>{%- endif -%}
                 {%- if m.player_count.value != blank -%}<li>Plays {{ m.player_count.value }} players</li>{%- endif -%}
                 <li>100% official UK stock with price-match promise</li>
@@ -276,7 +276,7 @@
           {%- assign bgg_color = '#e0b441' -%}
           {%- if bggn >= 8.0 -%}{%- assign bgg_color = '#5fbf7e' -%}{%- elsif bggn >= 7.0 -%}{%- assign bgg_color = '#9ccf63' -%}{%- endif -%}
           <div class="mpg-reviews-bgg">
-            <span class="mpg-reviews-bgg__score" style="color:{{ bgg_color }};">{{ bgg }}</span>
+            <span class="mpg-reviews-bgg__score" style="color:{{ bgg_color }};">{{ bgg | round: 1 }}</span>
             <span class="mpg-reviews-bgg__label">BoardGameGeek<br>community rating</span>
           </div>
         {%- endif -%}

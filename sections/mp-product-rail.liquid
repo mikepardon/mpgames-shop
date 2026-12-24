@@ -92,6 +92,20 @@
     .mp-rail-{{ section.id }} .mp-rail__track { padding-left: 16px; padding-right: 16px; }
     .mp-rail-{{ section.id }} .mp-rail__nav { display: none; }
   }
+  [data-theme="dark"] #shopify-section-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-rail__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-rail__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-rail__viewall { color: var(--mpg-btn); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-rail__nav button { background: var(--mpg-card); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-rail__nav button.is-active { background: var(--mpg-btn); border-color: var(--mpg-btn); color: var(--mpg-btn-text); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__wish { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__price { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__rrp { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__rank { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__add--ghost { background: transparent; border-color: var(--mpg-btn); color: var(--mpg-btn); }
+  [data-theme="dark"] .mp-rail-{{ section.id }} .mp-card__notify { border-color: var(--mpg-btn); color: var(--mpg-btn); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-rail-{{ section.id }}">

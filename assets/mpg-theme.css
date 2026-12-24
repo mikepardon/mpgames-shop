@@ -626,3 +626,6 @@
 
 /* ── Rating bars padding override ── */
 .mpg-rating-bars { padding: 16px !important; margin-top: 0 !important; }
+
+/* ── Global dark mode body background ── */
+[data-theme="dark"] body { background-color: var(--mpg-bg); color: var(--mpg-text); }
