@@ -632,3 +632,16 @@
 
 /* ── mp-cream utility — used as the outer wrapper on every section ── */
 [data-theme="dark"] .mp-cream { background: var(--mpg-bg); }
+
+/* ── Cart drawer item text ── */
+[data-theme="dark"] .cart-item__name,
+[data-theme="dark"] .cart-item__title,
+[data-theme="dark"] .cart-item__details {
+  color: var(--mpg-text);
+}
+[data-theme="dark"] .cart-item__discounted-prices,
+[data-theme="dark"] .cart-item__discounts,
+[data-theme="dark"] .cart-item .quantity {
+  color: var(--mpg-text);
+}
+[data-theme="dark"] .cart-drawer__footer { color: var(--mpg-text); }

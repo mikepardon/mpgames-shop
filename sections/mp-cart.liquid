@@ -138,6 +138,23 @@
 
   @media (max-width: 989px) { .mp-ct-{{ section.id }} .ct__body { flex-direction: column; } .mp-ct-{{ section.id }} .ct__side { width: 100%; position: static; } .mp-ct-{{ section.id }} .ct__recs { grid-template-columns: 1fr; } }
   @media (max-width: 749px) { .mp-ct-{{ section.id }} .ct__wrap { padding: 0 16px; } .mp-ct-{{ section.id }} .ct__colhead { display: none; } .mp-ct-{{ section.id }} .ct__line { grid-template-columns: 1fr auto; grid-auto-rows: auto; } }
+  [data-theme="dark"] .mp-ct-{{ section.id }} { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__reward { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__bar { background: var(--mpg-tint); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__qty { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__rm { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__attr { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__attr label { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__attr input { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__sum { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__reassure { background: var(--mpg-card); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__reassure b { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lyh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__rec { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__recn { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__promo input { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__continue { color: var(--mpg-text); }
 {%- endstyle -%}
 
 <section class="mp-ct-{{ section.id }}" data-cart>

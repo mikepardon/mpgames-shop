@@ -21,6 +21,10 @@
   .mp-dz-{{ section.id }} .mp-dz__count { font-size: 11.5px; color: #8a8278; margin-top: 2px; }
   @media (max-width: 989px) { .mp-dz-{{ section.id }} .mp-dz__grid { grid-template-columns: repeat(2,1fr); } }
   @media (max-width: 749px) { .mp-dz-{{ section.id }} .mp-dz__pad { padding: 18px 16px 6px; } }
+  [data-theme="dark"] .mp-dz-{{ section.id }} .mp-dz__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-dz-{{ section.id }} .mp-dz__cell { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-dz-{{ section.id }} .mp-dz__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-dz-{{ section.id }} .mp-dz__count { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-dz-{{ section.id }}">

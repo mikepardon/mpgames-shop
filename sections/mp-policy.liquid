@@ -26,6 +26,13 @@
   }
   /* Widen Shopify's built-in policy wrapper (injected outside this section) */
   .shopify-policy__container { max-width: 800px; }
+  [data-theme="dark"] .mp-pol-{{ section.id }} { background: var(--mpg-bg); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pol-{{ section.id }} .pol__rte { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pol-{{ section.id }} .pol__rte h2 { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pol-{{ section.id }} .pol__rte h3 { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pol-{{ section.id }} .pol__rte strong { color: var(--mpg-text); }
+  [data-theme="dark"] .shopify-policy__body { max-width: 1200px !important; margin: 0 auto; }
+  .shopify-policy__container { max-width: 1200px; padding: 0 28px; }
 {%- endstyle -%}
 
 <section class="mp-pol-{{ section.id }}">
