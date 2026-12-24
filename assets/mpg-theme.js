@@ -257,10 +257,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var addBtn = form.querySelector('[name="add"]');
     var addBtnHtml = addBtn ? addBtn.innerHTML : '';
     if (addBtn) { addBtn.disabled = true; addBtn.textContent = 'Adding…'; }
+    var gwCbForm = document.querySelector("[data-gift-wrap]");
+    var gwItems = [item];
+    if (gwCbForm && gwCbForm.checked) { var gwFormId = parseInt(gwCbForm.getAttribute("data-gift-wrap"), 10); if (gwFormId) gwItems.push({ id: gwFormId, quantity: 1 }); }
     fetch('/cart/add.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ items: [item] })
+      body: JSON.stringify({ items: gwItems })
     })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -402,33 +405,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   giftCb.addEventListener('change', function () {
-    if (giftCb.checked) {
-      fetch('/cart/add.js', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-        body: JSON.stringify({ id: variantId, quantity: 1 })
-      })
-      .then(function (r) { return r.json(); })
-      .then(function () {
-        fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
-          document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
-        });
-      })
-      .catch(function () { giftCb.checked = false; });
-    } else {
-      fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
-        var line = getGiftWrapLine(cart);
-        if (!line) return;
-        fetch('/cart/change.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-          body: JSON.stringify({ id: variantId, quantity: 0 })
-        })
-        .then(function (r) { return r.json(); })
-        .then(function (updated) {
-          document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = updated.item_count; });
-        });
-      });
-    }
+    // gift wrap is bundled with the product in the form submit above
   });
 });

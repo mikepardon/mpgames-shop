@@ -204,6 +204,9 @@
                   </button>
                   <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
                 </div>
+              {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
+                <label class="mpg-gift-wrap"><input type="checkbox" data-gift-wrap="{{ all_products['gift-wrap'].first_available_variant.id }}"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
+              {%- endif -%}
                 {%- if loyalty_points > 0 -%}
                   <p class="mpg-loyalty">Earn up to <strong>{{ loyalty_points }}</strong> <a href="/pages/loyalty-points">loyalty points</a> on this game</p>
                 {%- endif -%}
@@ -230,9 +233,6 @@
                 <span>&#8617; <b>30-day returns</b>, unopened and in original condition</span>
                 <span>&#9989; <b>100% official UK stock</b> with price-match promise</span>
               </div>
-              {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
-                <label class="mpg-gift-wrap"><input type="checkbox" data-gift-wrap="{{ all_products['gift-wrap'].first_available_variant.id }}"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
-              {%- endif -%}
               {%- if product.type != 'Board Game Insert' and product.type != 'Board Game Accessory' and game_inserts != blank and game_inserts.size > 0 -%}
                 {%- liquid
                   assign addon_has_accessory = false
