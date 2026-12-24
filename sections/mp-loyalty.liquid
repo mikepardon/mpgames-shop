@@ -165,6 +165,23 @@
     .mp-ly-{{ section.id }} .ly__hist tbody tr { display: block; padding: 10px 0; border-bottom: 1px solid #F5F0E8; }
     .mp-ly-{{ section.id }} .ly__hist tbody td::before { content: attr(data-label); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #8a8278; white-space: nowrap; }
   }
+  [data-theme="dark"] .mp-ly-{{ section.id }} { background: var(--mpg-bg); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__back { background: var(--mpg-card); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__ch { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__pts { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__zero-msg { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__prog-msg { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__prog-track { background: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__insufficient { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__sel { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__hist { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__hist thead th { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__hist tbody td { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__hist tbody tr { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__code { background: var(--mpg-tint); color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__how li { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ly-{{ section.id }} .ly__h { color: var(--mpg-text); }
 {%- endstyle -%}
 
 {%- liquid

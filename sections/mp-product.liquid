@@ -478,6 +478,16 @@
   }
   .mp-pdp-{{ section.id }} .pdp__card .cadd { background: #16323f; }
   .mp-pdp-{{ section.id }} .pdp__card .cadd:hover { background: #23485a; }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} { background: var(--mpg-bg); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__gw { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__gw-lbl { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__gw-panel { border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__reassure { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__price { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__compare { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__tax { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__loyalty { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-pdp-{{ section.id }} .pdp__sku { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 <div class="mp-pdp-{{ section.id }}" data-pdp>
