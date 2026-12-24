@@ -131,6 +131,11 @@
     .mp-catg-{{ section.id }} .mp-catg__card--large .mp-catg__graphic { width: 90%; }
     .mp-catg-{{ section.id }} .mp-catg__card--large .mp-catg__name { font-size: 32px; }
   }
+  [data-theme="dark"] #shopify-section-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-catg-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-catg-{{ section.id }} .mp-catg__heading { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-catg-{{ section.id }} .mp-catg__kicker { color: #E8742A; }
+  [data-theme="dark"] .mp-catg-{{ section.id }} .mp-catg__all-link { color: #E8742A; }
 {%- endstyle -%}
 
 <div class="mp-catg-{{ section.id }} mp-cond">
