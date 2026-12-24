@@ -3,6 +3,7 @@
   assign bgg_rating = product.metafields.custom.bgg_rating
   assign bgg_rank = product.metafields.custom.bgg_rank
   assign complexity = product.metafields.custom.complexity
+  assign complexity_num = complexity | plus: 0.0
   assign min_players = product.metafields.custom.min_players
   assign max_players = product.metafields.custom.max_players
   assign play_time = product.metafields.custom.play_time
@@ -29,7 +30,7 @@
     <div class="mpg-body-nav" id="mpg-body-nav">
       <div class="mpg-body-nav__inner">
         <div class="mpg-body-nav__links">
-          {%- if youtube_id != blank -%}<a href="#mpg-video" class="mpg-body-nav__link">Watch</a>{%- endif -%}
+          {%- if youtube_id != blank or bgg_rating != blank or complexity != blank -%}<a href="#mpg-video" class="mpg-body-nav__link">Stats</a>{%- endif -%}
           {%- if about_col1 != blank or about_col2 != blank -%}<a href="#mpg-about" class="mpg-body-nav__link">About</a>{%- endif -%}
           <a href="#mpg-info" class="mpg-body-nav__link">Info</a>
           {%- for block in section.blocks -%}
@@ -46,41 +47,60 @@
 
     {%- comment -%} ── Video + rating row ── {%- endcomment -%}
     {%- if youtube_id != blank or bgg_rating != blank or complexity != blank -%}
-      <div class="mpg-section mpg-video-row" id="mpg-video">
+      <div class="mpg-section" id="mpg-video">
         {%- if youtube_id != blank -%}
-          <div class="mpg-video-row__main">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;">
-              <iframe
-                src="https://www.youtube.com/embed/{{ youtube_id }}"
-                title="{{ product.title }} — game overview"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;top:0;left:0;width:100%;height:100%;"
-                loading="lazy"
-              ></iframe>
+          <div class="mpg-video-row">
+            <div class="mpg-video-row__main">
+              <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;">
+                <iframe src="https://www.youtube.com/embed/{{ youtube_id }}" title="{{ product.title }} — game overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;" loading="lazy"></iframe>
+              </div>
+            </div>
+            <div class="mpg-video-row__side">
+              {%- if bgg_rating != blank -%}
+                <div class="mpg-compact-card">
+                  <p class="mpg-compact-card__label">BGG rating</p>
+                  <p class="mpg-compact-card__score">{{ bgg_rating }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/10</span></p>
+                  {%- if bgg_rank != blank -%}<p class="mpg-compact-card__sub">Rank #{{ bgg_rank }}</p>{%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if complexity != blank -%}
+                <div class="mpg-compact-card">
+                  <p class="mpg-compact-card__label">Complexity</p>
+                  {%- if complexity_num > 0 -%}
+                    <p class="mpg-compact-card__score">{{ complexity }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/5</span></p>
+                    {%- assign cf = complexity_num -%}
+                    <p class="mpg-compact-card__sub">{%- if cf < 2.0 -%}Light{%- elsif cf < 3.0 -%}Medium light{%- elsif cf < 4.0 -%}Medium{%- elsif cf < 4.5 -%}Medium heavy{%- else -%}Heavy{%- endif -%}</p>
+                  {%- else -%}
+                    <p class="mpg-compact-card__score" style="font-size:clamp(20px,2.5vw,30px);line-height:1.15;">{{ complexity }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
             </div>
           </div>
+        {%- else -%}
+          {%- comment -%} No video: show cards side by side {%- endcomment -%}
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,320px));gap:16px;">
+            {%- if bgg_rating != blank -%}
+              <div class="mpg-compact-card">
+                <p class="mpg-compact-card__label">BGG rating</p>
+                <p class="mpg-compact-card__score">{{ bgg_rating }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/10</span></p>
+                {%- if bgg_rank != blank -%}<p class="mpg-compact-card__sub">Rank #{{ bgg_rank }}</p>{%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if complexity != blank -%}
+              <div class="mpg-compact-card">
+                <p class="mpg-compact-card__label">Complexity</p>
+                {%- if complexity_num > 0 -%}
+                  <p class="mpg-compact-card__score">{{ complexity }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/5</span></p>
+                  {%- assign cf = complexity_num -%}
+                  <p class="mpg-compact-card__sub">{%- if cf < 2.0 -%}Light{%- elsif cf < 3.0 -%}Medium light{%- elsif cf < 4.0 -%}Medium{%- elsif cf < 4.5 -%}Medium heavy{%- else -%}Heavy{%- endif -%}</p>
+                {%- else -%}
+                  <p class="mpg-compact-card__score" style="font-size:clamp(20px,2.5vw,30px);line-height:1.15;">{{ complexity }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
         {%- endif -%}
-        <div class="mpg-video-row__side">
-          {%- if bgg_rating != blank -%}
-            <div class="mpg-compact-card">
-              <p class="mpg-compact-card__label">BGG rating</p>
-              <p class="mpg-compact-card__score">{{ bgg_rating }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/10</span></p>
-              {%- if bgg_rank != blank -%}<p class="mpg-compact-card__sub">Rank #{{ bgg_rank }}</p>{%- endif -%}
-            </div>
-          {%- endif -%}
-          {%- if complexity != blank -%}
-            {%- assign complexity_float = complexity | times: 1.0 -%}
-            <div class="mpg-compact-card">
-              <p class="mpg-compact-card__label">Complexity</p>
-              <p class="mpg-compact-card__score">{{ complexity }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/5</span></p>
-              <p class="mpg-compact-card__sub">
-                {%- if complexity_float < 2.0 -%}Light{%- elsif complexity_float < 3.0 -%}Medium light{%- elsif complexity_float < 4.0 -%}Medium{%- elsif complexity_float < 4.5 -%}Medium heavy{%- else -%}Heavy{%- endif -%}
-              </p>
-            </div>
-          {%- endif -%}
-        </div>
       </div>
     {%- endif -%}
 
@@ -136,12 +156,14 @@
         {%- endif -%}
         {%- if min_age != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Age</span><span class="mpg-info-table__val">{{ min_age }}+</span></div>{%- endif -%}
         {%- if bgg_rank != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">BGG rank</span><span class="mpg-info-table__val">#{{ bgg_rank }}</span></div>{%- endif -%}
-        {%- if complexity != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Complexity</span><span class="mpg-info-table__val">{{ complexity }}/5</span></div>{%- endif -%}
+        {%- if complexity != blank -%}
+          <div class="mpg-info-table__cell"><span class="mpg-info-table__key">Complexity</span><span class="mpg-info-table__val">{{ complexity }}{%- if complexity_num > 0 -%}/5{%- endif -%}</span></div>
+        {%- endif -%}
         {%- if barcode != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Barcode</span><span class="mpg-info-table__val">{{ barcode }}</span></div>{%- endif -%}
       </div>
     </div>
 
-    {%- comment -%} ── Custom blocks (FAQs etc) ── {%- endcomment -%}
+    {%- comment -%} ── Custom blocks ── {%- endcomment -%}
     {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when 'faq_group' -%}

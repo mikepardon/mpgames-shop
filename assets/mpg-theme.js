@@ -183,11 +183,17 @@
 
 }());
 
+
 /* ── Read-more toggle ── */
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-read-more]').forEach(function (wrap) {
-    if (wrap.scrollHeight <= wrap.offsetHeight + 10) return;
+    var naturalHeight = wrap.scrollHeight;
     wrap.classList.add('is-collapsed');
+    var clampedHeight = wrap.offsetHeight;
+    if (naturalHeight <= clampedHeight + 16) {
+      wrap.classList.remove('is-collapsed');
+      return;
+    }
     var btn = document.createElement('button');
     btn.className = 'mpg-read-more-btn';
     btn.textContent = 'Read more ↓';
