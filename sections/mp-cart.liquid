@@ -495,8 +495,9 @@
         var qty = parseInt(btn.getAttribute('data-change'), 10);
         function applyChange() {
           btn.disabled = true;
-          post('/cart/change.js', { id: line.getAttribute('data-key'), quantity: qty })
-            .then(function () { window.location.reload(); });
+          var removes = [post("/cart/change.js", { id: line.getAttribute("data-key"), quantity: qty })];
+          if (qty === 0) { line.querySelectorAll(".ct__gw-item[data-key]").forEach(function (gw) { removes.push(post("/cart/change.js", { id: gw.getAttribute("data-key"), quantity: 0 })); }); }
+          Promise.all(removes).then(function () { window.location.reload(); });
         }
         // Removing the item (X, or stepping quantity down to 0) -> offer to save it to a wishlist first.
         if (qty === 0 && window.MPWishlist && typeof window.MPWishlist.openCartPrompt === 'function') {

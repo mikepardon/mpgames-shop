@@ -96,12 +96,12 @@
 }
 
 .mpg-gallery { display: flex; flex-direction: column; gap: 10px; }
-.mpg-gallery__main { aspect-ratio: 1/1; border-radius: 14px; overflow: hidden; background: var(--mpg-picture); }
+.mpg-gallery__main { aspect-ratio: 1/1; border-radius: 14px; overflow: hidden; background: transparent; }
 .mpg-gallery__main img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mpg-gallery__thumbs { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
 .mpg-gallery__thumb {
   aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; cursor: pointer;
-  border: 2px solid transparent; background: var(--mpg-picture); padding: 0; transition: border-color .15s;
+  border: 2px solid transparent; background: transparent; padding: 0; transition: border-color .15s;
 }
 .mpg-gallery__thumb--active,
 .mpg-gallery__thumb:hover { border-color: var(--mpg-btn); }

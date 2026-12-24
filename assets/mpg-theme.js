@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (addBtn) { addBtn.disabled = true; addBtn.textContent = 'Adding…'; }
     var gwCbForm = document.querySelector("[data-gift-wrap]");
     var gwItems = [item];
-    if (gwCbForm && gwCbForm.checked) { var gwFormId = parseInt(gwCbForm.getAttribute("data-gift-wrap"), 10); if (gwFormId) gwItems.push({ id: gwFormId, quantity: 1 }); }
+    if (gwCbForm && gwCbForm.checked) { var gwFormId = parseInt(gwCbForm.getAttribute("data-gift-wrap"), 10); if (gwFormId) { var gwForTitle = gwCbForm.getAttribute("data-gift-wrap-for") || ""; gwItems.push({ id: gwFormId, quantity: 1, properties: { "For": gwForTitle, "Wrap style": "Festive" } }); } }
     fetch('/cart/add.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },

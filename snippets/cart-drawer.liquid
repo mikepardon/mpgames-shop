@@ -80,6 +80,36 @@
   .mp-remove-modal__just { background: transparent; color: #9fb4bd; border: 1px solid #d0d9dc; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
   .mp-remove-modal__just:hover { color: #16323f; border-color: #16323f; }
 </style>
+<style>
+  [data-theme="dark"] .cart-drawer .mp-cart-item { border-bottom-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-cart-item__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-cart-item__opts { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-cart-item__price .cart-item__old-price { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-cart-remove-x { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-cart-remove-x:hover { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-drawer-wishlist__hd { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-wl-card__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-wl-card__price { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-wl-card__no-img { background: var(--mpg-line); }
+  [data-theme="dark"] .mp-drawer-wl-nav-btn { background: var(--mpg-card); }
+  [data-theme="dark"] .mp-cart-basegame-upsell { border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-cart-basegame-upsell__hd { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-cart-basegame { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-cart-basegame__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-cart-basegame__price { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-cart-basegame__btn { background: var(--mpg-tint); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-remove-modal__box { background: var(--mpg-card); }
+  [data-theme="dark"] .mp-remove-modal__q { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-remove-modal__save { background: var(--mpg-tint); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-remove-modal__just { color: var(--mpg-quiet); border-color: var(--mpg-line); }
+  [data-theme="dark"] .cd-loyalty { border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .cd-loyalty__h { color: var(--mpg-text); }
+  [data-theme="dark"] .cd-loyalty__load { color: var(--mpg-quiet); }
+  [data-theme="dark"] .cd-loyalty__bal { color: var(--mpg-quiet); }
+  [data-theme="dark"] .cd-loyalty__bal strong { color: var(--mpg-text); }
+  [data-theme="dark"] .cd-loyalty__sel { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .cd-loyalty__min { color: var(--mpg-quiet); }
+</style>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
