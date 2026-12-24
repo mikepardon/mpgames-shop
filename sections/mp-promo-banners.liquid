@@ -24,6 +24,7 @@
   .mp-promo-{{ section.id }} .mp-promo__card--cover .mp-promo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 749px) { .mp-promo-{{ section.id }} .mp-promo__grid { grid-template-columns: 1fr; padding: 16px 16px 6px; } }
+  [data-theme="dark"] .mp-promo-{{ section.id }} .mp-promo__card--image { background: var(--mpg-card); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-promo-{{ section.id }}">

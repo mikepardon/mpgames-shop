@@ -43,6 +43,11 @@
     .mp-top-{{ section.id }} .mp-top__name { overflow-wrap: anywhere; }
     .mp-top-{{ section.id }} .mp-top__foot { flex-wrap: wrap; gap: 8px; }
   }
+  [data-theme="dark"] .mp-top-{{ section.id }} .mp-top__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-top-{{ section.id }} .mp-top__card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-top-{{ section.id }} .mp-top__rank { background: #E8742A; }
+  [data-theme="dark"] .mp-top-{{ section.id }} .mp-top__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-top-{{ section.id }} .mp-top__price { color: var(--mpg-text); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-top-{{ section.id }}">

@@ -13,6 +13,10 @@
     .mp-usp-{{ section.id }} .mp-usp__grid { grid-template-columns: repeat(2,1fr); }
     .mp-usp-{{ section.id }} .mp-usp__cell { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 16px 12px; }
   }
+  [data-theme="dark"] .mp-usp-{{ section.id }} .mp-usp__grid { background: var(--mpg-line); }
+  [data-theme="dark"] .mp-usp-{{ section.id }} .mp-usp__cell { background: var(--mpg-card); }
+  [data-theme="dark"] .mp-usp-{{ section.id }} .mp-usp__txt { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-usp-{{ section.id }} .mp-usp__txt b { color: var(--mpg-text); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-usp-{{ section.id }}">

@@ -28,6 +28,11 @@
     .mp-pub-{{ section.id }} .mp-pub__pad { padding: 72px 16px 6px; }
     .mp-pub-{{ section.id }} { display: none; }
   }
+  [data-theme="dark"] .mp-pub-{{ section.id }} .mp-pub__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-pub-{{ section.id }} .mp-pub__cell { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-pub-{{ section.id }} .mp-pub__cell:hover { background: var(--mpg-tint); }
+  [data-theme="dark"] .mp-pub-{{ section.id }} .mp-pub__av--logo { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-pub-{{ section.id }} .mp-pub__name { color: var(--mpg-text); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-pub-{{ section.id }}">

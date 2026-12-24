@@ -74,6 +74,10 @@
     .mp-po-{{ section.id }} .mp-po__inner { grid-template-columns: 1fr; gap: 28px; }
     .mp-po-{{ section.id }} .mp-po__cards { order: -1; }
   }
+  [data-theme="dark"] .mp-po-{{ section.id }} .mp-po__card { background: var(--mpg-card); }
+  [data-theme="dark"] .mp-po-{{ section.id }} .mp-po__card:hover { background: var(--mpg-tint); }
+  [data-theme="dark"] .mp-po-{{ section.id }} .mp-po__cthumb { background: var(--mpg-tint); }
+  [data-theme="dark"] .mp-po-{{ section.id }} .mp-po__cname { color: var(--mpg-text); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-po-{{ section.id }}">
