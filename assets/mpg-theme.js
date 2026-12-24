@@ -182,3 +182,20 @@
   });
 
 }());
+
+/* ── Read-more toggle ── */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-read-more]').forEach(function (wrap) {
+    if (wrap.scrollHeight <= wrap.offsetHeight + 10) return;
+    wrap.classList.add('is-collapsed');
+    var btn = document.createElement('button');
+    btn.className = 'mpg-read-more-btn';
+    btn.textContent = 'Read more ↓';
+    btn.setAttribute('type', 'button');
+    btn.addEventListener('click', function () {
+      var collapsed = wrap.classList.toggle('is-collapsed');
+      btn.textContent = collapsed ? 'Read more ↓' : 'Show less ↑';
+    });
+    wrap.after(btn);
+  });
+});

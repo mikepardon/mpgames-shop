@@ -1,102 +1,259 @@
 {%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
   assign bgg_rating = product.metafields.custom.bgg_rating
   assign bgg_rank = product.metafields.custom.bgg_rank
-  assign bgg_ratings_count = product.metafields.custom.bgg_ratings_count
-  assign bgg_band = product.metafields.custom.bgg_band
   assign complexity = product.metafields.custom.complexity
-  assign mechanics = product.metafields.custom.mechanics
+  assign min_players = product.metafields.custom.min_players
+  assign max_players = product.metafields.custom.max_players
+  assign play_time = product.metafields.custom.play_time
+  assign min_age = product.metafields.custom.min_age
   assign designer = product.metafields.custom.designer
   assign artist = product.metafields.custom.artist
+  assign publisher = product.vendor
   assign year_published = product.metafields.custom.year_published
-  assign bgg_url = product.metafields.custom.bgg_url
-  assign video_url = product.metafields.custom.video_url
+  assign barcode = selected_variant.barcode
+  assign youtube_id = product.metafields.custom.youtube_id
+  assign about_col1 = product.metafields.custom.about_col1
+  assign about_col2 = product.metafields.custom.about_col2
+  assign usp_1 = product.metafields.custom.usp_1
+  assign usp_2 = product.metafields.custom.usp_2
+  assign usp_3 = product.metafields.custom.usp_3
+  assign usp_4 = product.metafields.custom.usp_4
+  assign usp_5 = product.metafields.custom.usp_5
+  assign play_time_str = play_time | append: ''
 -%}
 <div class="mpg">
-  <nav class="mpg-sticky-nav" aria-label="Page sections">
-    <div class="mpg-container"><div class="mpg-sticky-nav__inner">
-      <a href="#mpg-about" class="mpg-sticky-nav__link">About</a>
-      {%- if video_url != blank -%}<a href="#mpg-video" class="mpg-sticky-nav__link">Video</a>{%- endif -%}
-      {%- for block in section.blocks -%}{%- if block.type == 'faq_group' -%}<a href="#mpg-faqs" class="mpg-sticky-nav__link">FAQs</a>{%- break -%}{%- endif -%}{%- endfor -%}
-      <a href="#mpg-delivery" class="mpg-sticky-nav__link">Delivery</a>
-      {%- if bgg_rating or bgg_rank -%}<a href="#mpg-bgg" class="mpg-sticky-nav__link">BoardGameGeek</a>{%- endif -%}
-    </div></div>
-  </nav>
-  <div class="mpg-container">
-    <div class="mpg-bento">
-      <div class="mpg-bento-card w2 h2" id="mpg-about">
-        <p class="mpg-label" style="margin-bottom:12px;">About the game</p>
-        <div class="rte" style="font-size:16px;line-height:1.7;color:var(--mpg-text);">{{ product.description }}</div>
+  <div class="mpg-container" style="max-width:1480px;">
+
+    {%- comment -%} ── Sticky nav ── {%- endcomment -%}
+    <div class="mpg-body-nav" id="mpg-body-nav">
+      <div class="mpg-body-nav__inner">
+        <div class="mpg-body-nav__links">
+          {%- if youtube_id != blank -%}<a href="#mpg-video" class="mpg-body-nav__link">Watch</a>{%- endif -%}
+          {%- if about_col1 != blank or about_col2 != blank -%}<a href="#mpg-about" class="mpg-body-nav__link">About</a>{%- endif -%}
+          <a href="#mpg-info" class="mpg-body-nav__link">Info</a>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq_group' -%}<a href="#mpg-faqs" class="mpg-body-nav__link">FAQs</a>{%- break -%}{%- endif -%}
+          {%- endfor -%}
+          <a href="#mpg-delivery" class="mpg-body-nav__link">Delivery</a>
+        </div>
+        <div class="mpg-body-nav__cta">
+          <span class="mpg-body-nav__price" id="mpg-nav-price">{{ selected_variant.price | money }}</span>
+          <a href="#mpg-product-form" class="mpg-btn mpg-btn--sm mpg-body-nav__add" style="text-decoration:none;">Add to basket</a>
+        </div>
       </div>
-      {%- if bgg_rating -%}
-        <div class="mpg-bento-card" id="mpg-bgg" style="display:flex;flex-direction:column;gap:16px;">
-          <div>
-            <p class="mpg-label">BGG Rating</p>
-            <div class="mpg-bgg-score">{{ bgg_rating }}</div>
-            <div class="mpg-bgg-bar" style="width:{{ bgg_rating | times: 10 | round }}%"></div>
-            {%- if bgg_ratings_count -%}<p style="font-size:13px;color:var(--mpg-quiet);margin-top:6px;">{{ bgg_ratings_count }} ratings</p>{%- endif -%}
+    </div>
+
+    {%- comment -%} ── Video + rating row ── {%- endcomment -%}
+    {%- if youtube_id != blank or bgg_rating != blank or complexity != blank -%}
+      <div class="mpg-section mpg-video-row" id="mpg-video">
+        {%- if youtube_id != blank -%}
+          <div class="mpg-video-row__main">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;">
+              <iframe
+                src="https://www.youtube.com/embed/{{ youtube_id }}"
+                title="{{ product.title }} — game overview"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
-          {%- if bgg_rank -%}<div><p class="mpg-label">BGG Rank</p><p style="font-size:24px;font-weight:700;">#{{ bgg_rank }}</p></div>{%- endif -%}
-          {%- if bgg_url -%}<a href="{{ bgg_url }}" target="_blank" rel="noopener" class="mpg-link" style="font-size:14px;margin-top:auto;">View on BoardGameGeek →</a>{%- endif -%}
+        {%- endif -%}
+        <div class="mpg-video-row__side">
+          {%- if bgg_rating != blank -%}
+            <div class="mpg-compact-card">
+              <p class="mpg-compact-card__label">BGG rating</p>
+              <p class="mpg-compact-card__score">{{ bgg_rating }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/10</span></p>
+              {%- if bgg_rank != blank -%}<p class="mpg-compact-card__sub">Rank #{{ bgg_rank }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if complexity != blank -%}
+            {%- assign complexity_float = complexity | times: 1.0 -%}
+            <div class="mpg-compact-card">
+              <p class="mpg-compact-card__label">Complexity</p>
+              <p class="mpg-compact-card__score">{{ complexity }}<span style="font-size:22px;font-weight:400;color:var(--mpg-quiet)">/5</span></p>
+              <p class="mpg-compact-card__sub">
+                {%- if complexity_float < 2.0 -%}Light{%- elsif complexity_float < 3.0 -%}Medium light{%- elsif complexity_float < 4.0 -%}Medium{%- elsif complexity_float < 4.5 -%}Medium heavy{%- else -%}Heavy{%- endif -%}
+              </p>
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
-      {%- if complexity -%}
-        <div class="mpg-bento-card">
-          <p class="mpg-label" style="margin-bottom:8px;">Complexity</p>
-          <p style="font-size:32px;font-weight:700;margin:0;">{{ complexity }} / 5</p>
-          {%- assign complexity_int = complexity | round -%}
-          <div class="mpg-complexity-bar" aria-label="Complexity {{ complexity }} out of 5" style="margin-top:10px;">
-            {%- for i in (1..5) -%}<div class="mpg-complexity-bar__seg{% if i <= complexity_int %} mpg-complexity-bar__seg--filled{% endif %}"></div>{%- endfor -%}
-          </div>
-          {%- if bgg_band -%}<p style="font-size:14px;color:var(--mpg-quiet);margin-top:10px;">{{ bgg_band }}</p>{%- endif -%}
-        </div>
-      {%- endif -%}
-      {%- if video_url != blank -%}
-        <div class="mpg-bento-card mpg-bento-card--video w2" id="mpg-video">
-          {%- assign youtube_id = video_url | split: 'v=' | last | split: '&' | first -%}
-          {%- if youtube_id -%}<div class="mpg-video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/{{ youtube_id }}" title="{{ product.title }} — video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{%- endif -%}
-        </div>
-      {%- endif -%}
-      {%- if mechanics != blank -%}
-        <div class="mpg-bento-card w2"><p class="mpg-label" style="margin-bottom:14px;">Mechanics</p><div class="mpg-tags">{%- for mechanic in mechanics -%}<span class="mpg-tag">{{ mechanic }}</span>{%- endfor -%}</div></div>
-      {%- endif -%}
-      {%- if designer != blank or artist != blank or year_published != blank -%}
-        <div class="mpg-bento-card"><p class="mpg-label" style="margin-bottom:14px;">Credits</p>
-          {%- if designer -%}<p style="margin:0 0 8px;"><span style="color:var(--mpg-quiet);font-size:13px;">Designer</span><br><strong>{{ designer }}</strong></p>{%- endif -%}
-          {%- if artist -%}<p style="margin:0 0 8px;"><span style="color:var(--mpg-quiet);font-size:13px;">Artist</span><br><strong>{{ artist }}</strong></p>{%- endif -%}
-          {%- if year_published -%}<p style="margin:0;"><span style="color:var(--mpg-quiet);font-size:13px;">Published</span><br><strong>{{ year_published }}</strong></p>{%- endif -%}
-        </div>
-      {%- endif -%}
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'faq_group' -%}
-            <div class="mpg-bento-card w4" id="mpg-faqs" {{ block.shopify_attributes }}>
-              <p class="mpg-label" style="margin-bottom:20px;">Frequently Asked Questions</p>
-              {%- for i in (1..6) -%}
-                {%- assign q_key = 'q' | append: i -%}{%- assign a_key = 'a' | append: i -%}
-                {%- assign q_val = block.settings[q_key] -%}{%- assign a_val = block.settings[a_key] -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ── About section ── {%- endcomment -%}
+    {%- if about_col1 != blank or about_col2 != blank -%}
+      <div class="mpg-section mpg-about-grid" id="mpg-about">
+        <h2 class="mpg-section__heading" style="grid-column:1/-1;">About the game</h2>
+        {%- if about_col1 != blank -%}<div class="rte mpg-about-grid__desc">{{ about_col1 }}</div>{%- endif -%}
+        {%- if about_col2 != blank -%}<div class="rte" style="font-size:15px;line-height:1.75;color:var(--mpg-quiet);">{{ about_col2 }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ── Why you'll love it ── {%- endcomment -%}
+    {%- assign has_usps = false -%}
+    {%- if usp_1 != blank or usp_2 != blank or usp_3 != blank or usp_4 != blank or usp_5 != blank -%}
+      {%- assign has_usps = true -%}
+    {%- endif -%}
+    {%- unless has_usps -%}
+      {%- if bgg_rating != blank or min_players != blank -%}{%- assign has_usps = true -%}{%- endif -%}
+    {%- endunless -%}
+    {%- if has_usps -%}
+      <div class="mpg-section" id="mpg-why">
+        <h2 class="mpg-section__heading">Why you'll love it</h2>
+        <ul class="mpg-why-list">
+          {%- if usp_1 != blank -%}<li>{{ usp_1 }}</li>{%- endif -%}
+          {%- if usp_2 != blank -%}<li>{{ usp_2 }}</li>{%- endif -%}
+          {%- if usp_3 != blank -%}<li>{{ usp_3 }}</li>{%- endif -%}
+          {%- if usp_4 != blank -%}<li>{{ usp_4 }}</li>{%- endif -%}
+          {%- if usp_5 != blank -%}<li>{{ usp_5 }}</li>{%- endif -%}
+          {%- if usp_1 == blank and bgg_rating != blank -%}
+            <li>Rated {{ bgg_rating }}/10 by the BoardGameGeek community</li>
+          {%- endif -%}
+          {%- if usp_1 == blank and min_players != blank -%}
+            <li>Plays {{ min_players }}{%- if max_players and max_players != min_players -%}–{{ max_players }}{%- endif -%} players</li>
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ── Game information table ── {%- endcomment -%}
+    <div class="mpg-section" id="mpg-info">
+      <h2 class="mpg-section__heading">Game information</h2>
+      <div class="mpg-info-table">
+        {%- if designer != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Designer</span><span class="mpg-info-table__val">{{ designer }}</span></div>{%- endif -%}
+        {%- if artist != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Artist</span><span class="mpg-info-table__val">{{ artist }}</span></div>{%- endif -%}
+        {%- if publisher != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Publisher</span><span class="mpg-info-table__val">{{ publisher }}</span></div>{%- endif -%}
+        {%- if year_published != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Year published</span><span class="mpg-info-table__val">{{ year_published }}</span></div>{%- endif -%}
+        {%- if min_players != blank -%}
+          <div class="mpg-info-table__cell"><span class="mpg-info-table__key">Players</span><span class="mpg-info-table__val">{{ min_players }}{%- if max_players and max_players != min_players -%}–{{ max_players }}{%- endif -%}</span></div>
+        {%- endif -%}
+        {%- if play_time != blank -%}
+          <div class="mpg-info-table__cell"><span class="mpg-info-table__key">Play time</span><span class="mpg-info-table__val">{{ play_time }}{%- unless play_time_str contains 'm' or play_time_str contains 'h' -%} min{%- endunless -%}</span></div>
+        {%- endif -%}
+        {%- if min_age != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Age</span><span class="mpg-info-table__val">{{ min_age }}+</span></div>{%- endif -%}
+        {%- if bgg_rank != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">BGG rank</span><span class="mpg-info-table__val">#{{ bgg_rank }}</span></div>{%- endif -%}
+        {%- if complexity != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Complexity</span><span class="mpg-info-table__val">{{ complexity }}/5</span></div>{%- endif -%}
+        {%- if barcode != blank -%}<div class="mpg-info-table__cell"><span class="mpg-info-table__key">Barcode</span><span class="mpg-info-table__val">{{ barcode }}</span></div>{%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ── Custom blocks (FAQs etc) ── {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'faq_group' -%}
+          <div class="mpg-section" id="mpg-faqs" {{ block.shopify_attributes }}>
+            <h2 class="mpg-section__heading">Frequently asked questions</h2>
+            <div class="mpg-faq-grid">
+              {%- for i in (1..9) -%}
+                {%- assign q_key = 'q' | append: i -%}
+                {%- assign a_key = 'a' | append: i -%}
+                {%- assign q_val = block.settings[q_key] -%}
+                {%- assign a_val = block.settings[a_key] -%}
                 {%- if q_val != blank and a_val != blank -%}
-                  <details style="border-top:1px solid var(--mpg-line);padding:16px 0;" open="{{ forloop.first }}">
-                    <summary style="font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">{{ q_val }}<span aria-hidden="true" style="flex-shrink:0;margin-left:16px;">▾</span></summary>
-                    <div style="margin-top:10px;color:var(--mpg-quiet);font-size:15px;line-height:1.65;">{{ a_val }}</div>
-                  </details>
+                  <div class="mpg-faq-item">
+                    <p class="mpg-faq-item__q">{{ q_val }}</p>
+                    <p class="mpg-faq-item__a">{{ a_val }}</p>
+                  </div>
                 {%- endif -%}
               {%- endfor -%}
             </div>
-          {%- when 'rich_text' -%}
-            <div class="mpg-bento-card w2" {{ block.shopify_attributes }}>
-              {%- if block.settings.heading != blank -%}<p class="mpg-label" style="margin-bottom:12px;">{{ block.settings.heading }}</p>{%- endif -%}
-              <div class="rte" style="font-size:15px;line-height:1.7;color:var(--mpg-text);">{{ block.settings.content }}</div>
-            </div>
-          {%- when 'image_card' -%}
-            <div class="mpg-bento-card mpg-bento-card--picture" {{ block.shopify_attributes }}>
-              {%- if block.settings.image -%}<img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape }}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">{%- endif -%}
-            </div>
-        {%- endcase -%}
-      {%- endfor -%}
-      {%- if section.settings.delivery_content != blank -%}
-        <div class="mpg-bento-card w2" id="mpg-delivery"><p class="mpg-label" style="margin-bottom:12px;">Delivery &amp; Returns</p><div class="rte" style="font-size:15px;color:var(--mpg-text);line-height:1.65;">{{ section.settings.delivery_content }}</div></div>
-      {%- endif -%}
+          </div>
+        {%- when 'rich_text' -%}
+          <div class="mpg-section" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}<h2 class="mpg-section__heading">{{ block.settings.heading }}</h2>{%- endif -%}
+            <div class="rte" style="font-size:15px;line-height:1.7;max-width:720px;">{{ block.settings.content }}</div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+
+    {%- comment -%} ── Delivery & returns row ── {%- endcomment -%}
+    <div class="mpg-section mpg-delivery-row" id="mpg-delivery">
+      <p class="mpg-delivery-row__label">Delivery & returns</p>
+      <div class="mpg-delivery-row__item">
+        <p class="mpg-label" style="margin-bottom:8px;">Delivery</p>
+        <div class="rte" style="font-size:14px;line-height:1.65;color:var(--mpg-text);">
+          {%- if section.settings.delivery_content != blank -%}
+            {{ section.settings.delivery_content }}
+          {%- else -%}
+            <p>Orders dispatched within 1–2 business days. Free delivery on orders over £40.</p>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="mpg-delivery-row__item">
+        <p class="mpg-label" style="margin-bottom:8px;">Returns</p>
+        <div class="rte" style="font-size:14px;line-height:1.65;color:var(--mpg-text);">
+          {%- if section.settings.returns_content != blank -%}
+            {{ section.settings.returns_content }}
+          {%- else -%}
+            <p>We accept returns within 30 days of delivery. Items must be unused and in original packaging. <a href="/pages/returns">Full returns policy →</a></p>
+          {%- endif -%}
+        </div>
+      </div>
     </div>
+
   </div>
 </div>
-{% schema %}{"name":"Game body","tag":"section","settings":[{"type":"richtext","id":"delivery_content","label":"Delivery & Returns content","default":"<p>Orders dispatched within 1–2 business days. Free delivery on orders over £40.</p>"}],"blocks":[{"type":"faq_group","name":"FAQ group","settings":[{"type":"text","id":"q1","label":"Question 1"},{"type":"textarea","id":"a1","label":"Answer 1"},{"type":"text","id":"q2","label":"Question 2"},{"type":"textarea","id":"a2","label":"Answer 2"},{"type":"text","id":"q3","label":"Question 3"},{"type":"textarea","id":"a3","label":"Answer 3"},{"type":"text","id":"q4","label":"Question 4"},{"type":"textarea","id":"a4","label":"Answer 4"},{"type":"text","id":"q5","label":"Question 5"},{"type":"textarea","id":"a5","label":"Answer 5"},{"type":"text","id":"q6","label":"Question 6"},{"type":"textarea","id":"a6","label":"Answer 6"}]},{"type":"rich_text","name":"Rich text card","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"richtext","id":"content","label":"Content"}]},{"type":"image_card","name":"Image card","settings":[{"type":"image_picker","id":"image","label":"Image"}]}],"presets":[{"name":"Game body","blocks":[{"type":"faq_group"}]}]}{% endschema %}
+
+{% schema %}
+{
+  "name": "Game body",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "delivery_content",
+      "label": "Delivery content",
+      "default": "<p>Orders dispatched within 1–2 business days. Free delivery on orders over £40.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "returns_content",
+      "label": "Returns content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_group",
+      "name": "FAQ group",
+      "settings": [
+        { "type": "text", "id": "q1", "label": "Question 1" },
+        { "type": "textarea", "id": "a1", "label": "Answer 1" },
+        { "type": "text", "id": "q2", "label": "Question 2" },
+        { "type": "textarea", "id": "a2", "label": "Answer 2" },
+        { "type": "text", "id": "q3", "label": "Question 3" },
+        { "type": "textarea", "id": "a3", "label": "Answer 3" },
+        { "type": "text", "id": "q4", "label": "Question 4" },
+        { "type": "textarea", "id": "a4", "label": "Answer 4" },
+        { "type": "text", "id": "q5", "label": "Question 5" },
+        { "type": "textarea", "id": "a5", "label": "Answer 5" },
+        { "type": "text", "id": "q6", "label": "Question 6" },
+        { "type": "textarea", "id": "a6", "label": "Answer 6" },
+        { "type": "text", "id": "q7", "label": "Question 7" },
+        { "type": "textarea", "id": "a7", "label": "Answer 7" },
+        { "type": "text", "id": "q8", "label": "Question 8" },
+        { "type": "textarea", "id": "a8", "label": "Answer 8" },
+        { "type": "text", "id": "q9", "label": "Question 9" },
+        { "type": "textarea", "id": "a9", "label": "Answer 9" }
+      ]
+    },
+    {
+      "type": "rich_text",
+      "name": "Rich text section",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "content", "label": "Content" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Game body",
+      "blocks": [{ "type": "faq_group" }]
+    }
+  ]
+}
+{% endschema %}

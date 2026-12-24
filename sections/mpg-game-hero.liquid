@@ -21,9 +21,11 @@
     assign delivery_text = 'Add ' | append: remaining_formatted | append: ' more for free delivery'
   endif
   assign cave_url = featured_image | image_url: width: 1600
+  assign play_time_str = play_time | append: ''
+  assign play_time_has_unit = play_time_str | downcase | split: 'm' | size
 -%}
 <div class="mpg mpg-cave" style="--cave-img: url('{{ cave_url }}')">
-  <div class="mpg-container">
+  <div class="mpg-container" style="max-width:1480px;">
     <div class="mpg-hero">
       {%- if product.collections.size > 0 -%}
         <nav class="mpg-breadcrumb" aria-label="Breadcrumb">
@@ -51,18 +53,22 @@
         </div>
         <div class="mpg-info">
           {%- if product.vendor != blank -%}<p class="mpg-label mpg-info__pre">{{ product.vendor }}</p>{%- endif -%}
-          <h1 class="mpg-title mpg-title--hero">{{ product.title }}</h1>
+          <h1 class="mpg-title" style="font-size: clamp(56px, 7vw, 96px);">{{ product.title }}</h1>
           {%- if tagline != blank -%}<p class="mpg-info__tagline">{{ tagline }}</p>{%- endif -%}
           {%- if min_players or play_time or min_age -%}
             <dl class="mpg-stats">
               {%- if min_players -%}<div class="mpg-stat"><dt>Players</dt><dd>{{ min_players }}{%- if max_players and max_players != min_players -%}–{{ max_players }}{%- endif -%}</dd></div>{%- endif -%}
-              {%- if play_time -%}<div class="mpg-stat"><dt>Play time</dt><dd>{{ play_time }}m</dd></div>{%- endif -%}
+              {%- if play_time -%}
+                <div class="mpg-stat"><dt>Play time</dt><dd>{{ play_time }}{%- unless play_time_str contains 'm' or play_time_str contains 'h' -%}m{%- endunless -%}</dd></div>
+              {%- endif -%}
               {%- if min_age -%}<div class="mpg-stat"><dt>Age</dt><dd>{{ min_age }}+</dd></div>{%- endif -%}
               {%- if bgg_rating -%}<div class="mpg-stat"><dt>BGG rating</dt><dd>{{ bgg_rating }}</dd></div>{%- endif -%}
             </dl>
           {%- endif -%}
           {%- if mechanics != blank -%}<div class="mpg-tags" aria-label="Mechanics">{%- for mechanic in mechanics -%}<span class="mpg-tag">{{ mechanic }}</span>{%- endfor -%}</div>{%- endif -%}
-          {%- if product.description != blank -%}<div class="mpg-info__desc rte" style="margin-top:24px;color:var(--mpg-quiet);font-size:15px;line-height:1.65;">{{ product.description }}</div>{%- endif -%}
+          {%- if product.description != blank -%}
+            <div class="mpg-read-more-wrap mpg-info__desc rte" data-read-more style="margin-top:20px;font-size:15px;line-height:1.65;color:var(--mpg-quiet);">{{ product.description }}</div>
+          {%- endif -%}
         </div>
         <div>
           {%- form 'product', product, id: 'mpg-product-form', novalidate: true -%}
