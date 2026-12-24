@@ -370,3 +370,53 @@
 .mpg-delivery-row__item { font-size: 14px; color: var(--mpg-quiet); line-height: 1.6; }
 .mpg-delivery-row__item strong { color: var(--mpg-text); }
 @media (max-width: 749px) { .mpg-delivery-row { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ── Glance row (video + rating cards + game info) ── */
+.mpg-glance-row { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 24px; align-items: start; }
+@media (max-width:989px) { .mpg-glance-row { grid-template-columns: 1fr; } }
+.mpg-glance-row__video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; background: var(--mpg-picture); }
+.mpg-glance-row__video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mpg-glance-row__caption { margin-top: 12px; }
+.mpg-glance-row__caption strong { display: block; font-size: 15px; font-weight: 700; color: var(--mpg-text); margin-bottom: 2px; }
+.mpg-glance-row__caption span { font-size: 12.5px; color: var(--mpg-quiet); }
+.mpg-glance-row__link { display: inline-block; color: var(--mpg-link); font-weight: 600; font-size: 13px; text-decoration: none; margin-top: 8px; }
+
+.mpg-rating-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.mpg-rating-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 12px; padding: 15px 16px; }
+.mpg-rating-card__label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mpg-quiet); }
+.mpg-rating-card__score { margin-top: 8px; display: flex; align-items: baseline; gap: 3px; }
+.mpg-rating-card__num { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 700; line-height: 1; color: var(--mpg-text); }
+.mpg-rating-card__denom { font-size: 15px; color: var(--mpg-quiet); font-weight: 400; }
+.mpg-rating-bar { height: 5px; border-radius: 6px; background: var(--mpg-line); margin-top: 9px; overflow: hidden; }
+.mpg-rating-bar span { display: block; height: 100%; border-radius: 6px; }
+.mpg-seg-bar { display: flex; gap: 3px; margin-top: 9px; }
+.mpg-seg-bar__seg { flex: 1; height: 5px; border-radius: 3px; background: var(--mpg-line); }
+.mpg-seg-bar__seg--on { background: var(--mpg-btn); }
+.mpg-rating-card__sub { font-size: 12px; color: var(--mpg-quiet); margin-top: 6px; }
+
+.mpg-game-info-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 12px; overflow: hidden; }
+.mpg-game-info-card__heading { font-size: 15px; font-weight: 700; padding: 13px 16px; border-bottom: 1px solid var(--mpg-line); color: var(--mpg-text); }
+.mpg-game-info-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 16px; border-bottom: 1px solid var(--mpg-line); font-size: 13px; }
+.mpg-game-info-row:last-child { border-bottom: none; }
+.mpg-game-info-row__k { color: var(--mpg-quiet); flex-shrink: 0; }
+.mpg-game-info-row__v { font-weight: 600; color: var(--mpg-text); text-align: right; }
+
+/* about + why 3-col */
+.mpg-about-why { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,320px); gap: 32px; align-items: start; }
+@media (max-width:1199px) { .mpg-about-why { grid-template-columns: 1fr 1fr; } .mpg-about-why__why { grid-column: 1 / -1; } }
+@media (max-width:749px) { .mpg-about-why { grid-template-columns: 1fr; } }
+
+/* mechanics in hero */
+.mpg-mechanics { margin-top: 18px; }
+.mpg-mechanics__heading { font-size: 14px; font-weight: 700; color: var(--mpg-text); margin-bottom: 10px; }
+.mpg-mechanics__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.mpg-mechanics__tag { background: var(--mpg-tint); border: 1px solid var(--mpg-line); border-radius: 20px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; color: var(--mpg-text); text-decoration: none; }
+
+/* buy panel extras */
+.mpg-reassure { border: 1px solid var(--mpg-line); border-radius: 10px; background: var(--mpg-tint); margin-top: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--mpg-quiet); }
+.mpg-reassure b { color: var(--mpg-text); }
+.mpg-loyalty { margin-top: 10px; font-size: 13px; color: var(--mpg-quiet); }
+.mpg-loyalty a { color: var(--mpg-btn); font-weight: 600; text-decoration: none; }
+.mpg-sku-share { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: var(--mpg-quiet); }
+.mpg-sku-share__share { color: var(--mpg-quiet); font-weight: 600; text-decoration: none; cursor: pointer; background: none; border: none; font-size: 12px; font-family: inherit; padding: 0; }
+.mpg-sku-share__share:hover { color: var(--mpg-text); }

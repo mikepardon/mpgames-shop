@@ -1,14 +1,8 @@
 {%- liquid
-  assign featured_image = product.featured_image
-  assign images = product.images
-  assign selected_variant = product.selected_or_first_available_variant
-  assign bgg_rating = product.metafields.custom.bgg_rating
-  assign min_players = product.metafields.custom.min_players
-  assign max_players = product.metafields.custom.max_players
-  assign play_time = product.metafields.custom.play_time
-  assign min_age = product.metafields.custom.min_age
-  assign mechanics = product.metafields.custom.mechanics
-  assign tagline = product.metafields.descriptors.subtitle | default: product.metafields.custom.tagline
+  assign m = product.metafields.custom
+  assign variant = product.selected_or_first_available_variant
+  assign bgg = m.bgg_rating.value
+  assign mechanics = m.mechanics.value
   assign threshold = section.settings.free_delivery_threshold_pence | default: 4000
   assign cart_pence = cart.total_price
   if cart_pence >= threshold
@@ -18,11 +12,11 @@
     assign remaining_pence = threshold | minus: cart_pence
     assign delivery_percent = cart_pence | times: 100.0 | divided_by: threshold
     assign remaining_formatted = remaining_pence | money
-    assign delivery_text = 'Add ' | append: remaining_formatted | append: ' more for free delivery'
+    assign delivery_text = 'Add ' | append: remaining_formatted | append: ' more for free UK delivery'
   endif
-  assign cave_url = featured_image | image_url: width: 1600
-  assign play_time_str = play_time | append: ''
-  assign play_time_has_unit = play_time_str | downcase | split: 'm' | size
+  assign loyalty_points = variant.price | divided_by: 50
+  assign cave_url = product.featured_image | image_url: width: 1600
+  assign tagline = product.metafields.descriptors.subtitle | default: m.tagline.value
 -%}
 <div class="mpg mpg-cave" style="--cave-img: url('{{ cave_url }}')">
   <div class="mpg-container" style="max-width:1480px;">
@@ -37,72 +31,95 @@
         </nav>
       {%- endif -%}
       <div class="mpg-hero__grid mpg-hero__grid--game">
+
+        {%- comment -%} ── Gallery ── {%- endcomment -%}
         <div class="mpg-gallery" role="region" aria-label="Product images">
           <div class="mpg-gallery__main">
-            {%- if featured_image -%}
-              <img src="{{ featured_image | image_url: width: 800 }}" srcset="{{ featured_image | image_url: width: 400 }} 400w, {{ featured_image | image_url: width: 800 }} 800w, {{ featured_image | image_url: width: 1200 }} 1200w" sizes="(max-width:749px) 100vw, 36vw" alt="{{ featured_image.alt | escape | default: product.title }}" id="mpg-gallery-main-img" width="800" height="800" loading="eager">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url: width: 800 }}" srcset="{{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 800 }} 800w, {{ product.featured_image | image_url: width: 1200 }} 1200w" sizes="(max-width:749px) 100vw, 36vw" alt="{{ product.featured_image.alt | escape | default: product.title }}" id="mpg-gallery-main-img" width="800" height="800" loading="eager">
             {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
           </div>
           <div class="mpg-gallery__thumbs">
-            {%- for image in images limit: 8 -%}
-              <button class="mpg-gallery__thumb" data-src="{{ image | image_url: width: 800 }}" data-srcset="{{ image | image_url: width: 400 }} 400w, {{ image | image_url: width: 800 }} 800w" data-alt="{{ image.alt | escape | default: product.title }}" aria-label="{{ image.alt | default: product.title }} — image {{ forloop.index }}" type="button">
+            {%- for image in product.images limit: 8 -%}
+              <button class="mpg-gallery__thumb" data-src="{{ image | image_url: width: 800 }}" data-srcset="{{ image | image_url: width: 400 }} 400w, {{ image | image_url: width: 800 }} 800w" data-alt="{{ image.alt | escape | default: product.title }}" aria-label="{{ image.alt | default: product.title }} image {{ forloop.index }}" type="button">
                 <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | escape | default: product.title }}" loading="{{ forloop.first | default: 'lazy' | replace: 'true', 'eager' }}" width="200" height="200">
               </button>
             {%- endfor -%}
           </div>
         </div>
+
+        {%- comment -%} ── Info col ── {%- endcomment -%}
         <div class="mpg-info">
           {%- if product.vendor != blank -%}<p class="mpg-label mpg-info__pre">{{ product.vendor }}</p>{%- endif -%}
-          <h1 class="mpg-title" style="font-size: clamp(56px, 7vw, 96px);">{{ product.title }}</h1>
+          <h1 class="mpg-title" style="font-size:clamp(48px,6vw,88px);">{{ product.title }}</h1>
           {%- if tagline != blank -%}<p class="mpg-info__tagline">{{ tagline }}</p>{%- endif -%}
-          {%- if min_players or play_time or min_age -%}
+          {%- if m.player_count.value != blank or m.play_time.value != blank or m.min_age.value != blank or bgg != blank -%}
             <dl class="mpg-stats">
-              {%- if min_players -%}<div class="mpg-stat"><dt>Players</dt><dd>{{ min_players }}{%- if max_players and max_players != min_players -%}–{{ max_players }}{%- endif -%}</dd></div>{%- endif -%}
-              {%- if play_time -%}
-                <div class="mpg-stat"><dt>Play time</dt><dd>{{ play_time }}{%- unless play_time_str contains 'm' or play_time_str contains 'h' -%}m{%- endunless -%}</dd></div>
-              {%- endif -%}
-              {%- if min_age -%}<div class="mpg-stat"><dt>Age</dt><dd>{{ min_age }}+</dd></div>{%- endif -%}
-              {%- if bgg_rating -%}<div class="mpg-stat"><dt>BGG rating</dt><dd>{{ bgg_rating }}</dd></div>{%- endif -%}
+              {%- if m.player_count.value != blank -%}<div class="mpg-stat"><dt>Players</dt><dd>{{ m.player_count.value }}</dd></div>{%- endif -%}
+              {%- if m.play_time.value != blank -%}<div class="mpg-stat"><dt>Play time</dt><dd>{{ m.play_time.value }}</dd></div>{%- endif -%}
+              {%- if m.min_age.value != blank -%}<div class="mpg-stat"><dt>Age</dt><dd>{{ m.min_age.value }}+</dd></div>{%- endif -%}
+              {%- if bgg != blank -%}<div class="mpg-stat"><dt>BGG rating</dt><dd>{{ bgg }}</dd></div>{%- endif -%}
             </dl>
           {%- endif -%}
-          {%- if mechanics != blank -%}<div class="mpg-tags" aria-label="Mechanics">{%- for mechanic in mechanics -%}<span class="mpg-tag">{{ mechanic }}</span>{%- endfor -%}</div>{%- endif -%}
           {%- if product.description != blank -%}
-            <div class="mpg-read-more-wrap mpg-info__desc rte" data-read-more style="margin-top:20px;font-size:15px;line-height:1.65;color:var(--mpg-quiet);">{{ product.description }}</div>
+            <div class="mpg-read-more-wrap mpg-info__desc rte" data-read-more style="margin-top:16px;font-size:15px;line-height:1.65;color:var(--mpg-quiet);">{{ product.description }}</div>
+          {%- endif -%}
+          {%- if mechanics != blank and mechanics.size > 0 -%}
+            <div class="mpg-mechanics">
+              <p class="mpg-mechanics__heading">Core mechanisms</p>
+              <div class="mpg-mechanics__tags">
+                {%- for mech in mechanics -%}<span class="mpg-mechanics__tag">{{ mech }}</span>{%- endfor -%}
+              </div>
+            </div>
           {%- endif -%}
         </div>
+
+        {%- comment -%} ── Buy panel ── {%- endcomment -%}
         <div>
           {%- form 'product', product, id: 'mpg-product-form', novalidate: true -%}
             <div class="mpg-buy-panel">
-              <div class="mpg-price" aria-live="polite">
-                {%- if selected_variant.compare_at_price > selected_variant.price -%}<span class="visually-hidden">Sale price </span>{{ selected_variant.price | money }}<span class="mpg-price__compare" aria-label="Regular price">{{ selected_variant.compare_at_price | money }}</span>{%- else -%}{{ selected_variant.price | money }}{%- endif -%}
-              </div>
+              <div class="mpg-delivery"><span>{{ delivery_text }}</span><div class="mpg-delivery__track"><div class="mpg-delivery__fill" data-delivery-fill="{{ delivery_percent | round: 1 }}"></div></div></div>
               {%- unless product.has_only_default_variant -%}
                 {%- for option in product.options_with_values -%}
-                  {%- if option.name != 'Colour' and option.name != 'Color' -%}
-                    <div><p class="mpg-label" style="margin-bottom:8px;">{{ option.name }}</p><div style="display:flex;gap:8px;flex-wrap:wrap;">
-                      {%- for value in option.values -%}
-                        {%- assign matching_variant = product.variants | where: 'option1', value | first -%}
-                        <button type="button" class="mpg-btn mpg-btn--outline mpg-btn--sm" style="width:auto;padding:0 16px;" data-variant-id="{{ matching_variant.id }}" {% unless matching_variant.available %}disabled{% endunless %}>{{ value }}</button>
-                      {%- endfor -%}
-                    </div></div>
-                  {%- endif -%}
+                  <div><p class="mpg-label" style="margin-bottom:8px;">{{ option.name }}</p><div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    {%- for value in option.values -%}
+                      {%- assign matching_variant = product.variants | where: 'option1', value | first -%}
+                      <button type="button" class="mpg-btn mpg-btn--outline mpg-btn--sm" style="width:auto;padding:0 16px;" data-variant-id="{{ matching_variant.id }}" {% unless matching_variant.available %}disabled{% endunless %}>{{ value }}</button>
+                    {%- endfor -%}
+                  </div></div>
                 {%- endfor -%}
               {%- endunless -%}
-              <input type="hidden" name="id" value="{{ selected_variant.id }}">
+              <input type="hidden" name="id" value="{{ variant.id }}">
               <div class="mpg-qty" aria-label="Quantity">
                 <button class="mpg-qty__btn" type="button" data-qty-dec aria-label="Decrease quantity">−</button>
                 <input class="mpg-qty__input" type="number" name="quantity" value="1" min="1" aria-label="Quantity">
                 <button class="mpg-qty__btn" type="button" data-qty-inc aria-label="Increase quantity">+</button>
               </div>
               <div class="mpg-btn-row">
-                <button type="submit" name="add" class="mpg-btn" {% unless selected_variant.available %}disabled{% endunless %}>{%- if selected_variant.available -%}Add to basket{%- else -%}Sold out{%- endif -%}</button>
+                <button type="submit" name="add" class="mpg-btn" {% unless variant.available %}disabled{% endunless %} style="flex:1;">
+                  {%- if variant.available -%}Add to basket · <span data-variant-price>{{ variant.price | money }}</span>{%- else -%}Sold out{%- endif -%}
+                </button>
                 <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
               </div>
-              {%- if section.settings.show_gift_wrap -%}<label class="mpg-gift-wrap"><input type="checkbox" name="properties[Gift wrap]" value="Yes"><span>Add gift wrap</span></label>{%- endif -%}
-              <div class="mpg-delivery"><span>{{ delivery_text }}</span><div class="mpg-delivery__track"><div class="mpg-delivery__fill" data-delivery-fill="{{ delivery_percent | round: 1 }}"></div></div></div>
+              {%- if loyalty_points > 0 -%}
+                <p class="mpg-loyalty">Earn up to <strong>{{ loyalty_points }}</strong> <a href="/pages/loyalty-points">loyalty points</a> on this game</p>
+              {%- endif -%}
+              <div class="mpg-reassure">
+                <span>&#128666; <b>Next working day dispatch</b></span>
+                <span>&#8617; <b>30-day returns</b>, unopened and in original condition</span>
+                <span>&#9989; <b>100% official UK stock</b> with price-match promise</span>
+              </div>
+              {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
+                <label class="mpg-gift-wrap"><input type="checkbox" name="properties[Gift wrap]" value="Yes"><span>Add gift wrap</span></label>
+              {%- endif -%}
+              <div class="mpg-sku-share">
+                {%- if variant.sku != blank -%}<span>SKU {{ variant.sku }}</span>{%- elsif variant.barcode != blank -%}<span>SKU {{ variant.barcode }}</span>{%- endif -%}
+                <button type="button" class="mpg-sku-share__share" onclick="if(navigator.share){navigator.share({title:'{{ product.title | escape }}',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href)}">Share</button>
+              </div>
             </div>
           {%- endform -%}
         </div>
+
       </div>
     </div>
   </div>
