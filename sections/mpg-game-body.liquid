@@ -19,6 +19,9 @@
   if jm != blank and jm.number_of_reviews > 0
     assign rcount = jm.number_of_reviews
   endif
+  if jm != blank and jm.average_rating != blank and rscore == blank
+    assign rscore = jm.average_rating
+  endif
   assign has_howto = false
   assign htp_yt_id = ''
   if m.how_to_play_url != blank
@@ -27,6 +30,41 @@
     if htp_yt_id contains '/' or htp_yt_id contains '.'
       assign htp_yt_id = m.how_to_play_url | url_decode | split: 'youtu.be/' | last | split: '?' | first
     endif
+  endif
+  assign base_game = m.base_game.value
+  assign rating_strategy = m.rating_strategy.value
+  assign rating_luck = m.rating_luck.value
+  assign rating_interaction = m.rating_interaction.value
+  assign has_rating_bars = false
+  if weight != blank or rating_strategy != blank or rating_luck != blank or rating_interaction != blank
+    assign has_rating_bars = true
+  endif
+  assign insert_for_games = m.insert_for_game.value
+  assign exps = m.expansions.value
+  assign game_inserts_self = m.available_inserts.value
+  assign game_tag = nil
+  for tag in product.tags
+    if tag contains 'game:'
+      assign game_tag = tag
+      break
+    endif
+  endfor
+  assign same_game_product = nil
+  assign same_game_inserts = nil
+  if game_tag != blank
+    assign game_handle = game_tag | remove: 'game:' | strip | handleize
+    assign same_game_product = all_products[game_handle]
+    if same_game_product != blank
+      assign same_game_inserts = same_game_product.metafields.custom.available_inserts.value
+    endif
+  endif
+  assign same_game_other_count = 0
+  if same_game_inserts != blank
+    for sgi in same_game_inserts
+      if sgi.id != product.id
+        assign same_game_other_count = same_game_other_count | plus: 1
+      endif
+    endfor
   endif
 -%}
 <div class="mpg">
@@ -48,6 +86,18 @@
       </div>
     </div>
 
+    {%- comment -%} ---- Expansion / insert banners ---- {%- endcomment -%}
+    {%- if base_game != blank -%}
+      {%- if m.standalone.value -%}
+        <div class="mpg-banner mpg-banner--exp">&#129513; <span><strong>This is an expansion of <a href="{{ base_game.url }}">{{ base_game.title }}</a></strong> but it can be played standalone.</span></div>
+      {%- else -%}
+        <div class="mpg-banner mpg-banner--exp">&#129513; <span><strong>This is an expansion.</strong> Requires <a href="{{ base_game.url }}">{{ base_game.title }}</a> to play.</span></div>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if product.type == 'Board Game Insert' and insert_for_games != blank and insert_for_games.size > 0 -%}
+      <div class="mpg-banner mpg-banner--ins">&#128230; <span><strong>Storage insert for</strong> {%- for g in insert_for_games -%}{%- unless forloop.first -%}{%- if forloop.last -%} &amp; {%- else -%}, {%- endif -%}{%- endunless -%}<a href="{{ g.url }}">{{ g.title }}</a>{%- endfor -%}</span></div>
+    {%- endif -%}
+
     {%- if has_howto or bgg != blank or weight != blank -%}
       <div class="mpg-section mpg-glance-row" id="mpg-glance">
         {%- if has_howto -%}
@@ -60,12 +110,11 @@
                 <strong>How to play</strong>
                 <span>Video tutorial, playthroughs and reviews</span>
               </div>
-              {%- if m.bgg_url != blank -%}
-                <div class="mpg-video-card__links">
-                  <span class="mpg-label">Useful links</span>
-                  <a href="{{ m.bgg_url }}" target="_blank" rel="noopener noreferrer">View on BoardGameGeek</a>
-                </div>
-              {%- endif -%}
+              <div class="mpg-video-card__links">
+                <span class="mpg-label">Useful links</span>
+                {%- if m.bgg_url != blank -%}<a href="{{ m.bgg_url }}" target="_blank" rel="noopener noreferrer">View on BoardGameGeek</a>{%- endif -%}
+                {%- if m.bga_url != blank -%}<a href="{{ m.bga_url }}" target="_blank" rel="noopener noreferrer">Play on BoardGameArena</a>{%- endif -%}
+              </div>
             </div>
           </div>
         {%- endif -%}
@@ -77,6 +126,21 @@
                 <div class="mpg-rating-card__score"><span class="mpg-rating-card__num">{{ bgg }}</span><span class="mpg-rating-card__denom">/ 10</span></div>
                 <div class="mpg-rating-bar"><span style="width:{{ bggpct }}%;background:{% if bggn >= 8.0 %}#5fbf7e{% elsif bggn >= 7.0 %}#9ccf63{% else %}#e0b441{% endif %}"></span></div>
                 <p class="mpg-rating-card__sub">{%- if bgg_rank != blank -%}Ranked #{{ bgg_rank }}{%- else -%}Community rating{%- endif -%}</p>
+              </div>
+            {%- endif -%}
+            {%- if rcount != blank -%}
+              {%- assign rscore_pct = rscore | times: 20 | round -%}
+              <div class="mpg-rating-card">
+                <p class="mpg-rating-card__label">Customer reviews</p>
+                <div class="mpg-rating-card__score"><span class="mpg-rating-card__num">{{ rscore }}</span><span class="mpg-rating-card__denom">/ 5</span></div>
+                <div class="mpg-rating-bar"><span style="width:{{ rscore_pct }}%;background:#f2872f"></span></div>
+                <p class="mpg-rating-card__sub">{{ rcount }} verified review{% unless rcount == '1' %}s{% endunless %}</p>
+              </div>
+            {%- endif -%}
+            {%- if m.awards.value != blank -%}
+              <div class="mpg-rating-card mpg-rating-card--awards">
+                <p class="mpg-rating-card__label">Awards</p>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:8px;"><span style="font-size:22px;">&#127942;</span><span style="font-size:14px;font-weight:700;line-height:1.2;color:var(--mpg-text);">{{ m.awards.value }}</span></div>
               </div>
             {%- endif -%}
             {%- if weight != blank -%}
@@ -94,9 +158,9 @@
           <div class="mpg-game-info-card" id="mpg-gameinfo">
             <p class="mpg-game-info-card__heading">Game information</p>
             <div class="mpg-game-info-body">
-              {%- if m.designer.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Designer</span><span class="mpg-game-info-row__v">{{ m.designer.value }}</span></div>{%- endif -%}
-              {%- if m.artist.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Artist</span><span class="mpg-game-info-row__v">{{ m.artist.value }}</span></div>{%- endif -%}
-              {%- if product.vendor != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Publisher</span><span class="mpg-game-info-row__v">{{ product.vendor }}</span></div>{%- endif -%}
+              {%- if m.designer.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Designer</span><span class="mpg-game-info-row__v"><a href="/collections/designer-{{ m.designer.value | handleize }}" style="color:inherit;text-decoration:none;">{{ m.designer.value }}</a></span></div>{%- endif -%}
+              {%- if m.artist.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Artist</span><span class="mpg-game-info-row__v"><a href="/collections/artist-{{ m.artist.value | handleize }}" style="color:inherit;text-decoration:none;">{{ m.artist.value }}</a></span></div>{%- endif -%}
+              {%- if product.vendor != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Publisher</span><span class="mpg-game-info-row__v"><a href="/collections/publisher-{{ product.vendor | handleize }}" style="color:inherit;text-decoration:none;">{{ product.vendor }}</a></span></div>{%- endif -%}
               {%- if m.year_published.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Year</span><span class="mpg-game-info-row__v">{{ m.year_published.value }}</span></div>{%- endif -%}
               {%- if m.player_count.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Players</span><span class="mpg-game-info-row__v">{{ m.player_count.value }}</span></div>{%- endif -%}
               {%- if m.play_time.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Play time</span><span class="mpg-game-info-row__v">{{ m.play_time.value }}</span></div>{%- endif -%}
@@ -105,7 +169,38 @@
               {%- if weight != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Complexity</span><span class="mpg-game-info-row__v">{{ weight_display }} / 5</span></div>{%- endif -%}
               {%- if variant.barcode != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Barcode</span><span class="mpg-game-info-row__v">{{ variant.barcode }}</span></div>{%- endif -%}
             </div>
+            {%- if has_rating_bars -%}
+              <div class="mpg-rating-bars">
+                {%- if weight != blank -%}
+                  <div class="mpg-rating-bar-row"><div class="mpg-rating-bar-row__labels"><span>Complexity</span><b>{{ weight | round: 1 }} / 5</b></div><div class="mpg-rating-bar-track"><span style="width:{{ weight | times: 20 | round }}%;background:#9a3b2e"></span></div></div>
+                {%- endif -%}
+                {%- if rating_strategy != blank -%}
+                  <div class="mpg-rating-bar-row"><div class="mpg-rating-bar-row__labels"><span>Strategy</span><b>{{ rating_strategy | round: 1 }} / 5</b></div><div class="mpg-rating-bar-track"><span style="width:{{ rating_strategy | times: 20 | round }}%;background:#2c3f8f"></span></div></div>
+                {%- endif -%}
+                {%- if rating_luck != blank -%}
+                  <div class="mpg-rating-bar-row"><div class="mpg-rating-bar-row__labels"><span>Luck</span><b>{{ rating_luck | round: 1 }} / 5</b></div><div class="mpg-rating-bar-track"><span style="width:{{ rating_luck | times: 20 | round }}%;background:#3c3a34"></span></div></div>
+                {%- endif -%}
+                {%- if rating_interaction != blank -%}
+                  <div class="mpg-rating-bar-row"><div class="mpg-rating-bar-row__labels"><span>Interaction</span><b>{{ rating_interaction | round: 1 }} / 5</b></div><div class="mpg-rating-bar-track"><span style="width:{{ rating_interaction | times: 20 | round }}%;background:#2f8f5b"></span></div></div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
           </div>
+          {%- comment -%} Related game card for expansions / inserts {%- endcomment -%}
+          {%- if insert_for_games != blank and insert_for_games.size > 0 and product.type != 'Board Game' -%}
+            <div class="mpg-relgame">
+              <p class="mpg-relgame__heading">{%- if insert_for_games.size == 1 -%}Related board game{%- else -%}Related board games{%- endif -%}</p>
+              {%- for base in insert_for_games -%}
+                <a class="mpg-relgame__card" href="{{ base.url }}">
+                  {%- if base.featured_image -%}<img class="mpg-relgame__img" src="{{ base.featured_image | image_url: width: 80 }}" alt="{{ base.title | escape }}" loading="lazy" width="80" height="80">{%- endif -%}
+                  <div class="mpg-relgame__body">
+                    <p class="mpg-relgame__label">Base game</p>
+                    <p class="mpg-relgame__title">{{ base.title }}</p>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
         </div>
       </div>
     {%- endif -%}
@@ -177,6 +272,14 @@
             <p class="mpg-reviews-hd__sub">No reviews yet &mdash; played it? Tell other players what you thought.</p>
           {%- endif -%}
         </div>
+        {%- if bgg != blank -%}
+          {%- assign bgg_color = '#e0b441' -%}
+          {%- if bggn >= 8.0 -%}{%- assign bgg_color = '#5fbf7e' -%}{%- elsif bggn >= 7.0 -%}{%- assign bgg_color = '#9ccf63' -%}{%- endif -%}
+          <div class="mpg-reviews-bgg">
+            <span class="mpg-reviews-bgg__score" style="color:{{ bgg_color }};">{{ bgg }}</span>
+            <span class="mpg-reviews-bgg__label">BoardGameGeek<br>community rating</span>
+          </div>
+        {%- endif -%}
         <a class="mpg-reviews-write" href="{{ product.url }}#mpg-reviews">Write a review</a>
       </div>
       {%- for block in section.blocks -%}
@@ -184,6 +287,97 @@
       {%- endfor -%}
       <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}"></div>
     </div>
+
+    {%- comment -%} Expansions grid {%- endcomment -%}
+    {%- if exps != blank and exps.size > 0 -%}
+      <div class="mpg-section" id="mpg-expansions">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+          <h2 class="mpg-section__heading" style="margin:0;">Expansions for {{ product.title }}</h2>
+        </div>
+        <div class="mpg-also-grid">
+          {%- for rec in exps limit: 4 -%}
+            {%- liquid
+              assign rec_sale = false
+              if rec.compare_at_price > rec.price
+                assign rec_sale = true
+                assign rec_disc = rec.compare_at_price | minus: rec.price | times: 100.0 | divided_by: rec.compare_at_price | round
+              endif
+              assign rec_bgg = rec.metafields.custom.bgg_rating.value
+              assign rec_bggn = rec_bgg | times: 1.0
+              assign rec_bgg_color = '#e0b441'
+              if rec_bggn >= 8.0
+                assign rec_bgg_color = '#5fbf7e'
+              elsif rec_bggn >= 7.0
+                assign rec_bgg_color = '#9ccf63'
+              endif
+            -%}
+            <div class="mpg-also-card">
+              <a href="{{ rec.url }}" class="mpg-also-card__img" style="position:relative;">
+                {%- if rec_sale -%}<span class="mpg-also-flag">-{{ rec_disc }}%</span>{%- endif -%}
+                {%- if rec.featured_image -%}<img src="{{ rec.featured_image | image_url: width: 400 }}" alt="{{ rec.featured_image.alt | escape | default: rec.title }}" width="400" height="400" loading="lazy">{%- endif -%}
+              </a>
+              <div class="mpg-also-card__body">
+                <div class="mpg-also-card__meta">
+                  {%- if rec.type != blank -%}<span class="mpg-also-card__type">{{ rec.type }}</span>{%- endif -%}
+                  {%- if rec_bgg != blank -%}<span class="mpg-also-card__bgg"><span style="font-size:9px;font-weight:700;color:#fff;background:#2b2233;padding:1px 4px;border-radius:3px;letter-spacing:.4px;">BGG</span> <span style="font-size:11px;font-weight:700;color:{{ rec_bgg_color }};">{{ rec_bggn | round: 1 }}</span></span>{%- endif -%}
+                </div>
+                <a href="{{ rec.url }}" class="mpg-also-card__name">{{ rec.title }}</a>
+                <div class="mpg-also-card__foot">
+                  <div>
+                    {%- if rec_sale -%}<span style="font-size:11px;color:var(--mpg-quiet);text-decoration:line-through;display:block;">{{ rec.compare_at_price | money }}</span>{%- endif -%}
+                    <span class="mpg-also-card__price">{{ rec.price | money }}</span>
+                  </div>
+                  <a href="{{ rec.url }}" class="mpg-also-card__btn">View</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} More for [game] grid (inserts only) {%- endcomment -%}
+    {%- if same_game_other_count > 0 -%}
+      {%- assign game_name_display = game_tag | remove: 'game:' | strip -%}
+      <div class="mpg-section">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+          <h2 class="mpg-section__heading" style="margin:0;">More for {{ game_name_display }}</h2>
+          <a class="mpg-also-viewall" href="/collections/board-game-inserts/{{ game_tag }}">See all &rarr;</a>
+        </div>
+        <div class="mpg-also-grid">
+          {%- assign sgi_shown = 0 -%}
+          {%- for sgi in same_game_inserts -%}
+            {%- if sgi.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- if sgi_shown >= 4 -%}{%- break -%}{%- endif -%}
+            {%- assign sgi_shown = sgi_shown | plus: 1 -%}
+            {%- liquid
+              assign sgi_sale = false
+              if sgi.compare_at_price > sgi.price
+                assign sgi_sale = true
+                assign sgi_disc = sgi.compare_at_price | minus: sgi.price | times: 100.0 | divided_by: sgi.compare_at_price | round
+              endif
+            -%}
+            <div class="mpg-also-card">
+              <a href="{{ sgi.url }}" class="mpg-also-card__img" style="position:relative;">
+                {%- if sgi_sale -%}<span class="mpg-also-flag">-{{ sgi_disc }}%</span>{%- endif -%}
+                {%- if sgi.featured_image -%}<img src="{{ sgi.featured_image | image_url: width: 400 }}" alt="{{ sgi.featured_image.alt | escape | default: sgi.title }}" width="400" height="400" loading="lazy">{%- endif -%}
+              </a>
+              <div class="mpg-also-card__body">
+                {%- if sgi.type != blank -%}<div class="mpg-also-card__meta"><span class="mpg-also-card__type">{{ sgi.type }}</span></div>{%- endif -%}
+                <a href="{{ sgi.url }}" class="mpg-also-card__name">{{ sgi.title }}</a>
+                <div class="mpg-also-card__foot">
+                  <div>
+                    {%- if sgi_sale -%}<span style="font-size:11px;color:var(--mpg-quiet);text-decoration:line-through;display:block;">{{ sgi.compare_at_price | money }}</span>{%- endif -%}
+                    <span class="mpg-also-card__price">{{ sgi.price | money }}</span>
+                  </div>
+                  <a href="{{ sgi.url }}" class="mpg-also-card__btn">View</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
 
     {%- liquid
       assign rel_source = section.settings.related_collection
@@ -198,7 +392,10 @@
       {%- assign also_products = rel_source.products -%}
       {%- if also_products.size > 1 -%}
         <div class="mpg-section" id="mpg-also">
-          <h2 class="mpg-section__heading">{{ section.settings.also_heading | default: 'Customers also bought' }}</h2>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+            <h2 class="mpg-section__heading" style="margin:0;">{{ section.settings.also_heading | default: 'Customers also bought' }}</h2>
+            {%- if rel_source.url -%}<a class="mpg-also-viewall" href="{{ rel_source.url }}">View all &rarr;</a>{%- endif -%}
+          </div>
           <div class="mpg-also-grid">
             {%- assign also_shown = 0 -%}
             {%- for rec in also_products -%}
@@ -211,13 +408,25 @@
                   assign rec_sale = true
                   assign rec_disc = rec.compare_at_price | minus: rec.price | times: 100.0 | divided_by: rec.compare_at_price | round
                 endif
+                assign rec_bgg = rec.metafields.custom.bgg_rating.value
+                assign rec_bggn = rec_bgg | times: 1.0
+                assign rec_bgg_color = '#e0b441'
+                if rec_bggn >= 8.0
+                  assign rec_bgg_color = '#5fbf7e'
+                elsif rec_bggn >= 7.0
+                  assign rec_bgg_color = '#9ccf63'
+                endif
               -%}
               <div class="mpg-also-card">
-                <a href="{{ rec.url }}" class="mpg-also-card__img">
+                <a href="{{ rec.url }}" class="mpg-also-card__img" style="position:relative;">
+                  {%- if rec_sale -%}<span class="mpg-also-flag">-{{ rec_disc }}%</span>{%- endif -%}
                   {%- if rec.featured_image -%}<img src="{{ rec.featured_image | image_url: width: 400 }}" alt="{{ rec.featured_image.alt | escape | default: rec.title }}" width="400" height="400" loading="lazy">{%- endif -%}
                 </a>
                 <div class="mpg-also-card__body">
-                  {%- if rec_sale -%}<span style="font-size:11px;color:var(--mpg-btn);font-weight:700;">-{{ rec_disc }}% off</span>{%- endif -%}
+                  <div class="mpg-also-card__meta">
+                    {%- if rec.type != blank -%}<span class="mpg-also-card__type">{{ rec.type }}</span>{%- endif -%}
+                    {%- if rec_bgg != blank -%}<span class="mpg-also-card__bgg"><span style="font-size:9px;font-weight:700;color:#fff;background:#2b2233;padding:1px 4px;border-radius:3px;letter-spacing:.4px;">BGG</span> <span style="font-size:11px;font-weight:700;color:{{ rec_bgg_color }};">{{ rec_bggn | round: 1 }}</span></span>{%- endif -%}
+                  </div>
                   <a href="{{ rec.url }}" class="mpg-also-card__name">{{ rec.title }}</a>
                   <div class="mpg-also-card__foot">
                     <div>

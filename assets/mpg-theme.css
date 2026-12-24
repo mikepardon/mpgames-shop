@@ -481,3 +481,142 @@
 .mpg-upsell-modal__actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .mpg-upsell-modal__cart-btn { display: inline-flex; align-items: center; padding: 12px 24px; background: var(--mpg-btn); color: var(--mpg-btn-text); border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
 .mpg-upsell-modal__cont-btn { display: inline-flex; align-items: center; padding: 12px 24px; background: none; border: 1px solid var(--mpg-line); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--mpg-text); cursor: pointer; }
+
+/* ── Sale flag overlay ── */
+.mpg-sale-flag { position: absolute; top: 10px; left: 10px; z-index: 2; background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; pointer-events: none; }
+.mpg-sale-flag--po { background: #2c3f8f; }
+
+/* ── Price block ── */
+.mpg-price { margin: 0 0 16px; }
+.mpg-price__top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.mpg-price__rrp { font-size: 14px; color: var(--mpg-quiet); text-decoration: line-through; }
+.mpg-price__rrp-label { font-size: 11px; font-weight: 600; }
+.mpg-price__now { font-size: 26px; font-weight: 800; color: var(--mpg-text); }
+.mpg-price__tag { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: rgba(192,57,43,.12); color: #c0392b; }
+.mpg-price__taxes { font-size: 12px; color: var(--mpg-quiet); }
+
+/* ── Type badge ── */
+.mpg-type-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; background: rgba(47,143,91,.14); color: #2f8f5b; }
+
+/* ── Meta row (type + bgg) ── */
+.mpg-info__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.mpg-info__bgg { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.mpg-info__bgg-rank { font-size: 11px; color: var(--mpg-quiet); }
+
+/* ── Pre-owned badge ── */
+.mpg-po-badge { margin: 10px 0 14px; }
+.mpg-po-grade { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 20px; background: rgba(0,0,0,.06); }
+.mpg-po-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Stock indicator ── */
+.mpg-stock-indicator { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #c0392b; margin: 10px 0; }
+.mpg-stock-indicator__dot { width: 9px; height: 9px; border-radius: 50%; background: #c0392b; flex-shrink: 0; }
+
+/* ── Pre-order box ── */
+.mpg-preorder-box { background: rgba(44,63,143,.08); border: 1px solid rgba(44,63,143,.22); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+.mpg-preorder-box__h { font-size: 14px; font-weight: 700; color: #2c3f8f; margin-bottom: 6px; }
+.mpg-preorder-box__b { font-size: 13px; color: var(--mpg-text); line-height: 1.6; }
+
+/* ── Notify wrap / back-in-stock ── */
+.mpg-notify-wrap { margin-top: 8px; }
+.mpg-notify-btn { width: 100%; text-align: center; }
+.mpg-notify__note { font-size: 13px; margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: rgba(47,143,91,.1); color: #2f8f5b; }
+.mpg-notify__note--err { background: rgba(192,57,43,.1); color: #c0392b; }
+
+/* ── Addon / insert quick-add card ── */
+.mpg-addon-card { background: var(--mpg-tint); border: 1px solid var(--mpg-line); border-radius: 12px; padding: 14px; margin: 16px 0; }
+.mpg-addon-card__heading { font-size: 13px; font-weight: 700; color: var(--mpg-text); margin-bottom: 12px; }
+.mpg-addon-card__row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--mpg-line); }
+.mpg-addon-card__thumb { width: 56px; height: 56px; border-radius: 6px; overflow: hidden; background: var(--mpg-picture); flex-shrink: 0; display: block; }
+.mpg-addon-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mpg-addon-card__info { flex: 1; min-width: 0; }
+.mpg-addon-card__name { font-size: 13px; font-weight: 600; color: var(--mpg-text); text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mpg-addon-card__name:hover { color: var(--mpg-btn); }
+.mpg-addon-card__price { font-size: 13px; font-weight: 700; color: var(--mpg-text); margin-top: 2px; }
+.mpg-addon-card__btn { padding: 7px 14px; background: var(--mpg-btn); color: var(--mpg-btn-text); border: none; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.mpg-addon-card__btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── Pre-owned panel ── */
+.mpg-po-panel { background: var(--mpg-tint); border: 1px solid var(--mpg-line); border-radius: 12px; padding: 18px; margin-top: 20px; }
+.mpg-po-panel__h { font-size: 15px; font-weight: 700; color: var(--mpg-text); margin-bottom: 10px; }
+.mpg-po-panel__notes { font-size: 14px; color: var(--mpg-text); line-height: 1.65; margin-bottom: 14px; }
+.mpg-po-panel__photos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.mpg-po-panel__photo { width: 72px; height: 72px; border-radius: 8px; overflow: hidden; border: 2px solid var(--mpg-line); cursor: pointer; padding: 0; background: none; }
+.mpg-po-panel__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mpg-po-panel__checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 14px; }
+.mpg-po-panel__clh { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--mpg-quiet); padding-bottom: 2px; border-bottom: 1px solid var(--mpg-line); }
+.mpg-po-panel__item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--mpg-text); }
+.mpg-po-panel__item--miss { color: var(--mpg-quiet); }
+.mpg-po-panel__icon { font-size: 14px; }
+.mpg-po-panel__save { font-size: 13px; font-weight: 700; color: #2f8f5b; margin-top: 4px; }
+
+/* ── Body banners ── */
+.mpg-banner { padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.55; margin-bottom: 16px; }
+.mpg-banner a { font-weight: 700; text-decoration: underline; }
+.mpg-banner--exp { background: rgba(101,89,183,.09); color: #3a3273; border-left: 4px solid #6559b7; }
+.mpg-banner--ins { background: rgba(242,135,47,.09); color: #7a4a0d; border-left: 4px solid var(--mpg-btn); }
+
+/* ── Rating cards (customer reviews + awards) ── */
+.mpg-rating-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.mpg-rating-card__label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--mpg-quiet); margin: 0; }
+.mpg-rating-card__score { display: flex; align-items: baseline; gap: 4px; }
+.mpg-rating-card__num { font-size: 32px; font-weight: 800; color: var(--mpg-text); line-height: 1; }
+.mpg-rating-card__denom { font-size: 14px; color: var(--mpg-quiet); }
+.mpg-rating-bar { width: 100%; height: 7px; background: var(--mpg-line); border-radius: 4px; overflow: hidden; }
+.mpg-rating-bar span { display: block; height: 100%; border-radius: 4px; }
+.mpg-rating-card__sub { font-size: 12px; color: var(--mpg-quiet); margin: 0; }
+.mpg-rating-card--awards { }
+
+/* ── Rating bars (strategy / luck / interaction / complexity) ── */
+.mpg-rating-bars { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--mpg-line); margin-top: 12px; }
+.mpg-rating-bar-row__labels { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 12.5px; }
+.mpg-rating-bar-row__labels span { color: var(--mpg-quiet); }
+.mpg-rating-bar-row__labels b { font-weight: 700; color: var(--mpg-text); }
+.mpg-rating-bar-track { width: 100%; height: 7px; background: var(--mpg-line); border-radius: 4px; overflow: hidden; }
+.mpg-rating-bar-track span { display: block; height: 100%; border-radius: 4px; }
+
+/* ── Related game card ── */
+.mpg-relgame { margin-top: 20px; }
+.mpg-relgame__heading { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--mpg-quiet); margin: 0 0 10px; }
+.mpg-relgame__card { display: flex; align-items: center; gap: 14px; background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 12px; padding: 12px; text-decoration: none; }
+.mpg-relgame__img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: var(--mpg-picture); flex-shrink: 0; }
+.mpg-relgame__body { flex: 1; min-width: 0; }
+.mpg-relgame__label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mpg-quiet); margin: 0 0 2px; }
+.mpg-relgame__title { font-size: 15px; font-weight: 700; color: var(--mpg-text); margin: 0; }
+
+/* ── About / why section ── */
+.mpg-about-why { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (max-width: 680px) { .mpg-about-why { grid-template-columns: 1fr; } }
+.mpg-about-why__why { grid-column: 1 / -1; }
+.mpg-why-list { margin: 8px 0 0 0; padding-left: 20px; }
+.mpg-why-list li { font-size: 14px; color: var(--mpg-text); line-height: 1.65; margin-bottom: 6px; }
+@media (min-width: 760px) { .mpg-about-why__why { grid-column: auto; } }
+
+/* ── FAQ grid ── */
+.mpg-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 680px) { .mpg-faq-grid { grid-template-columns: 1fr; } }
+.mpg-faq-item { background: var(--mpg-tint); border-radius: 10px; padding: 16px 18px; }
+.mpg-faq-item__q { font-size: 14px; font-weight: 700; color: var(--mpg-text); margin: 0 0 8px; }
+.mpg-faq-item__a { font-size: 13.5px; color: var(--mpg-quiet); line-height: 1.65; margin: 0; }
+
+/* ── Reviews header ── */
+.mpg-reviews-hd { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.mpg-reviews-hd__sub { font-size: 13px; color: var(--mpg-quiet); margin: 0; }
+.mpg-reviews-bgg { display: flex; align-items: center; gap: 10px; }
+.mpg-reviews-bgg__score { font-size: 32px; font-weight: 800; line-height: 1; }
+.mpg-reviews-bgg__label { font-size: 11px; color: var(--mpg-quiet); line-height: 1.4; }
+.mpg-reviews-write { display: inline-flex; align-items: center; padding: 8px 16px; border: 1px solid var(--mpg-line); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--mpg-text); text-decoration: none; white-space: nowrap; }
+.mpg-reviews-write:hover { background: var(--mpg-tint); }
+
+/* ── Also-bought: sale flag + meta row ── */
+.mpg-also-flag { position: absolute; top: 8px; left: 8px; z-index: 2; background: #c0392b; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; pointer-events: none; }
+.mpg-also-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.mpg-also-card__type { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: rgba(47,143,91,.12); color: #2f8f5b; }
+.mpg-also-card__bgg { display: inline-flex; align-items: center; gap: 4px; }
+.mpg-also-viewall { font-size: 13px; font-weight: 600; color: var(--mpg-btn); text-decoration: none; white-space: nowrap; }
+.mpg-also-viewall:hover { text-decoration: underline; }
+
+/* ── Delivery row ── */
+.mpg-delivery-row { }
+.mpg-delivery-row__label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--mpg-quiet); margin: 0 0 20px; }
+.mpg-delivery-row__item { margin-bottom: 20px; }

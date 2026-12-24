@@ -2,6 +2,13 @@
   assign m = product.metafields.custom
   assign variant = product.selected_or_first_available_variant
   assign bgg = m.bgg_rating.value
+  assign bggn = bgg | times: 1.0
+  assign bgg_color = '#e0b441'
+  if bggn >= 8.0
+    assign bgg_color = '#5fbf7e'
+  elsif bggn >= 7.0
+    assign bgg_color = '#9ccf63'
+  endif
   assign mechanics = m.mechanics.value
   assign threshold = section.settings.free_delivery_threshold_pence | default: 4000
   assign cart_pence = cart.total_price
@@ -17,24 +24,88 @@
   assign loyalty_points = variant.price | divided_by: 50
   assign cave_url = product.featured_image | image_url: width: 1600
   assign tagline = product.metafields.descriptors.subtitle | default: m.tagline.value
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign is_preorder = m.is_preorder.value
+  assign preorder_eta = m.preorder_eta.value
+  assign po_condition = m.preowned_condition.value
+  assign is_preowned = false
+  if po_condition != blank
+    assign is_preowned = true
+  endif
+  assign po_notes = m.preowned_notes.value
+  assign po_photos = m.preowned_photos.value
+  assign po_included = m.preowned_included.value
+  assign po_missing = m.preowned_missing.value
+  assign po_color = '#7a5c14'
+  assign po_bg = '#fdf4e3'
+  if po_condition == 'Excellent'
+    assign po_color = '#2a7a40'
+    assign po_bg = '#e8f5ec'
+  elsif po_condition == 'Very Good'
+    assign po_color = '#2563a8'
+    assign po_bg = '#e8f0fb'
+  elsif po_condition == 'Good'
+    assign po_color = '#7a5c14'
+    assign po_bg = '#fdf4e3'
+  elsif po_condition == 'Fair'
+    assign po_color = '#b4560f'
+    assign po_bg = '#fff5ec'
+  elsif po_condition == 'Poor'
+    assign po_color = '#d6402e'
+    assign po_bg = '#fce8e6'
+  endif
+  assign msrp_raw = m.msrp.value
+  if msrp_raw == blank
+    assign msrp_raw = m.mrsp.value
+  endif
+  assign has_msrp = false
+  if msrp_raw != blank
+    assign has_msrp = true
+    assign msrp_pence = msrp_raw | times: 100 | round
+    assign msrp_money = msrp_pence | money
+    assign msrp_save_pence = msrp_pence | minus: product.price
+    assign msrp_save_money = msrp_save_pence | money
+  endif
+  assign show_notify = false
+  unless is_preorder or product.available
+    assign show_notify = true
+  endunless
+  assign game_inserts = m.available_inserts.value
+  assign upsell_xp = product.metafields.custom.expansions.value
+  assign upsell_ins = product.metafields.custom.available_inserts.value
+  assign upsell_count = 0
+  if upsell_xp != blank
+    assign upsell_count = upsell_count | plus: upsell_xp.size
+  endif
+  if upsell_ins != blank
+    assign upsell_count = upsell_count | plus: upsell_ins.size
+  endif
 -%}
 <div class="mpg mpg-cave" style="--cave-img: url('{{ cave_url }}')">
   <div class="mpg-container" style="max-width:1480px;">
     <div class="mpg-hero">
       {%- if product.collections.size > 0 -%}
         <nav class="mpg-breadcrumb" aria-label="Breadcrumb">
-          <a href="{{ routes.root_url }}">Home</a><span class="mpg-breadcrumb__sep">›</span>
+          <a href="{{ routes.root_url }}">Home</a><span class="mpg-breadcrumb__sep">&#8250;</span>
           <a href="{{ routes.collections_url }}">Games</a>
           {%- assign game_collection = product.collections | first -%}
-          {%- if game_collection -%}<span class="mpg-breadcrumb__sep">›</span><a href="{{ game_collection.url }}">{{ game_collection.title }}</a>{%- endif -%}
-          <span class="mpg-breadcrumb__sep">›</span><span>{{ product.title }}</span>
+          {%- if game_collection -%}<span class="mpg-breadcrumb__sep">&#8250;</span><a href="{{ game_collection.url }}">{{ game_collection.title }}</a>{%- endif -%}
+          <span class="mpg-breadcrumb__sep">&#8250;</span><span>{{ product.title }}</span>
         </nav>
       {%- endif -%}
       <div class="mpg-hero__grid mpg-hero__grid--game">
-
-        {%- comment -%} ── Gallery ── {%- endcomment -%}
+        {%- comment -%} ---- Gallery ---- {%- endcomment -%}
         <div class="mpg-gallery" role="region" aria-label="Product images">
-          <div class="mpg-gallery__main">
+          <div class="mpg-gallery__main" style="position:relative;">
+            {%- if is_preowned -%}
+              <span class="mpg-sale-flag mpg-sale-flag--po">Pre-owned</span>
+            {%- elsif on_sale -%}
+              <span class="mpg-sale-flag">SALE -{{ disc }}%</span>
+            {%- endif -%}
             {%- if product.featured_image -%}
               <img src="{{ product.featured_image | image_url: width: 800 }}" srcset="{{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 800 }} 800w, {{ product.featured_image | image_url: width: 1200 }} 1200w" sizes="(max-width:749px) 100vw, 36vw" alt="{{ product.featured_image.alt | escape | default: product.title }}" id="mpg-gallery-main-img" width="800" height="800" loading="eager">
             {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
@@ -47,11 +118,24 @@
             {%- endfor -%}
           </div>
         </div>
-
-        {%- comment -%} ── Info col ── {%- endcomment -%}
+        {%- comment -%} ---- Info col ---- {%- endcomment -%}
         <div class="mpg-info">
-          {%- if product.vendor != blank -%}<p class="mpg-label mpg-info__pre">{{ product.vendor }}</p>{%- endif -%}
+          {%- if product.vendor != blank -%}
+            <p class="mpg-label mpg-info__pre"><a href="/collections/publisher-{{ product.vendor | handleize }}" style="color:inherit;text-decoration:none;">{{ product.vendor }}</a></p>
+          {%- endif -%}
           <h1 class="mpg-title" style="font-size:clamp(48px,6vw,88px);">{{ product.title }}</h1>
+          {%- if is_preowned -%}
+            <div class="mpg-po-badge">
+              <span class="mpg-po-grade" style="background:{{ po_bg }};color:{{ po_color }};">
+                <span class="mpg-po-dot" style="background:{{ po_color }};"></span>
+                Pre-owned{%- if po_condition != blank -%} &middot; {{ po_condition }}{%- endif -%}
+              </span>
+            </div>
+          {%- endif -%}
+          <div class="mpg-info__meta">
+            {%- if product.type != blank -%}<span class="mpg-type-tag">{{ product.type }}</span>{%- endif -%}
+            {%- if bgg != blank -%}<span class="mpg-info__bgg"><b>BGG&nbsp;</b><b style="color:{{ bgg_color }}">{{ bgg }}</b>{%- if m.bgg_rank.value != blank -%}<span class="mpg-info__bgg-rank"> &middot; #{{ m.bgg_rank.value }}</span>{%- endif -%}</span>{%- endif -%}
+          </div>
           {%- if tagline != blank -%}<p class="mpg-info__tagline">{{ tagline }}</p>{%- endif -%}
           {%- if m.player_count.value != blank or m.play_time.value != blank or m.min_age.value != blank or bgg != blank -%}
             <dl class="mpg-stats">
@@ -73,12 +157,21 @@
             </div>
           {%- endif -%}
         </div>
-
-        {%- comment -%} ── Buy panel ── {%- endcomment -%}
+        {%- comment -%} ---- Buy panel ---- {%- endcomment -%}
         <div>
           {%- form 'product', product, id: 'mpg-product-form', novalidate: true -%}
             <div class="mpg-buy-panel">
               <div class="mpg-delivery"><span>{{ delivery_text }}</span><div class="mpg-delivery__track"><div class="mpg-delivery__fill" data-delivery-fill="{{ delivery_percent | round: 1 }}"></div></div></div>
+              <div class="mpg-price">
+                <div class="mpg-price__top">
+                  {%- if on_sale -%}<span class="mpg-price__rrp" data-rrp>{{ product.compare_at_price | money }}</span>{%- endif -%}
+                  {%- if has_msrp -%}<span class="mpg-price__rrp mpg-price__msrp"><span class="mpg-price__rrp-label">RRP</span> <span data-msrp-rrp>{{ msrp_money }}</span></span>{%- endif -%}
+                  <span class="mpg-price__now" data-price>{{ variant.price | money }}</span>
+                  {%- if on_sale -%}<span class="mpg-price__tag">{%- if is_preowned -%}Pre-Owned{%- else -%}Sale{%- endif -%}</span>{%- endif -%}
+                  {%- if has_msrp -%}<span class="mpg-price__tag" data-msrp-save>Save {{ msrp_save_money }}</span>{%- endif -%}
+                </div>
+                <div class="mpg-price__taxes">Taxes included &middot; {{ section.settings.delivery_line | default: 'free delivery over &pound;40' }}</div>
+              </div>
               {%- unless product.has_only_default_variant -%}
                 {%- for option in product.options_with_values -%}
                   <div><p class="mpg-label" style="margin-bottom:8px;">{{ option.name }}</p><div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -90,51 +183,170 @@
                 {%- endfor -%}
               {%- endunless -%}
               <input type="hidden" name="id" value="{{ variant.id }}">
+              {%- unless is_preorder or product.available -%}
+                <div class="mpg-stock-indicator"><span class="mpg-stock-indicator__dot"></span> Out of stock</div>
+              {%- endunless -%}
+              {%- if is_preorder -%}
+                <div class="mpg-preorder-box">
+                  <div class="mpg-preorder-box__h">&#128640; Pre-order only</div>
+                  <div class="mpg-preorder-box__b">This title hasn&rsquo;t been released yet &mdash; order now to reserve your copy.{%- if preorder_eta != blank -%} <strong>Estimated dispatch: {{ preorder_eta }}.</strong>{%- endif -%}</div>
+                </div>
+              {%- endif -%}
               <div class="mpg-qty" aria-label="Quantity">
-                <button class="mpg-qty__btn" type="button" data-qty-dec aria-label="Decrease quantity">−</button>
+                <button class="mpg-qty__btn" type="button" data-qty-dec aria-label="Decrease quantity">&minus;</button>
                 <input class="mpg-qty__input" type="number" name="quantity" value="1" min="1" aria-label="Quantity">
                 <button class="mpg-qty__btn" type="button" data-qty-inc aria-label="Increase quantity">+</button>
               </div>
-              <div class="mpg-btn-row">
-                <button type="submit" name="add" class="mpg-btn" {% unless variant.available %}disabled{% endunless %} style="flex:1;">
-                  {%- if variant.available -%}Add to basket · <span data-variant-price>{{ variant.price | money }}</span>{%- else -%}Sold out{%- endif -%}
-                </button>
-                <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+              <div data-buy-actions{% if show_notify %} hidden{% endif %}>
+                <div class="mpg-btn-row">
+                  <button type="submit" name="add" class="mpg-btn" style="flex:1;">
+                    {%- if is_preorder -%}Pre-order now{%- else -%}Add to basket{%- endif -%} &middot; <span data-variant-price>{{ variant.price | money }}</span>
+                  </button>
+                  <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                </div>
+                {%- if loyalty_points > 0 -%}
+                  <p class="mpg-loyalty">Earn up to <strong>{{ loyalty_points }}</strong> <a href="/pages/loyalty-points">loyalty points</a> on this game</p>
+                {%- endif -%}
               </div>
-              {%- if loyalty_points > 0 -%}
-                <p class="mpg-loyalty">Earn up to <strong>{{ loyalty_points }}</strong> <a href="/pages/loyalty-points">loyalty points</a> on this game</p>
-              {%- endif -%}
+              <div class="mpg-notify-wrap" data-notify-wrap{% unless show_notify %} hidden{% endunless %}>
+                <div style="display:flex;gap:11px;">
+                  {%- if customer -%}
+                    <button type="button" class="mpg-btn mpg-notify-btn" data-notify style="flex:1;">Notify me when available</button>
+                  {%- else -%}
+                    <a class="mpg-btn mpg-notify-btn" href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}" style="flex:1;text-decoration:none;">Log in to get notified</a>
+                  {%- endif -%}
+                  <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                </div>
+                {%- if customer -%}
+                  <p class="mpg-notify__note" data-notify-note>We&rsquo;ll email {{ customer.email }} the moment it&rsquo;s back in stock.</p>
+                  <p class="mpg-notify__note" data-notify-ok hidden>&#10003; You&rsquo;re on the list &mdash; we&rsquo;ll email you when it&rsquo;s back.</p>
+                  <p class="mpg-notify__note mpg-notify__note--err" data-notify-err hidden>Sorry, couldn&rsquo;t sign you up. Please try again.</p>
+                {%- else -%}
+                  <p class="mpg-notify__note">Log in or <a href="{{ routes.account_register_url }}?return_url={{ request.path | url_encode }}">create an account</a> and we&rsquo;ll email you when it&rsquo;s back.</p>
+                {%- endif -%}
+              </div>
               <div class="mpg-reassure">
                 <span>&#128666; <b>Next working day dispatch</b></span>
                 <span>&#8617; <b>30-day returns</b>, unopened and in original condition</span>
                 <span>&#9989; <b>100% official UK stock</b> with price-match promise</span>
               </div>
               {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
-                <label class="mpg-gift-wrap"><input type="checkbox" name="properties[Gift wrap]" value="Yes"><span>Add gift wrap</span></label>
+                <label class="mpg-gift-wrap"><input type="checkbox" name="properties[Gift wrap]" value="Yes"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
+              {%- endif -%}
+              {%- if product.type != 'Board Game Insert' and product.type != 'Board Game Accessory' and game_inserts != blank and game_inserts.size > 0 -%}
+                {%- liquid
+                  assign addon_has_accessory = false
+                  assign addon_has_insert = false
+                  for ins_check in game_inserts limit: 2
+                    if ins_check.type == 'Board Game Accessory'
+                      assign addon_has_accessory = true
+                    endif
+                    if ins_check.type == 'Board Game Insert'
+                      assign addon_has_insert = true
+                    endif
+                  endfor
+                  if addon_has_accessory and addon_has_insert
+                    assign addon_heading = 'Add-ons for this game'
+                  elsif addon_has_accessory
+                    if game_inserts.size == 1
+                      assign addon_heading = 'Accessory for this game'
+                    else
+                      assign addon_heading = 'Accessories for this game'
+                    endif
+                  else
+                    if game_inserts.size == 1
+                      assign addon_heading = 'Storage insert for this game'
+                    else
+                      assign addon_heading = 'Storage inserts for this game'
+                    endif
+                  endif
+                -%}
+                <div class="mpg-addon-card">
+                  <div class="mpg-addon-card__heading">&#128230; {{ addon_heading }}</div>
+                  {%- for ins in game_inserts limit: 2 -%}
+                    {%- assign ins_v = blank -%}
+                    {%- for v in ins.variants -%}{%- if ins_v == blank and v.available and v.requires_shipping -%}{%- assign ins_v = v -%}{%- endif -%}{%- endfor -%}
+                    {%- unless ins_v -%}{%- assign ins_v = ins.selected_or_first_available_variant -%}{%- endunless -%}
+                    <div class="mpg-addon-card__row">
+                      <a href="{{ ins.url }}" class="mpg-addon-card__thumb">{%- if ins.featured_image -%}<img src="{{ ins.featured_image | image_url: width: 120 }}" alt="{{ ins.title | escape }}" width="120" height="120" loading="lazy">{%- endif -%}</a>
+                      <div class="mpg-addon-card__info">
+                        <a href="{{ ins.url }}" class="mpg-addon-card__name">{{ ins.title }}</a>
+                        <div class="mpg-addon-card__price">{{ ins_v.price | money }}{%- if ins.variants.size > 1 -%} &middot; {{ ins_v.title }}{%- endif -%}</div>
+                      </div>
+                      {%- if ins_v -%}<button type="button" class="mpg-addon-card__btn" data-quick-add="{{ ins_v.id }}"{% unless ins.available %} disabled{% endunless %}>Add</button>{%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
               {%- endif -%}
               <div class="mpg-sku-share">
                 {%- if variant.sku != blank -%}<span>SKU {{ variant.sku }}</span>{%- elsif variant.barcode != blank -%}<span>SKU {{ variant.barcode }}</span>{%- endif -%}
                 <button type="button" class="mpg-sku-share__share" data-share>Share</button>
               </div>
+              {%- if is_preowned -%}
+                {%- liquid
+                  assign po_has_panel = false
+                  if po_condition != blank or po_notes != blank
+                    assign po_has_panel = true
+                  endif
+                  if po_photos != blank and po_photos.size > 0
+                    assign po_has_panel = true
+                  endif
+                  if po_included != blank and po_included.size > 0
+                    assign po_has_panel = true
+                  endif
+                  if po_missing != blank and po_missing.size > 0
+                    assign po_has_panel = true
+                  endif
+                -%}
+                {%- if po_has_panel -%}
+                  <div class="mpg-po-panel">
+                    <div class="mpg-po-panel__h">
+                      &#128269; Pre-Owned Condition
+                      {%- if po_condition != blank -%}
+                        &mdash; <span style="background:{{ po_bg }};color:{{ po_color }};padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;">{{ po_condition }}</span>
+                      {%- endif -%}
+                    </div>
+                    {%- if po_notes != blank -%}<div class="mpg-po-panel__notes">{{ po_notes | newline_to_br }}</div>{%- endif -%}
+                    {%- if po_photos != blank and po_photos.size > 0 -%}
+                      <div class="mpg-po-panel__photos">
+                        {%- for photo in po_photos -%}
+                          <button type="button" class="mpg-po-panel__photo{% if forloop.first %} is-active{% endif %}" data-po-photo="{{ photo | image_url: width: 1100 }}" aria-label="Condition photo {{ forloop.index }}">
+                            <img src="{{ photo | image_url: width: 200 }}" alt="{{ product.title | escape }} condition photo {{ forloop.index }}" width="200" height="200" loading="lazy">
+                          </button>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                    {%- assign po_has_checklist = false -%}
+                    {%- if po_included != blank and po_included.size > 0 -%}{%- assign po_has_checklist = true -%}{%- endif -%}
+                    {%- if po_missing != blank and po_missing.size > 0 -%}{%- assign po_has_checklist = true -%}{%- endif -%}
+                    {%- if po_has_checklist -%}
+                      <div class="mpg-po-panel__checklist">
+                        <div class="mpg-po-panel__clh">What&rsquo;s included</div>
+                        {%- if po_included != blank -%}
+                          {%- for item in po_included -%}
+                            <div class="mpg-po-panel__item"><span class="mpg-po-panel__icon mpg-po-panel__icon--ok">&#10003;</span><span>{{ item }}</span></div>
+                          {%- endfor -%}
+                        {%- endif -%}
+                        {%- if po_missing != blank -%}
+                          {%- for item in po_missing -%}
+                            <div class="mpg-po-panel__item mpg-po-panel__item--miss"><span class="mpg-po-panel__icon mpg-po-panel__icon--miss">&#10007;</span><span>{{ item }}</span></div>
+                          {%- endfor -%}
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                    {%- if product.compare_at_price > product.price -%}
+                      <div class="mpg-po-panel__save">&#128176; You&rsquo;re saving <strong>{{ product.compare_at_price | minus: product.price | money }}</strong> compared to buying new</div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
             </div>
           {%- endform -%}
         </div>
-
       </div>
     </div>
   </div>
 </div>
-{%- liquid
-  assign upsell_xp = product.metafields.custom.expansions.value
-  assign upsell_ins = product.metafields.custom.available_inserts.value
-  assign upsell_count = 0
-  if upsell_xp != blank
-    assign upsell_count = upsell_count | plus: upsell_xp.size
-  endif
-  if upsell_ins != blank
-    assign upsell_count = upsell_count | plus: upsell_ins.size
-  endif
--%}
 {%- if upsell_count > 0 -%}
 <div class="mpg-upsell-modal" id="mpg-upsell-modal" hidden role="dialog" aria-modal="true" aria-label="Added to basket">
   <div class="mpg-upsell-modal__ov" data-modal-close></div>
@@ -192,4 +404,4 @@
 </div>
 {%- endif -%}
 
-{% schema %}{"name":"Game hero","tag":"section","settings":[{"type":"number","id":"free_delivery_threshold_pence","label":"Free delivery threshold (pence)","info":"e.g. 4000 = £40.00","default":4000},{"type":"checkbox","id":"show_gift_wrap","label":"Show gift wrap option","default":true}],"presets":[{"name":"Game hero"}]}{% endschema %}
+{% schema %}{"name":"Game hero","tag":"section","settings":[{"type":"number","id":"free_delivery_threshold_pence","label":"Free delivery threshold (pence)","info":"e.g. 4000 = 40.00","default":4000},{"type":"checkbox","id":"show_gift_wrap","label":"Show gift wrap option","default":true},{"type":"text","id":"delivery_line","label":"Delivery line (after Taxes included)","default":"free delivery over 40"}],"presets":[{"name":"Game hero"}]}{% endschema %}

@@ -319,3 +319,73 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+/* ── Back-in-stock notify ── */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-notify]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('[data-notify-wrap]');
+      var noteEl = wrap && wrap.querySelector('[data-notify-note]');
+      var okEl = wrap && wrap.querySelector('[data-notify-ok]');
+      var errEl = wrap && wrap.querySelector('[data-notify-err]');
+      var variantId = document.querySelector('[name="id"]') ? document.querySelector('[name="id"]').value : null;
+      if (!variantId) return;
+      var origText = btn.textContent;
+      btn.disabled = true; btn.textContent = '...';
+      if (okEl) okEl.setAttribute('hidden', '');
+      if (errEl) errEl.setAttribute('hidden', '');
+      fetch('/a/judgeme/back_in_stock/widget', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ variant_id: variantId, email: '' })
+      })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+      .then(function () {
+        btn.textContent = "You're on the list";
+        if (okEl) okEl.removeAttribute('hidden');
+        if (noteEl) noteEl.removeAttribute('hidden');
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = origText;
+        if (errEl) errEl.removeAttribute('hidden');
+        if (noteEl) noteEl.removeAttribute('hidden');
+      });
+    });
+  });
+});
+
+/* ── Pre-owned condition photo gallery ── */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-po-photo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = btn.getAttribute('data-po-photo');
+      if (!src) return;
+      var mainImg = document.querySelector('.mpg-gallery__main img');
+      if (mainImg) { mainImg.src = src; }
+    });
+  });
+});
+
+/* ── Addon quick-add (buy box insert card) ── */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.mpg-addon-card__btn[data-quick-add]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var variantId = parseInt(btn.getAttribute('data-quick-add'), 10);
+      var origText = btn.textContent;
+      btn.disabled = true; btn.textContent = '...';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ id: variantId, quantity: 1 })
+      })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        btn.textContent = 'Added';
+        fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+          document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
+        });
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = origText; });
+    });
+  });
+});
