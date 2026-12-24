@@ -9,38 +9,26 @@
  */
 {
   "sections": {
-    "mp_product": {
-      "type": "mp-product",
-      "blocks": {
-        "judge_me_reviews_review_widget_bTRbbB": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_bTRbbB"
-      ],
+    "game_hero": {
+      "type": "mpg-game-hero",
       "settings": {
-        "delivery_line": "Free UK delivery over £50",
-        "show_features": true,
-        "also_heading": "Customers also bought",
-        "related_collection": "all-games"
+        "free_delivery_threshold_pence": 4000,
+        "show_gift_wrap": true
       }
     },
-    "17829475773e2b0b5e": {
-      "type": "apps",
+    "game_body": {
+      "type": "mpg-game-body",
+      "blocks": {
+        "faqs": {
+          "type": "faq_group",
+          "settings": {}
+        }
+      },
+      "block_order": ["faqs"],
       "settings": {
-        "include_margins": true
+        "delivery_content": "<p>Orders dispatched within 1–2 business days. Free delivery on orders over £40.</p>"
       }
     }
   },
-  "order": [
-    "mp_product",
-    "17829475773e2b0b5e"
-  ]
+  "order": ["game_hero", "game_body"]
 }
