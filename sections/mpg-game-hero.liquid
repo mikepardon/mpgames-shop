@@ -202,10 +202,10 @@
                   <button type="submit" name="add" class="mpg-btn" style="flex:1;">
                     {%- if is_preorder -%}Pre-order now{%- else -%}Add to basket{%- endif -%} &middot; <span data-variant-price>{{ variant.price | money }}</span>
                   </button>
-                  <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                  <button type="button" class="mpg-btn--wishlist" data-wishlist-btn data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" aria-pressed="false" aria-label="Save {{ product.title | escape }} to a wishlist" title="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
                 </div>
               {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
-                <label class="mpg-gift-wrap"><input type="checkbox" data-gift-wrap="{{ all_products['gift-wrap'].first_available_variant.id }}"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
+                <label class="mpg-gift-wrap"><input type="checkbox" data-gift-wrap="{{ all_products['gift-wrap'].variants.first.id }}"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
               {%- endif -%}
                 {%- if loyalty_points > 0 -%}
                   <p class="mpg-loyalty">Earn up to <strong>{{ loyalty_points }}</strong> <a href="/pages/loyalty-points">loyalty points</a> on this game</p>
@@ -218,7 +218,7 @@
                   {%- else -%}
                     <a class="mpg-btn mpg-notify-btn" href="{{ routes.account_login_url }}?return_url={{ request.path | url_encode }}" style="flex:1;text-decoration:none;">Log in to get notified</a>
                   {%- endif -%}
-                  <button type="button" class="mpg-btn--wishlist" data-wishlist-product="{{ product.id }}" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                  <button type="button" class="mpg-btn--wishlist" data-wishlist-btn data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" aria-pressed="false" aria-label="Save {{ product.title | escape }} to a wishlist" title="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
                 </div>
                 {%- if customer -%}
                   <p class="mpg-notify__note" data-notify-note>We&rsquo;ll email {{ customer.email }} the moment it&rsquo;s back in stock.</p>

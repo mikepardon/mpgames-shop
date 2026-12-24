@@ -3,6 +3,22 @@
   Content is hydrated client-side by assets/mp-wishlist.js from the wishlist read
   endpoint (/apps/notify/proxy-wishlist). Logged-out visitors get a sign-in prompt.
 {%- endcomment -%}
+{%- style -%}
+  .mpw-page { background: var(--mpg-bg); color: var(--mpg-text); min-height: 50vh; }
+  .mpw-page__title { color: var(--mpg-text); }
+  .mpw-page__intro { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mpw-modal__panel { background: var(--mpg-card); border-radius: 16px; }
+  [data-theme="dark"] .mpw-modal__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mpw-modal__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mpw-modal__close { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mpw-group { border-color: var(--mpg-line); }
+  [data-theme="dark"] .mpw-group__name { color: var(--mpg-text); }
+  [data-theme="dark"] .mpw-modal__new input[type="text"] { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mpw-modal__done { background: var(--mpg-card); color: var(--mpg-text); border: 1px solid var(--mpg-line); }
+  [data-theme="dark"] .mpw-modal__primary { background: #E8742A; color: #fff; }
+  [data-theme="dark"] .mpw-modal__ghost { color: var(--mpg-quiet); }
+{%- endstyle -%}
+
 <div class="mpw-page">
   <div class="mpw-page__wrap">
     {%- comment -%} Content (own wishlist, guest prompt, or a shared ?shared=token view) is hydrated by mp-wishlist.js. {%- endcomment -%}
