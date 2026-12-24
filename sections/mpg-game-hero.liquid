@@ -84,7 +84,7 @@
                   <div><p class="mpg-label" style="margin-bottom:8px;">{{ option.name }}</p><div style="display:flex;gap:8px;flex-wrap:wrap;">
                     {%- for value in option.values -%}
                       {%- assign matching_variant = product.variants | where: 'option1', value | first -%}
-                      <button type="button" class="mpg-btn mpg-btn--outline mpg-btn--sm" style="width:auto;padding:0 16px;" data-variant-id="{{ matching_variant.id }}" {% unless matching_variant.available %}disabled{% endunless %}>{{ value }}</button>
+                      <button type="button" class="mpg-btn mpg-btn--outline mpg-btn--sm" style="width:auto;padding:0 16px;" data-variant-id="{{ matching_variant.id }}" data-variant-price="{{ matching_variant.price | money }}" {% unless matching_variant.available %}disabled{% endunless %}>{{ value }}</button>
                     {%- endfor -%}
                   </div></div>
                 {%- endfor -%}
@@ -114,7 +114,7 @@
               {%- endif -%}
               <div class="mpg-sku-share">
                 {%- if variant.sku != blank -%}<span>SKU {{ variant.sku }}</span>{%- elsif variant.barcode != blank -%}<span>SKU {{ variant.barcode }}</span>{%- endif -%}
-                <button type="button" class="mpg-sku-share__share" onclick="if(navigator.share){navigator.share({title:'{{ product.title | escape }}',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href)}">Share</button>
+                <button type="button" class="mpg-sku-share__share" data-share>Share</button>
               </div>
             </div>
           {%- endform -%}
@@ -124,4 +124,72 @@
     </div>
   </div>
 </div>
+{%- liquid
+  assign upsell_xp = product.metafields.custom.expansions.value
+  assign upsell_ins = product.metafields.custom.available_inserts.value
+  assign upsell_count = 0
+  if upsell_xp != blank
+    assign upsell_count = upsell_count | plus: upsell_xp.size
+  endif
+  if upsell_ins != blank
+    assign upsell_count = upsell_count | plus: upsell_ins.size
+  endif
+-%}
+{%- if upsell_count > 0 -%}
+<div class="mpg-upsell-modal" id="mpg-upsell-modal" hidden role="dialog" aria-modal="true" aria-label="Added to basket">
+  <div class="mpg-upsell-modal__ov" data-modal-close></div>
+  <div class="mpg-upsell-modal__panel">
+    <button type="button" class="mpg-upsell-modal__close" data-modal-close aria-label="Close">&times;</button>
+    <span class="mpg-upsell-modal__badge">&#10003; Added to your basket</span>
+    <p class="mpg-upsell-modal__h">Complete your game</p>
+    <p class="mpg-upsell-modal__sub"><strong>{{ product.title }}</strong> is in your basket. Would you like to add any accessories?</p>
+    <div class="mpg-upsell-modal__grid">
+      {%- if upsell_xp != blank -%}
+        {%- for rec in upsell_xp limit: 4 -%}
+          {%- assign rv = rec.selected_or_first_available_variant -%}
+          <div class="mpg-upsell-card">
+            <span class="mpg-upsell-card__tag mpg-upsell-card__tag--exp">Expansion</span>
+            {%- if rec.featured_image -%}<a href="{{ rec.url }}" class="mpg-upsell-card__img"><img src="{{ rec.featured_image | image_url: width: 300 }}" alt="{{ rec.title | escape }}" width="300" height="300" loading="lazy"></a>{%- endif -%}
+            <div class="mpg-upsell-card__body">
+              <a href="{{ rec.url }}" class="mpg-upsell-card__name">{{ rec.title }}</a>
+              <div class="mpg-upsell-card__foot">
+                <span class="mpg-upsell-card__price" data-variant-price>{{ rv.price | money }}</span>
+                {%- if rv -%}<button type="button" class="mpg-upsell-card__add" data-quick-add="{{ rv.id }}"{% unless rec.available %} disabled{% endunless %}>Add</button>{%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if upsell_ins != blank -%}
+        {%- for rec in upsell_ins limit: 4 -%}
+          {%- assign rv = blank -%}
+          {%- for v in rec.variants -%}{%- if rv == blank and v.available -%}{%- assign rv = v -%}{%- endif -%}{%- endfor -%}
+          {%- unless rv -%}{%- assign rv = rec.selected_or_first_available_variant -%}{%- endunless -%}
+          <div class="mpg-upsell-card">
+            <span class="mpg-upsell-card__tag mpg-upsell-card__tag--ins">Storage insert</span>
+            {%- if rec.featured_image -%}<a href="{{ rec.url }}" class="mpg-upsell-card__img"><img src="{{ rec.featured_image | image_url: width: 300 }}" alt="{{ rec.title | escape }}" width="300" height="300" loading="lazy"></a>{%- endif -%}
+            <div class="mpg-upsell-card__body">
+              {%- if rec.variants.size > 1 -%}
+                <select class="mpg-upsell-card__vsel" data-variant-select aria-label="Choose variant">
+                  {%- for v in rec.variants -%}<option value="{{ v.id }}" data-price="{{ v.price }}"{% unless v.available %} disabled{% endunless %}{% if v.id == rv.id %} selected{% endif %}>{{ v.title }}{% unless v.available %} (sold out){% endunless %}</option>{%- endfor -%}
+                </select>
+              {%- endif -%}
+              <a href="{{ rec.url }}" class="mpg-upsell-card__name">{{ rec.title }}</a>
+              <div class="mpg-upsell-card__foot">
+                <span class="mpg-upsell-card__price" data-variant-price>{{ rv.price | money }}</span>
+                {%- if rv -%}<button type="button" class="mpg-upsell-card__add" data-quick-add="{{ rv.id }}"{% unless rec.available %} disabled{% endunless %}>Add</button>{%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="mpg-upsell-modal__actions">
+      <a href="/cart" class="mpg-upsell-modal__cart-btn">Go to basket</a>
+      <button type="button" class="mpg-upsell-modal__cont-btn" data-modal-close>Continue shopping</button>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
 {% schema %}{"name":"Game hero","tag":"section","settings":[{"type":"number","id":"free_delivery_threshold_pence","label":"Free delivery threshold (pence)","info":"e.g. 4000 = £40.00","default":4000},{"type":"checkbox","id":"show_gift_wrap","label":"Show gift wrap option","default":true}],"presets":[{"name":"Game hero"}]}{% endschema %}

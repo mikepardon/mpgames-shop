@@ -420,3 +420,64 @@
 .mpg-sku-share { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: var(--mpg-quiet); }
 .mpg-sku-share__share { color: var(--mpg-quiet); font-weight: 600; text-decoration: none; cursor: pointer; background: none; border: none; font-size: 12px; font-family: inherit; padding: 0; }
 .mpg-sku-share__share:hover { color: var(--mpg-text); }
+
+/* ── Video card ── */
+.mpg-video-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 14px; overflow: hidden; }
+.mpg-video-card__embed { position: relative; padding-bottom: 56.25%; }
+.mpg-video-card__embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.mpg-video-card__footer { padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; border-top: 1px solid var(--mpg-line); }
+.mpg-video-card__footer strong { display: block; font-size: 15px; font-weight: 700; color: var(--mpg-text); margin-bottom: 2px; }
+.mpg-video-card__footer span { font-size: 12px; color: var(--mpg-quiet); }
+.mpg-video-card__links { text-align: right; }
+.mpg-video-card__links .mpg-label { font-size: 11px; margin-bottom: 4px; display: block; }
+.mpg-video-card__links a { font-size: 13px; font-weight: 600; color: var(--mpg-btn); text-decoration: none; white-space: nowrap; }
+.mpg-video-card__links a:hover { text-decoration: underline; }
+/* ── Game info 2-col ── */
+.mpg-game-info-body { display: grid; grid-template-columns: 1fr 1fr; }
+.mpg-game-info-body .mpg-game-info-row { border-right: 1px solid var(--mpg-line); }
+.mpg-game-info-body .mpg-game-info-row:nth-child(2n) { border-right: none; }
+@media (max-width: 749px) { .mpg-game-info-body { grid-template-columns: 1fr; } .mpg-game-info-body .mpg-game-info-row { border-right: none; } }
+/* ── Reviews ── */
+.mpg-reviews-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.mpg-reviews-hd__sub { font-size: 13px; color: var(--mpg-quiet); margin-top: 4px; }
+.mpg-reviews-write { display: inline-flex; align-items: center; padding: 9px 18px; border: 1px solid var(--mpg-line); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--mpg-text); text-decoration: none; background: var(--mpg-card); white-space: nowrap; flex-shrink: 0; }
+.mpg-reviews-write:hover { background: var(--mpg-tint); }
+/* ── Also bought ── */
+.mpg-also-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 989px) { .mpg-also-grid { grid-template-columns: repeat(2,1fr); } }
+.mpg-also-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.mpg-also-card__img { aspect-ratio: 1; overflow: hidden; background: var(--mpg-picture); display: block; }
+.mpg-also-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.mpg-also-card__img:hover img { transform: scale(1.04); }
+.mpg-also-card__body { padding: 12px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
+.mpg-also-card__name { font-size: 13.5px; font-weight: 600; color: var(--mpg-text); text-decoration: none; line-height: 1.4; display: block; flex: 1; }
+.mpg-also-card__name:hover { color: var(--mpg-btn); }
+.mpg-also-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.mpg-also-card__price { font-size: 15px; font-weight: 700; color: var(--mpg-text); }
+.mpg-also-card__btn { padding: 7px 14px; background: var(--mpg-btn); color: var(--mpg-btn-text); border: none; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-block; }
+/* ── Upsell modal ── */
+.mpg-upsell-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-end; justify-content: center; }
+.mpg-upsell-modal[hidden] { display: none; }
+.mpg-upsell-modal__ov { position: absolute; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
+.mpg-upsell-modal__panel { position: relative; background: var(--mpg-bg); border-radius: 20px 20px 0 0; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 24px 24px 32px; z-index: 1; }
+.mpg-upsell-modal__close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: var(--mpg-quiet); line-height: 1; padding: 0; }
+.mpg-upsell-modal__badge { display: inline-flex; align-items: center; gap: 6px; background: var(--mpg-success); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+.mpg-upsell-modal__h { font-family: 'Barlow Condensed',sans-serif; font-size: 26px; font-weight: 700; color: var(--mpg-text); margin-bottom: 4px; }
+.mpg-upsell-modal__sub { font-size: 13.5px; color: var(--mpg-quiet); margin-bottom: 20px; }
+.mpg-upsell-modal__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+.mpg-upsell-card { background: var(--mpg-card); border: 1px solid var(--mpg-line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.mpg-upsell-card__tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin: 10px 10px 4px; }
+.mpg-upsell-card__tag--exp { background: rgba(95,191,126,.15); color: #5fbf7e; }
+.mpg-upsell-card__tag--ins { background: rgba(242,135,47,.15); color: var(--mpg-btn); }
+.mpg-upsell-card__img { aspect-ratio: 1; background: var(--mpg-picture); display: block; overflow: hidden; }
+.mpg-upsell-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mpg-upsell-card__body { padding: 10px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+.mpg-upsell-card__name { font-size: 13px; font-weight: 600; color: var(--mpg-text); text-decoration: none; display: block; line-height: 1.4; flex: 1; }
+.mpg-upsell-card__vsel { width: 100%; background: var(--mpg-tint); border: 1px solid var(--mpg-line); border-radius: 6px; padding: 6px 8px; font-size: 12px; color: var(--mpg-text); }
+.mpg-upsell-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
+.mpg-upsell-card__price { font-size: 14px; font-weight: 700; color: var(--mpg-text); }
+.mpg-upsell-card__add { padding: 7px 14px; background: var(--mpg-btn); color: var(--mpg-btn-text); border: none; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.mpg-upsell-card__add:disabled { opacity: .5; cursor: not-allowed; }
+.mpg-upsell-modal__actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.mpg-upsell-modal__cart-btn { display: inline-flex; align-items: center; padding: 12px 24px; background: var(--mpg-btn); color: var(--mpg-btn-text); border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.mpg-upsell-modal__cont-btn { display: inline-flex; align-items: center; padding: 12px 24px; background: none; border: 1px solid var(--mpg-line); border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--mpg-text); cursor: pointer; }

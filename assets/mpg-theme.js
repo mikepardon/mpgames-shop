@@ -205,3 +205,117 @@ document.addEventListener('DOMContentLoaded', function () {
     wrap.after(btn);
   });
 });
+
+/* ── Share button ── */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-share]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: document.title, url: window.location.href }); }
+      else { navigator.clipboard.writeText(window.location.href).catch(function () {}); }
+    });
+  });
+});
+
+/* ── Hero variant picker ── */
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('mpg-product-form');
+  if (!form) return;
+  var hiddenId = form.querySelector('input[name="id"]');
+  form.querySelectorAll('[data-variant-id]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      var variantId = btn.getAttribute('data-variant-id');
+      var priceFmt = btn.getAttribute('data-variant-price');
+      btn.parentElement.querySelectorAll('[data-variant-id]').forEach(function (b) { b.classList.remove('mpg-btn--solid'); });
+      btn.classList.add('mpg-btn--solid');
+      if (hiddenId) hiddenId.value = variantId;
+      if (priceFmt) {
+        var addBtn = form.querySelector('[name="add"]');
+        if (addBtn && !addBtn.disabled) addBtn.innerHTML = 'Add to basket \xB7 <span data-variant-price>' + priceFmt + '</span>';
+      }
+    });
+  });
+});
+
+/* ── Upsell modal ── */
+document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('mpg-upsell-modal');
+  var form = document.getElementById('mpg-product-form');
+  if (!form) return;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var formData = new FormData(form);
+    var id = parseInt(formData.get('id'), 10);
+    var quantity = parseInt(formData.get('quantity'), 10) || 1;
+    var item = { id: id, quantity: quantity };
+    var props = {};
+    formData.forEach(function (val, key) {
+      if (key.indexOf('properties[') === 0) props[key.replace('properties[', '').replace(']', '')] = val;
+    });
+    if (Object.keys(props).length) item.properties = props;
+    var addBtn = form.querySelector('[name="add"]');
+    var addBtnHtml = addBtn ? addBtn.innerHTML : '';
+    if (addBtn) { addBtn.disabled = true; addBtn.textContent = 'Adding…'; }
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ items: [item] })
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data.status) {
+        if (addBtn) { addBtn.disabled = false; addBtn.innerHTML = addBtnHtml; }
+        alert(data.description || 'Could not add to basket.');
+        return;
+      }
+      fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+        document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
+      });
+      if (addBtn) { addBtn.disabled = false; addBtn.textContent = 'Added ✓'; setTimeout(function () { if (addBtn) addBtn.innerHTML = addBtnHtml; }, 2500); }
+      if (modal) { modal.removeAttribute('hidden'); document.body.style.overflow = 'hidden'; }
+      else { window.location.href = '/cart'; }
+    })
+    .catch(function () { if (addBtn) { addBtn.disabled = false; addBtn.innerHTML = addBtnHtml; } });
+  });
+
+  if (!modal) return;
+  modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+    el.addEventListener('click', function () { modal.setAttribute('hidden', ''); document.body.style.overflow = ''; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hasAttribute('hidden')) { modal.setAttribute('hidden', ''); document.body.style.overflow = ''; }
+  });
+  modal.querySelectorAll('[data-quick-add]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.mpg-upsell-card');
+      var selEl = card && card.querySelector('[data-variant-select]');
+      var variantId = selEl ? parseInt(selEl.value, 10) : parseInt(btn.getAttribute('data-quick-add'), 10);
+      var origText = btn.textContent;
+      btn.disabled = true; btn.textContent = '…';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ id: variantId, quantity: 1 })
+      })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        btn.textContent = 'Added ✓';
+        fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+          document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
+        });
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = origText; });
+    });
+  });
+  modal.querySelectorAll('[data-variant-select]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var opt = sel.options[sel.selectedIndex];
+      var card = sel.closest('.mpg-upsell-card');
+      var priceEl = card && card.querySelector('[data-variant-price]');
+      if (priceEl && opt) { var p = parseInt(opt.getAttribute('data-price'), 10); if (!isNaN(p)) priceEl.textContent = '\xa3' + (p / 100).toFixed(2); }
+      var addBtn2 = card && card.querySelector('[data-quick-add]');
+      if (addBtn2 && opt) addBtn2.setAttribute('data-quick-add', opt.value);
+    });
+  });
+});

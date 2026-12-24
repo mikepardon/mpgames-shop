@@ -7,14 +7,18 @@
   assign bgg_rank = m.bgg_rank.value
   assign weight = m.weight.value
   assign weightn = weight | times: 1.0
-  assign weight_segs = weightn | times: 2 | round
+  assign weight_segs = weightn | round
   assign complexity_label = m.complexity.value
-  assign mechanics = m.mechanics.value
   assign faqs = product.metafields.custom.faqs.value
   assign features = m.features.value
   assign about_col1 = m.about_col1.value
   assign about_col2 = m.about_col2.value
-
+  assign rscore = m.review_score.value
+  assign rcount = m.review_count.value
+  assign jm = product.metafields.judgeme.review_widget_data.value
+  if jm != blank and jm.number_of_reviews > 0
+    assign rcount = jm.number_of_reviews
+  endif
   assign has_howto = false
   assign htp_yt_id = ''
   if m.how_to_play_url != blank
@@ -27,8 +31,6 @@
 -%}
 <div class="mpg">
   <div class="mpg-container" style="max-width:1480px;">
-
-    {%- comment -%} ── Sticky nav ── {%- endcomment -%}
     <div class="mpg-body-nav" id="mpg-body-nav">
       <div class="mpg-body-nav__inner">
         <div class="mpg-body-nav__links">
@@ -36,7 +38,8 @@
           {%- if has_howto -%}<a href="#mpg-howto" class="mpg-body-nav__link">How to play</a>{%- endif -%}
           {%- if faqs != blank and faqs.size > 0 -%}<a href="#mpg-faqs" class="mpg-body-nav__link">FAQs</a>{%- endif -%}
           <a href="#mpg-gameinfo" class="mpg-body-nav__link">Game information</a>
-          <a href="#mpg-delivery" class="mpg-body-nav__link">Delivery & returns</a>
+          <a href="#mpg-reviews" class="mpg-body-nav__link">Reviews</a>
+          <a href="#mpg-delivery" class="mpg-body-nav__link">Delivery</a>
         </div>
         <div class="mpg-body-nav__cta">
           <span class="mpg-body-nav__price" id="mpg-nav-price">{{ variant.price | money }}</span>
@@ -45,27 +48,27 @@
       </div>
     </div>
 
-    {%- comment -%} ── Glance row: video + rating cards + game info ── {%- endcomment -%}
     {%- if has_howto or bgg != blank or weight != blank -%}
       <div class="mpg-section mpg-glance-row" id="mpg-glance">
-
-        {%- comment -%} Left: video {%- endcomment -%}
         {%- if has_howto -%}
-          <div id="mpg-howto">
-            <div class="mpg-glance-row__video-wrap">
-              <iframe src="https://www.youtube-nocookie.com/embed/{{ htp_yt_id }}" title="{{ product.title | escape }} — how to play" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <div class="mpg-video-card" id="mpg-howto">
+            <div class="mpg-video-card__embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ htp_yt_id }}" title="{{ product.title | escape }} how to play" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="mpg-glance-row__caption">
-              <strong>How to play</strong>
-              <span>Video tutorial, playthroughs and reviews</span>
+            <div class="mpg-video-card__footer">
+              <div>
+                <strong>How to play</strong>
+                <span>Video tutorial, playthroughs and reviews</span>
+              </div>
+              {%- if m.bgg_url != blank -%}
+                <div class="mpg-video-card__links">
+                  <span class="mpg-label">Useful links</span>
+                  <a href="{{ m.bgg_url }}" target="_blank" rel="noopener noreferrer">View on BoardGameGeek</a>
+                </div>
+              {%- endif -%}
             </div>
-            {%- if m.bgg_url != blank -%}
-              <a href="{{ m.bgg_url }}" target="_blank" rel="noopener noreferrer" class="mpg-glance-row__link">View on BoardGameGeek →</a>
-            {%- endif -%}
           </div>
         {%- endif -%}
-
-        {%- comment -%} Right: rating cards + game info ── {%- endcomment -%}
         <div>
           <div class="mpg-rating-cards">
             {%- if bgg != blank -%}
@@ -82,46 +85,41 @@
                 <p class="mpg-rating-card__label">Complexity</p>
                 <div class="mpg-rating-card__score"><span class="mpg-rating-card__num">{{ weight_display }}</span><span class="mpg-rating-card__denom">/ 5</span></div>
                 <div class="mpg-seg-bar">
-                  {%- for i in (1..10) -%}<div class="mpg-seg-bar__seg{% if i <= weight_segs %} mpg-seg-bar__seg--on{% endif %}"></div>{%- endfor -%}
+                  {%- for i in (1..5) -%}<div class="mpg-seg-bar__seg{% if i <= weight_segs %} mpg-seg-bar__seg--on{% endif %}"></div>{%- endfor -%}
                 </div>
                 <p class="mpg-rating-card__sub">{%- if complexity_label != blank -%}{{ complexity_label }}-weight{%- elsif weightn < 2.0 -%}Light weight{%- elsif weightn < 3.0 -%}Medium light{%- elsif weightn < 4.0 -%}Medium weight{%- elsif weightn < 4.5 -%}Medium heavy{%- else -%}Heavy weight{%- endif -%}</p>
               </div>
             {%- endif -%}
           </div>
-
-          {%- comment -%} Game information card ── {%- endcomment -%}
           <div class="mpg-game-info-card" id="mpg-gameinfo">
             <p class="mpg-game-info-card__heading">Game information</p>
-            {%- if m.designer.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Designer</span><span class="mpg-game-info-row__v">{{ m.designer.value }}</span></div>{%- endif -%}
-            {%- if m.artist.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Artist</span><span class="mpg-game-info-row__v">{{ m.artist.value }}</span></div>{%- endif -%}
-            {%- if product.vendor != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Publisher</span><span class="mpg-game-info-row__v">{{ product.vendor }}</span></div>{%- endif -%}
-            {%- if m.year_published.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Year</span><span class="mpg-game-info-row__v">{{ m.year_published.value }}</span></div>{%- endif -%}
-            {%- if m.player_count.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Players</span><span class="mpg-game-info-row__v">{{ m.player_count.value }}</span></div>{%- endif -%}
-            {%- if m.play_time.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Play time</span><span class="mpg-game-info-row__v">{{ m.play_time.value }}</span></div>{%- endif -%}
-            {%- if m.min_age.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Age</span><span class="mpg-game-info-row__v">{{ m.min_age.value }}+</span></div>{%- endif -%}
-            {%- if bgg_rank != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">BGG rank</span><span class="mpg-game-info-row__v">#{{ bgg_rank }}</span></div>{%- endif -%}
-            {%- if weight != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Complexity</span><span class="mpg-game-info-row__v">{{ weight_display }} / 5</span></div>{%- endif -%}
-            {%- if variant.barcode != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Barcode</span><span class="mpg-game-info-row__v">{{ variant.barcode }}</span></div>{%- endif -%}
+            <div class="mpg-game-info-body">
+              {%- if m.designer.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Designer</span><span class="mpg-game-info-row__v">{{ m.designer.value }}</span></div>{%- endif -%}
+              {%- if m.artist.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Artist</span><span class="mpg-game-info-row__v">{{ m.artist.value }}</span></div>{%- endif -%}
+              {%- if product.vendor != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Publisher</span><span class="mpg-game-info-row__v">{{ product.vendor }}</span></div>{%- endif -%}
+              {%- if m.year_published.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Year</span><span class="mpg-game-info-row__v">{{ m.year_published.value }}</span></div>{%- endif -%}
+              {%- if m.player_count.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Players</span><span class="mpg-game-info-row__v">{{ m.player_count.value }}</span></div>{%- endif -%}
+              {%- if m.play_time.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Play time</span><span class="mpg-game-info-row__v">{{ m.play_time.value }}</span></div>{%- endif -%}
+              {%- if m.min_age.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Age</span><span class="mpg-game-info-row__v">{{ m.min_age.value }}+</span></div>{%- endif -%}
+              {%- if bgg_rank != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">BGG rank</span><span class="mpg-game-info-row__v">#{{ bgg_rank }}</span></div>{%- endif -%}
+              {%- if weight != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Complexity</span><span class="mpg-game-info-row__v">{{ weight_display }} / 5</span></div>{%- endif -%}
+              {%- if variant.barcode != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Barcode</span><span class="mpg-game-info-row__v">{{ variant.barcode }}</span></div>{%- endif -%}
+            </div>
           </div>
         </div>
       </div>
     {%- endif -%}
 
-    {%- comment -%} ── About + Why ── {%- endcomment -%}
     {%- if about_col1 != blank or about_col2 != blank or features != blank or bgg != blank -%}
       <div class="mpg-section">
-        {%- if about_col1 != blank or about_col2 != blank -%}
-          <h2 class="mpg-section__heading">About {{ product.title }}</h2>
-        {%- endif -%}
+        {%- if about_col1 != blank or about_col2 != blank -%}<h2 class="mpg-section__heading">About {{ product.title }}</h2>{%- endif -%}
         <div class="mpg-about-why">
           {%- if about_col1 != blank -%}
             <div class="rte mpg-about-why__col" style="font-size:15px;line-height:1.72;">{{ about_col1 }}</div>
           {%- else -%}
             <div class="rte mpg-about-why__col" style="font-size:15px;line-height:1.72;">{{ product.description }}</div>
           {%- endif -%}
-          {%- if about_col2 != blank -%}
-            <div class="rte mpg-about-why__col" style="font-size:15px;line-height:1.72;color:var(--mpg-quiet);">{{ about_col2 }}</div>
-          {%- endif -%}
+          {%- if about_col2 != blank -%}<div class="rte mpg-about-why__col" style="font-size:15px;line-height:1.72;color:var(--mpg-quiet);">{{ about_col2 }}</div>{%- endif -%}
           <div class="mpg-about-why__why">
             <p class="mpg-section__heading" style="font-size:17px;">Why you'll love it</p>
             <ul class="mpg-why-list">
@@ -139,23 +137,14 @@
       </div>
     {%- endif -%}
 
-    {%- comment -%} ── FAQs ── {%- endcomment -%}
     {%- if faqs != blank and faqs.size > 0 -%}
       <div class="mpg-section" id="mpg-faqs">
         <h2 class="mpg-section__heading">Frequently asked questions</h2>
         <div class="mpg-faq-grid">
-          {%- for f in faqs -%}
-            <div class="mpg-faq-item">
-              <p class="mpg-faq-item__q">{{ f.q }}</p>
-              <p class="mpg-faq-item__a">{{ f.a }}</p>
-            </div>
-          {%- endfor -%}
+          {%- for f in faqs -%}<div class="mpg-faq-item"><p class="mpg-faq-item__q">{{ f.q }}</p><p class="mpg-faq-item__a">{{ f.a }}</p></div>{%- endfor -%}
         </div>
       </div>
-    {%- endif -%}
-
-    {%- comment -%} Custom FAQ blocks (fallback if no metafield FAQs) ── {%- endcomment -%}
-    {%- if faqs == blank or faqs.size == 0 -%}
+    {%- else -%}
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'faq_group' -%}
@@ -163,13 +152,9 @@
               <h2 class="mpg-section__heading">Frequently asked questions</h2>
               <div class="mpg-faq-grid">
                 {%- for i in (1..9) -%}
-                  {%- assign q_key = 'q' | append: i -%}
-                  {%- assign a_key = 'a' | append: i -%}
-                  {%- assign q_val = block.settings[q_key] -%}
-                  {%- assign a_val = block.settings[a_key] -%}
-                  {%- if q_val != blank and a_val != blank -%}
-                    <div class="mpg-faq-item"><p class="mpg-faq-item__q">{{ q_val }}</p><p class="mpg-faq-item__a">{{ a_val }}</p></div>
-                  {%- endif -%}
+                  {%- assign q_key = 'q' | append: i -%}{%- assign a_key = 'a' | append: i -%}
+                  {%- assign q_val = block.settings[q_key] -%}{%- assign a_val = block.settings[a_key] -%}
+                  {%- if q_val != blank and a_val != blank -%}<div class="mpg-faq-item"><p class="mpg-faq-item__q">{{ q_val }}</p><p class="mpg-faq-item__a">{{ a_val }}</p></div>{%- endif -%}
                 {%- endfor -%}
               </div>
             </div>
@@ -182,23 +167,88 @@
       {%- endfor -%}
     {%- endif -%}
 
-    {%- comment -%} ── Delivery & returns ── {%- endcomment -%}
-    <div class="mpg-section mpg-delivery-row" id="mpg-delivery">
-      <p class="mpg-delivery-row__label">Delivery & returns</p>
+    <div class="mpg-section" id="mpg-reviews">
+      <div class="mpg-reviews-hd">
+        <div>
+          <h2 class="mpg-section__heading" style="margin-bottom:4px;">Customer Reviews</h2>
+          {%- if rcount != blank -%}
+            <p class="mpg-reviews-hd__sub">{{ rcount }} verified review{% unless rcount == '1' %}s{% endunless %}{%- if rscore != blank %} &middot; rated {{ rscore }}/5{%- endif -%}</p>
+          {%- else -%}
+            <p class="mpg-reviews-hd__sub">No reviews yet &mdash; played it? Tell other players what you thought.</p>
+          {%- endif -%}
+        </div>
+        <a class="mpg-reviews-write" href="{{ product.url }}#mpg-reviews">Write a review</a>
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+      {%- endfor -%}
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}"></div>
+    </div>
+
+    {%- liquid
+      assign rel_source = section.settings.related_collection
+      if rel_source == blank
+        assign rel_source = collection
+        if rel_source == blank or rel_source.handle == 'all'
+          assign rel_source = product.collections | first
+        endif
+      endif
+    -%}
+    {%- if rel_source != blank -%}
+      {%- assign also_products = rel_source.products -%}
+      {%- if also_products.size > 1 -%}
+        <div class="mpg-section" id="mpg-also">
+          <h2 class="mpg-section__heading">{{ section.settings.also_heading | default: 'Customers also bought' }}</h2>
+          <div class="mpg-also-grid">
+            {%- assign also_shown = 0 -%}
+            {%- for rec in also_products -%}
+              {%- if rec.id == product.id -%}{%- continue -%}{%- endif -%}
+              {%- if also_shown >= 4 -%}{%- break -%}{%- endif -%}
+              {%- assign also_shown = also_shown | plus: 1 -%}
+              {%- liquid
+                assign rec_sale = false
+                if rec.compare_at_price > rec.price
+                  assign rec_sale = true
+                  assign rec_disc = rec.compare_at_price | minus: rec.price | times: 100.0 | divided_by: rec.compare_at_price | round
+                endif
+              -%}
+              <div class="mpg-also-card">
+                <a href="{{ rec.url }}" class="mpg-also-card__img">
+                  {%- if rec.featured_image -%}<img src="{{ rec.featured_image | image_url: width: 400 }}" alt="{{ rec.featured_image.alt | escape | default: rec.title }}" width="400" height="400" loading="lazy">{%- endif -%}
+                </a>
+                <div class="mpg-also-card__body">
+                  {%- if rec_sale -%}<span style="font-size:11px;color:var(--mpg-btn);font-weight:700;">-{{ rec_disc }}% off</span>{%- endif -%}
+                  <a href="{{ rec.url }}" class="mpg-also-card__name">{{ rec.title }}</a>
+                  <div class="mpg-also-card__foot">
+                    <div>
+                      {%- if rec_sale -%}<span style="font-size:11px;color:var(--mpg-quiet);text-decoration:line-through;display:block;">{{ rec.compare_at_price | money }}</span>{%- endif -%}
+                      <span class="mpg-also-card__price">{{ rec.price | money }}</span>
+                    </div>
+                    <a href="{{ rec.url }}" class="mpg-also-card__btn">View</a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="mpg-section mpg-delivery-row" id="mpg-delivery" style="margin-bottom:48px;">
+      <p class="mpg-delivery-row__label">Delivery &amp; returns</p>
       <div class="mpg-delivery-row__item">
         <p class="mpg-label" style="margin-bottom:8px;">Delivery</p>
         <div class="rte" style="font-size:14px;line-height:1.65;color:var(--mpg-text);">
-          {%- if section.settings.delivery_content != blank -%}{{ section.settings.delivery_content }}{%- else -%}<p>Orders dispatched the next working day. Free delivery on orders over £40.</p>{%- endif -%}
+          {%- if section.settings.delivery_content != blank -%}{{ section.settings.delivery_content }}{%- else -%}<p>Orders dispatched the next working day. Free delivery on orders over &pound;40.</p>{%- endif -%}
         </div>
       </div>
       <div class="mpg-delivery-row__item">
         <p class="mpg-label" style="margin-bottom:8px;">Returns</p>
         <div class="rte" style="font-size:14px;line-height:1.65;color:var(--mpg-text);">
-          {%- if section.settings.returns_content != blank -%}{{ section.settings.returns_content }}{%- else -%}<p>30-day returns on unopened items in original condition. <a href="/pages/returns">Full returns policy →</a></p>{%- endif -%}
+          {%- if section.settings.returns_content != blank -%}{{ section.settings.returns_content }}{%- else -%}<p>30-day returns on unopened items in original condition. <a href="/pages/returns">Full returns policy &rarr;</a></p>{%- endif -%}
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -208,25 +258,28 @@
   "tag": "section",
   "settings": [
     { "type": "richtext", "id": "delivery_content", "label": "Delivery content", "default": "<p>Orders dispatched the next working day. Free UK delivery on orders over £40.</p>" },
-    { "type": "richtext", "id": "returns_content", "label": "Returns content" }
+    { "type": "richtext", "id": "returns_content", "label": "Returns content" },
+    { "type": "collection", "id": "related_collection", "label": "Customers also bought — collection" },
+    { "type": "text", "id": "also_heading", "label": "Customers also bought — heading", "default": "Customers also bought" }
   ],
   "blocks": [
     {
       "type": "faq_group",
       "name": "FAQ group",
       "settings": [
-        { "type": "text", "id": "q1", "label": "Question 1" }, { "type": "textarea", "id": "a1", "label": "Answer 1" },
-        { "type": "text", "id": "q2", "label": "Question 2" }, { "type": "textarea", "id": "a2", "label": "Answer 2" },
-        { "type": "text", "id": "q3", "label": "Question 3" }, { "type": "textarea", "id": "a3", "label": "Answer 3" },
-        { "type": "text", "id": "q4", "label": "Question 4" }, { "type": "textarea", "id": "a4", "label": "Answer 4" },
-        { "type": "text", "id": "q5", "label": "Question 5" }, { "type": "textarea", "id": "a5", "label": "Answer 5" },
-        { "type": "text", "id": "q6", "label": "Question 6" }, { "type": "textarea", "id": "a6", "label": "Answer 6" },
-        { "type": "text", "id": "q7", "label": "Question 7" }, { "type": "textarea", "id": "a7", "label": "Answer 7" },
-        { "type": "text", "id": "q8", "label": "Question 8" }, { "type": "textarea", "id": "a8", "label": "Answer 8" },
-        { "type": "text", "id": "q9", "label": "Question 9" }, { "type": "textarea", "id": "a9", "label": "Answer 9" }
+        { "type": "text", "id": "q1", "label": "Q1" }, { "type": "textarea", "id": "a1", "label": "A1" },
+        { "type": "text", "id": "q2", "label": "Q2" }, { "type": "textarea", "id": "a2", "label": "A2" },
+        { "type": "text", "id": "q3", "label": "Q3" }, { "type": "textarea", "id": "a3", "label": "A3" },
+        { "type": "text", "id": "q4", "label": "Q4" }, { "type": "textarea", "id": "a4", "label": "A4" },
+        { "type": "text", "id": "q5", "label": "Q5" }, { "type": "textarea", "id": "a5", "label": "A5" },
+        { "type": "text", "id": "q6", "label": "Q6" }, { "type": "textarea", "id": "a6", "label": "A6" },
+        { "type": "text", "id": "q7", "label": "Q7" }, { "type": "textarea", "id": "a7", "label": "A7" },
+        { "type": "text", "id": "q8", "label": "Q8" }, { "type": "textarea", "id": "a8", "label": "A8" },
+        { "type": "text", "id": "q9", "label": "Q9" }, { "type": "textarea", "id": "a9", "label": "A9" }
       ]
     },
-    { "type": "rich_text", "name": "Rich text section", "settings": [ { "type": "text", "id": "heading", "label": "Heading" }, { "type": "richtext", "id": "content", "label": "Content" } ] }
+    { "type": "rich_text", "name": "Rich text", "settings": [ { "type": "text", "id": "heading", "label": "Heading" }, { "type": "richtext", "id": "content", "label": "Content" } ] },
+    { "type": "@app" }
   ],
   "presets": [{ "name": "Game body", "blocks": [{ "type": "faq_group" }] }]
 }
