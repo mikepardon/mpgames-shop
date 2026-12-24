@@ -157,7 +157,7 @@
           </div>
           <div class="mpg-game-info-card" id="mpg-gameinfo">
             <p class="mpg-game-info-card__heading">Game information</p>
-            <div class="mpg-game-info-body">
+            {%- if has_rating_bars -%}<div class="mpg-game-info-body mpg-game-info-body--bars">{%- else -%}<div class="mpg-game-info-body">{%- endif -%}
               {%- if m.designer.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Designer</span><span class="mpg-game-info-row__v"><a href="/collections/designer-{{ m.designer.value | handleize }}" style="color:inherit;text-decoration:none;">{{ m.designer.value }}</a></span></div>{%- endif -%}
               {%- if m.artist.value != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Artist</span><span class="mpg-game-info-row__v"><a href="/collections/artist-{{ m.artist.value | handleize }}" style="color:inherit;text-decoration:none;">{{ m.artist.value }}</a></span></div>{%- endif -%}
               {%- if product.vendor != blank -%}<div class="mpg-game-info-row"><span class="mpg-game-info-row__k">Publisher</span><span class="mpg-game-info-row__v"><a href="/collections/publisher-{{ product.vendor | handleize }}" style="color:inherit;text-decoration:none;">{{ product.vendor }}</a></span></div>{%- endif -%}

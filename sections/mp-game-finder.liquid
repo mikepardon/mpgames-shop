@@ -98,6 +98,16 @@
       align-self: flex-start;
     }
   }
+  [data-theme="dark"] #shopify-section-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__wrap { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__head { border-right-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__title { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__group-label { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__pill { background: var(--mpg-card); color: var(--mpg-text); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__pill:hover { border-color: var(--mpg-btn); }
+  [data-theme="dark"] .mp-fnd-{{ section.id }} .mp-fnd__pill[aria-pressed="true"] { background: var(--mpg-btn); color: var(--mpg-btn-text); border-color: var(--mpg-btn); }
 {%- endstyle -%}
 
 <div class="mp-cream mp-fnd-{{ section.id }}">

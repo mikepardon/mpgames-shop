@@ -620,3 +620,9 @@
 .mpg-delivery-row { }
 .mpg-delivery-row__label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--mpg-quiet); margin: 0 0 20px; }
 .mpg-delivery-row__item { margin-bottom: 20px; }
+
+/* ── Barcode row border when rating bars follow ── */
+.mpg-game-info-body--bars .mpg-game-info-row:last-child { border-bottom: 1px solid var(--mpg-line); }
+
+/* ── Rating bars padding override ── */
+.mpg-rating-bars { padding: 16px !important; margin-top: 0 !important; }

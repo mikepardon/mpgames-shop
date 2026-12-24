@@ -164,7 +164,7 @@
               <div class="mpg-delivery"><span>{{ delivery_text }}</span><div class="mpg-delivery__track"><div class="mpg-delivery__fill" data-delivery-fill="{{ delivery_percent | round: 1 }}"></div></div></div>
               <div class="mpg-price">
                 <div class="mpg-price__top">
-                  {%- if on_sale -%}<span class="mpg-price__rrp" data-rrp>{{ product.compare_at_price | money }}</span>{%- endif -%}
+                  {%- if on_sale and has_msrp == false -%}<span class="mpg-price__rrp" data-rrp>{{ product.compare_at_price | money }}</span>{%- endif -%}
                   {%- if has_msrp -%}<span class="mpg-price__rrp mpg-price__msrp"><span class="mpg-price__rrp-label">RRP</span> <span data-msrp-rrp>{{ msrp_money }}</span></span>{%- endif -%}
                   <span class="mpg-price__now" data-price>{{ variant.price | money }}</span>
                   {%- if on_sale -%}<span class="mpg-price__tag">{%- if is_preowned -%}Pre-Owned{%- else -%}Sale{%- endif -%}</span>{%- endif -%}
@@ -231,7 +231,7 @@
                 <span>&#9989; <b>100% official UK stock</b> with price-match promise</span>
               </div>
               {%- if section.settings.show_gift_wrap and product.handle != 'gift-wrap' and variant.available -%}
-                <label class="mpg-gift-wrap"><input type="checkbox" name="properties[Gift wrap]" value="Yes"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
+                <label class="mpg-gift-wrap"><input type="checkbox" data-gift-wrap="{{ all_products['gift-wrap'].first_available_variant.id }}"><span>&#127873; Add gift wrap &mdash; <strong>&pound;3.99</strong></span></label>
               {%- endif -%}
               {%- if product.type != 'Board Game Insert' and product.type != 'Board Game Accessory' and game_inserts != blank and game_inserts.size > 0 -%}
                 {%- liquid
