@@ -645,3 +645,11 @@
   color: var(--mpg-text);
 }
 [data-theme="dark"] .cart-drawer__footer { color: var(--mpg-text); }
+
+/* ── Cart drawer: link colours, quantity controls, totals ── */
+[data-theme="dark"] .cart-item__name a { color: var(--mpg-text); }
+[data-theme="dark"] .quantity__button { color: var(--mpg-text); border-color: var(--mpg-line); background: var(--mpg-card); }
+[data-theme="dark"] .quantity__input { color: var(--mpg-text); border-color: var(--mpg-line); background: var(--mpg-card); }
+[data-theme="dark"] .totals { color: var(--mpg-text); }
+[data-theme="dark"] .totals__total { color: var(--mpg-text); }
+[data-theme="dark"] .totals__total-value { color: var(--mpg-text); }

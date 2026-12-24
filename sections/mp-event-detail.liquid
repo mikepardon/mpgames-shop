@@ -56,6 +56,15 @@
     .mp-evd-{{ section.id }} .evd__hmeta { gap: 8px; }
     .mp-evd-{{ section.id }} .evd__cta { padding: 24px 20px; }
   }
+  [data-theme="dark"] .mp-evd-{{ section.id }} { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__sh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__sbody { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__do { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__dot { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__dod { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__faq-item { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__faq-q { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-evd-{{ section.id }} .evd__faq-a { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 {%- assign do_blocks = section.blocks | where: 'type', 'doing' -%}
