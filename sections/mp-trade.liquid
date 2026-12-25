@@ -83,6 +83,35 @@
     .mp-ti-{{ section.id }} .ti__band { flex-direction: column; align-items: flex-start; }
     .mp-ti-{{ section.id }} .ti__fbox { padding: 22px 18px; }
   }
+  [data-theme="dark"] .mp-ti-{{ section.id }} { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__ct { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__cb { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__sh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__ss { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__step { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__stept { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__stepb { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__panel { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__ph { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__pb { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__payc { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__payc--credit { background: var(--mpg-tint); border-color: rgba(242,135,47,0.3); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__payh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__payd { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__formbg { background: var(--mpg-tint); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__formh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__formhint { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__fbox { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__label { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__input,
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__select,
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__area { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__hint { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__file { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__faqitem { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__fqq { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ti-{{ section.id }} .ti__fqa { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 {%- assign highlights = section.blocks | where: 'type', 'highlight' -%}

@@ -174,6 +174,13 @@
   [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lt { color: var(--mpg-text); }
   [data-theme="dark"] .mp-ct-{{ section.id }} .ct__ea { color: var(--mpg-quiet); }
   [data-theme="dark"] .mp-ct-{{ section.id }} .ct__attr-hint { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__srow { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__total { border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__note { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lybal { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lybal strong { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lyload { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-ct-{{ section.id }} .ct__lysel { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
 {%- endstyle -%}
 
 <section class="mp-ct-{{ section.id }}" data-cart>
@@ -441,7 +448,7 @@
               {%- for d in cart.cart_level_discount_applications -%}
                 <div class="ct__srow"><span>{{ d.title }}</span><span class="mp-cond" style="font-weight:600;color:#2f8f5b">&minus; {{ d.total_allocated_amount | money }}</span></div>
               {%- endfor -%}
-              <div class="ct__srow"><span>Shipping</span><span class="mp-cond" style="font-weight:600;color:{% if cart.total_price >= threshold %}#2f8f5b{% else %}#4a443c{% endif %}">{% if cart.total_price >= threshold %}FREE{% else %}Calculated at checkout{% endif %}</span></div>
+              <div class="ct__srow"><span>Shipping</span><span class="mp-cond" style="font-weight:600{%- if cart.total_price >= threshold -%};color:#2f8f5b{%- endif -%}">{% if cart.total_price >= threshold %}FREE{% else %}Calculated at checkout{% endif %}</span></div>
               <form class="ct__promo" data-promo>
                 <input type="text" name="code" placeholder="Discount or gift card code" aria-label="Discount code">
                 <button type="submit" class="mp-cond">Apply</button>

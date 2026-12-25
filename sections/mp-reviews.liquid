@@ -37,6 +37,12 @@
     .mp-rv-{{ section.id }} .rv__wrap { padding: 24px 16px 40px; }
     .mp-rv-{{ section.id }} .rv__h { font-size: 24px; }
   }
+  [data-theme="dark"] .mp-rv-{{ section.id }} { background: var(--mpg-bg); }
+  [data-theme="dark"] .mp-rv-{{ section.id }} .rv__h { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rv-{{ section.id }} .rv__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-rv-{{ section.id }} .rv__score { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-rv-{{ section.id }} .rv__cnt { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-rv-{{ section.id }} .rv__widget { background: var(--mpg-card); border-color: var(--mpg-line); }
 {%- endstyle -%}
 
 {%- liquid

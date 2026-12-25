@@ -26,6 +26,19 @@
   .mp-fq-{{ section.id }} .fq__bands { color: #9fb4bd; font-size: 13.5px; margin-top: 5px; }
   .mp-fq-{{ section.id }} .fq__bandb { background: #f2872f; color: #fff; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: 9px; text-decoration: none; }
   @media (max-width: 749px) { .mp-fq-{{ section.id }} .fq__body { flex-direction: column; } .mp-fq-{{ section.id }} .fq__nav { width: 100%; position: static; } .mp-fq-{{ section.id }} .fq__band { flex-direction: column; align-items: flex-start; } }
+  [data-theme="dark"] .mp-fq-{{ section.id }} { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__h1 { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__search { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__search input { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__nav { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__navh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__navlink { color: var(--mpg-quiet); border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__navlink:hover { background: var(--mpg-tint); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__gh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__item { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__q { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-fq-{{ section.id }} .fq__a { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 {%- assign faqs = section.blocks | where: 'type', 'faq' -%}
