@@ -34,6 +34,10 @@
     .mp-evi-{{ section.id }} .evi__body { padding: 32px 16px 0; }
     .mp-evi-{{ section.id }} .evi__grid { grid-template-columns: 1fr; }
   }
+  [data-theme="dark"] .mp-evi-{{ section.id }} .evi__card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-evi-{{ section.id }} .evi__cname { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-evi-{{ section.id }} .evi__cloc { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-evi-{{ section.id }} .evi__cdesc { color: var(--mpg-quiet); }
 {%- endstyle -%}
 
 {%- assign all_events = section.blocks | where: 'type', 'event' -%}

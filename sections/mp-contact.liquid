@@ -32,6 +32,23 @@
   .mp-co-{{ section.id }} .co__hr { display: flex; justify-content: space-between; padding: 9px 17px; border-top: 1px solid #f1ece2; font-size: 13px; color: #4a443c; }
   .mp-co-{{ section.id }} .co__faq { text-decoration: none; display: flex; align-items: center; justify-content: space-between; border: 1px dashed #cdc6ba; border-radius: 13px; background: #faf6ee; padding: 16px 18px; margin-top: 14px; }
   @media (max-width: 749px) { .mp-co-{{ section.id }} .co__body { flex-direction: column; } .mp-co-{{ section.id }} .co__side { width: 100%; } .mp-co-{{ section.id }} .co__row { flex-direction: column; gap: 0; } }
+  [data-theme="dark"] .mp-co-{{ section.id }} { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__sub { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__form { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__fs { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__label { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__input,
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__select,
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__area { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__check { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__card { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__ct { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__cv { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__cn { color: var(--mpg-quiet); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__hours { background: var(--mpg-card); border-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__hh { color: var(--mpg-text); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__hr { color: var(--mpg-quiet); border-top-color: var(--mpg-line); }
+  [data-theme="dark"] .mp-co-{{ section.id }} .co__faq { background: var(--mpg-tint); border-color: var(--mpg-line); color: var(--mpg-text); }
 {%- endstyle -%}
 
 <div class="mp-co-{{ section.id }}">
