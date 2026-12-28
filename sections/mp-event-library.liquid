@@ -28,6 +28,20 @@
     .mp-evl-{{ section.id }} .evl__grid { padding: 0 16px; grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); }
     .mp-evl-{{ section.id }} .evl__empty { padding: 16px 16px; }
   }
+  @media (prefers-color-scheme: dark) {
+    .mp-evl-{{ section.id }} { color: #e8f4f8; }
+    .mp-evl-{{ section.id }} .evl__title { color: #e8f4f8; }
+    .mp-evl-{{ section.id }} .evl__sub { color: #8aacb8; }
+    .mp-evl-{{ section.id }} .evl__search { background: #182d38; border-color: rgba(255,255,255,0.12); }
+    .mp-evl-{{ section.id }} .evl__search input { color: #e8f4f8; }
+    .mp-evl-{{ section.id }} .evl__search input::placeholder { color: #5a8090; }
+    .mp-evl-{{ section.id }} .evl__count { color: #6a8e9a; }
+    .mp-evl-{{ section.id }} .evl__card { background: #182d38; border-color: rgba(255,255,255,0.08); box-shadow: none; }
+    .mp-evl-{{ section.id }} .evl__cname { color: #e8f4f8; }
+    .mp-evl-{{ section.id }} .evl__cpub { color: #5a8090; }
+    .mp-evl-{{ section.id }} .evl__cpill { background: #1e3a48; color: #8aacb8; }
+    .mp-evl-{{ section.id }} .evl__empty { color: #6a8e9a; }
+  }
 {%- endstyle -%}
 
 {%- assign game_blocks = section.blocks | where: 'type', 'game' -%}
