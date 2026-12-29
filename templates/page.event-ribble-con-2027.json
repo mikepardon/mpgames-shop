@@ -184,7 +184,18 @@
         "g61": { "type": "game", "settings": { "name": "Ticket to Ride: New York", "players": "2–4 players", "play_time": "10–15 min" } },
         "g62": { "type": "game", "settings": { "name": "Dune Imperium", "players": "1–4 players", "play_time": "60–120 min" } },
         "g63": { "type": "game", "settings": { "name": "A Gentle Rain", "players": "1 player", "play_time": "20 min", "product_url": "/products/a-gentle-rain" } },
-        "g64": { "type": "game", "settings": { "name": "Rivals for Catan", "players": "2 players", "play_time": "45–75 min" } }
+        "g64": { "type": "game", "settings": { "name": "Rivals for Catan", "players": "2 players", "play_time": "45–75 min" } },
+        "g65": { "type": "game", "settings": { "name": "SETI", "players": "1–4 players", "play_time": "60–120 min" } },
+        "g66": { "type": "game", "settings": { "name": "Cabanga", "players": "2–6 players", "play_time": "15 min" } },
+        "g67": { "type": "game", "settings": { "name": "Chilli Bonanza" } },
+        "g68": { "type": "game", "settings": { "name": "Biddle" } },
+        "g69": { "type": "game", "settings": { "name": "3 Chapters" } },
+        "g70": { "type": "game", "settings": { "name": "Burger Slam" } },
+        "g71": { "type": "game", "settings": { "name": "Matter Matters" } },
+        "g72": { "type": "game", "settings": { "name": "Piranha Flip" } },
+        "g73": { "type": "game", "settings": { "name": "Skyjo", "players": "2–8 players", "play_time": "30 min" } },
+        "g74": { "type": "game", "settings": { "name": "Wizard", "players": "3–6 players", "play_time": "45 min" } },
+        "g75": { "type": "game", "settings": { "name": "Spots", "players": "1–4 players", "play_time": "20 min" } }
       },
       "block_order": [
         "g01","g02","g03","g04","g05","g06","g07","g08","g09","g10",
@@ -193,7 +204,8 @@
         "g31","g32","g33","g34","g35","g36","g37","g38","g39","g40",
         "g41","g42","g43","g44","g45","g46","g47","g48","g49","g50",
         "g51","g52","g53","g54","g55","g56","g57","g58","g59","g60",
-        "g61","g62","g63","g64"
+        "g61","g62","g63","g64","g65","g66","g67","g68","g69","g70",
+        "g71","g72","g73","g74","g75"
       ],
       "settings": {
         "kicker": "WHAT WE'RE BRINGING",
