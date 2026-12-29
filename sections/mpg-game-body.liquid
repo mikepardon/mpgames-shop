@@ -75,7 +75,7 @@
           {%- if has_howto or bgg != blank or weight != blank -%}<a href="#mpg-glance" class="mpg-body-nav__link">About</a>{%- endif -%}
           {%- if has_howto -%}<a href="#mpg-howto" class="mpg-body-nav__link">How to play</a>{%- endif -%}
           {%- if faqs != blank and faqs.size > 0 -%}<a href="#mpg-faqs" class="mpg-body-nav__link">FAQs</a>{%- endif -%}
-          <a href="#mpg-gameinfo" class="mpg-body-nav__link">Game information</a>
+          {%- unless product.type == 'Board Game Insert' -%}<a href="#mpg-gameinfo" class="mpg-body-nav__link">Game information</a>{%- endunless -%}
           <a href="#mpg-reviews" class="mpg-body-nav__link">Reviews</a>
           <a href="#mpg-delivery" class="mpg-body-nav__link">Delivery</a>
         </div>
