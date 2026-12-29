@@ -315,8 +315,13 @@
                     <div class="ct__stock"><span style="width:6px;height:6px;border-radius:50%;background:#2f8f5b;display:inline-block"></span>3+ in stock</div>
                   {%- elsif inv > 0 -%}
                     <div class="ct__stock is-low"><span style="width:6px;height:6px;border-radius:50%;background:#d68a1e;display:inline-block"></span>Only {{ inv }} left</div>
+                  {%- elsif v.inventory_policy == 'continue' -%}
+                    <div class="ct__stock"><span style="width:6px;height:6px;border-radius:50%;background:#2f8f5b;display:inline-block"></span>In stock</div>
                   {%- else -%}
                     <div class="ct__stock is-out"><span style="width:6px;height:6px;border-radius:50%;background:#c0392b;display:inline-block"></span>Out of stock</div>
+                  {%- endif -%}
+                  {%- if item.product.type == 'Board Game Insert' -%}
+                    <div class="ct__insert-note" style="font-size:11px;color:#4a6570;margin-top:3px;line-height:1.4">All items are created when ordered and delivery times may be a little longer</div>
                   {%- endif -%}
                   {%- if gw_variant_id_ct != blank -%}
                     {%- if item_is_wrapped -%}
